@@ -110,7 +110,7 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
     <div class="inw"><input id="kg" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="" placeholder="0"><span class="und" id="und">kg</span></div>
     <p class="conv num" id="conv"></p>
     <table>
-      <thead><tr><th><span>Factor</span></th><th class="hide"><span>Precio Carga</span></th><th><span>Le Pagan</span></th></tr></thead>
+      <thead><tr><th><span>Factor</span></th><th class="hide"><span>Precio Carga</span></th><th><span>Pago</span></th></tr></thead>
       <tbody id="ftb"></tbody>
     </table>
   </section>
@@ -195,7 +195,7 @@ kgIn.addEventListener("input",posUnd);new ResizeObserver(posUnd).observe(kgIn);i
 
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
-  $("conv").innerHTML=(unit==="cg"?`Por ${nf(cg,3)} ${cg===1?"carga":"cargas"} le van a pagar`:`Por ${nf(kg,2)} ${kg===1?"kilo":"kilos"} le van a pagar`);
+  $("conv").innerHTML=(unit==="cg"?`Por ${nf(cg,3)} ${cg===1?"Carga":"Cargas"} Le Van a Pagar`:`Por ${nf(kg,2)} ${kg===1?"kilo":"kilos"} Le Van a Pagar`);
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}" class="${f===sel?"sel":""}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="hide num">${cop(cargaF(f))}</td><td class="num">${kg>0?cop(cargaF(f)*cg):"—"}</td></tr>`).join("");
 };
 
