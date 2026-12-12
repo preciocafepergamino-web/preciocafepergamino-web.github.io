@@ -47,11 +47,13 @@ label::after{bottom:-10px;border-width:10px 10px 0;border-color:var(--tint) tran
 label .m{white-space:nowrap}
 label .sub{display:block;white-space:nowrap;font-weight:600;font-size:clamp(11px,3.3vw,14.5px);color:var(--soft)}
 input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-height:58px;font:800 26px "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--tint);border:2px solid light-dark(#9fcdae,#2f6a45);border-radius:14px;padding:0 16px}
-input::placeholder{color:var(--soft);opacity:.75;font-weight:700;font-size:clamp(15px,4.3vw,19px)}
+input::placeholder{color:var(--soft);opacity:.45;font-weight:800}
 input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px;border-color:#23a05a}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 16px;background:var(--tint);border-radius:16px;border:1px solid var(--line)}
 .seg button{min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--soft);font:800 15.5px "Nunito Sans",sans-serif;cursor:pointer;touch-action:manipulation}
 .seg button.on{background:#137a43;color:#fff;box-shadow:0 3px 8px rgba(0,60,20,.25)}
+.seg button:not(.on){background:#fff;color:#b35900;box-shadow:inset 0 0 0 2px #f2c46b}
+.seg button:not(.on):hover{background:#fff8e6}
 .seg button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
 .conv{text-align:center;color:var(--ink);font-weight:800;margin:10px 0 18px;font-size:17px;white-space:normal}
 table{width:100%;border-collapse:separate;border-spacing:0}
@@ -97,11 +99,11 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
   <p class="bar topbar" id="topbar"></p>
   <section class="card" aria-label="Calculadora por factor" style="padding-top:8px">
     <div class="seg" role="tablist" aria-label="Cómo tiene el peso">
-      <button type="button" class="on" data-u="kg" role="tab" aria-selected="true">Kilos en báscula</button>
-      <button type="button" data-u="cg" role="tab" aria-selected="false">Por cargas</button>
+      <button type="button" class="on" data-u="kg" role="tab" aria-selected="true">Kilos En Báscula</button>
+      <button type="button" data-u="cg" role="tab" aria-selected="false">Por Cargas</button>
     </div>
     <label for="kg" id="lbl"><span class="m">Ingrese Aquí el Peso Total en Báscula</span><span class="sub">(café pergamino seco)</span></label>
-    <input id="kg" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="125" placeholder="Peso en kilos">
+    <input id="kg" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="" placeholder="0">
     <p class="conv num" id="conv"></p>
     <table>
       <thead><tr><th><span>Factor</span></th><th class="hide"><span>Precio Carga</span></th><th><span>Le Pagan</span></th></tr></thead>
@@ -169,8 +171,8 @@ let sel=94;
 /* Dos formas de ingresar: kilos pesados en la compraventa, o cargas */
 let unit="kg";
 const LBL={kg:'<span class="m">Ingrese Aquí el Peso Total en Báscula</span><span class="sub">(café pergamino seco)</span>',
-           cg:'<span class="m">Ingrese Aquí el Número de Cargas</span><span class="sub">(1 carga = 125 kg de café pergamino seco)</span>'};
-const PH={kg:"Peso en kilos",cg:"Número de cargas"};
+           cg:'<span class="m">Ingrese Aquí el Número de Cargas</span><span class="sub">(café pergamino seco)</span>'};
+const PH={kg:"0",cg:"0"};
 document.querySelector(".seg").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.dataset.u===unit)return;
   const cur=num(kgIn.value),kgNow=unit==="cg"?cur*125:cur;
@@ -183,8 +185,8 @@ document.querySelector(".seg").addEventListener("click",e=>{
 
 const kgIn=$("kg");
 const calc=()=>{
-  const v=num(kgIn.value),kg=unit==="cg"?v*125:v,cg=kg/125;
-  $("conv").textContent=kg>0?`${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas = ${nf(cg,3)} ${cg===1?"carga":"cargas"}`:"Escriba el peso en kilos.";
+  const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
+  $("conv").textContent=kg>0?(unit==="cg"?`${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas`:`${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas = ${nf(cg,3)} ${cg===1?"carga":"cargas"}`):(unit==="cg"?"Escriba el número de cargas.":"Escriba el peso en kilos.");
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}" class="${f===sel?"sel":""}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="hide num">${cop(cargaF(f))}</td><td class="num">${kg>0?cop(cargaF(f)*cg):"—"}</td></tr>`).join("");
 };
 
