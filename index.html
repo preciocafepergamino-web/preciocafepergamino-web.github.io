@@ -49,6 +49,7 @@ label .m{white-space:nowrap}
 label .sub{display:block;white-space:nowrap;font-weight:600;font-size:clamp(11px,3.3vw,14.5px);color:var(--soft)}
 input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-height:52px;font:800 26px "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--tint);border:2px solid light-dark(#9fcdae,#2f6a45);border-radius:14px;padding:0 16px}
 .inw{position:relative;width:min(100%,260px);margin:0 auto}.inw input{width:100%;text-align:left;padding:0 0 0 90px}.und{position:absolute;left:150px;top:50%;transform:translateY(-50%);font:800 18px "Nunito Sans",sans-serif;color:#137a43;pointer-events:none}
+.eqv{margin:16px auto 0;width:fit-content;max-width:100%;padding:6px 16px;border-radius:99px;background:#fff6cc;border:2px solid #f2c46b;color:#14231a;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-align:center}
 input::placeholder{color:var(--soft);opacity:.45;font-weight:800}
 input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px;border-color:#23a05a}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 10px;background:var(--tint);border-radius:16px;border:1px solid var(--line)}
@@ -114,7 +115,8 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
       <tbody id="ftb"></tbody>
     </table>
   </section>
-  <div class="sep" aria-hidden="true"><span></span><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="7" ry="10" fill="#ffd400" transform="rotate(25 13 13)"/><path d="M10 5c4 3 1 11 6 16" stroke="#7a3410" stroke-width="1.8" fill="none"/></svg><span></span></div>
+  <p class="eqv" id="eqv">125 kg = 1 carga = 10 arrobas</p>
+  <div class="sep" aria-hidden="true" style="margin-top:12px"><span></span><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="7" ry="10" fill="#ffd400" transform="rotate(25 13 13)"/><path d="M10 5c4 3 1 11 6 16" stroke="#7a3410" stroke-width="1.8" fill="none"/></svg><span></span></div>
   <section class="sponsors" aria-label="Enlaces de interés">
     <h2>Enlaces de Interés</h2>
     <div class="spg">
@@ -195,6 +197,7 @@ kgIn.addEventListener("input",posUnd);kgIn.addEventListener("focus",()=>{kgIn.pl
 
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
+  {const cs=cg===1?"carga":"cargas",ar=nf(kg/12.5,2);$("eqv").textContent=unit==="cg"?`${nf(cg,3)} ${cs} = ${nf(kg,2)} kg = ${ar} arrobas`:`${nf(kg,2)} kg = ${nf(cg,3)} ${cs} = ${ar} arrobas`;}
   $("conv").innerHTML=(unit==="cg"?`Por ${nf(cg,3)} ${cg===1?"Carga":"Cargas"} Le Van a Pagar`:`Por ${nf(kg,2)} ${kg===1?"kilo":"kilos"} Le Van a Pagar`);
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}" class="${f===sel?"sel":""}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="hide num">${cop(cargaF(f))}</td><td class="num">${kg>0?cop(cargaF(f)*cg):"—"}</td></tr>`).join("");
 };
