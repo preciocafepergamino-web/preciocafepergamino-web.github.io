@@ -183,7 +183,7 @@ document.querySelector(".seg").addEventListener("click",e=>{
   const cur=num(kgIn.value),kgNow=unit==="cg"?cur*125:cur;
   unit=b.dataset.u;
   document.querySelectorAll(".seg button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
-  $("lbl").innerHTML=LBL[unit];fitLbl();kgIn.placeholder=PH[unit];$("und").textContent=unit==="cg"?"cargas":"kg";posUnd();
+  $("lbl").innerHTML=LBL[unit];fitLbl();kgIn.placeholder=document.activeElement===kgIn?"":PH[unit];$("und").textContent=unit==="cg"?"cargas":"kg";posUnd();
   kgIn.value="";
   calc();
 });
@@ -191,7 +191,7 @@ document.querySelector(".seg").addEventListener("click",e=>{
 const kgIn=$("kg");
 const undEl=$("und"),mcv=document.createElement("canvas").getContext("2d");
 function posUnd(){const cs=getComputedStyle(kgIn);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=kgIn.value||kgIn.placeholder,tw=mcv.measureText(t).width,uw=undEl.offsetWidth,W=kgIn.offsetWidth-4,g=8,st=Math.max(12,(W-tw-g-uw)/2);kgIn.style.paddingLeft=st+"px";undEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
-kgIn.addEventListener("input",posUnd);new ResizeObserver(posUnd).observe(kgIn);if(document.fonts)document.fonts.ready.then(posUnd);posUnd();
+kgIn.addEventListener("input",posUnd);kgIn.addEventListener("focus",()=>{kgIn.placeholder="";posUnd()});kgIn.addEventListener("blur",()=>{kgIn.placeholder=PH[unit];posUnd()});new ResizeObserver(posUnd).observe(kgIn);if(document.fonts)document.fonts.ready.then(posUnd);posUnd();
 
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
