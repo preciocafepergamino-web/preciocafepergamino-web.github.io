@@ -48,6 +48,7 @@ label::after{bottom:-10px;border-width:10px 10px 0;border-color:var(--tint) tran
 label .m{white-space:nowrap}
 label .sub{display:block;white-space:nowrap;font-weight:600;font-size:clamp(11px,3.3vw,14.5px);color:var(--soft)}
 input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-height:52px;font:800 26px "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--tint);border:2px solid light-dark(#9fcdae,#2f6a45);border-radius:14px;padding:0 16px}
+.inw{position:relative;width:min(100%,260px);margin:0 auto}.inw input{width:100%;text-align:left;padding:0 0 0 90px}.und{position:absolute;left:150px;top:50%;transform:translateY(-50%);font:800 18px "Nunito Sans",sans-serif;color:#137a43;pointer-events:none}
 input::placeholder{color:var(--soft);opacity:.45;font-weight:800}
 input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px;border-color:#23a05a}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 10px;background:var(--tint);border-radius:16px;border:1px solid var(--line)}
@@ -75,13 +76,13 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
 .logo img{display:block;width:100%;height:auto}
 .brand{margin:0 0 18px;text-align:center;line-height:1}.brand .l1{display:block;font:italic 800 clamp(17px,6.1vw,40px)/1.15 Poppins,"Nunito Sans",sans-serif;color:#ffd400;letter-spacing:-.02em;white-space:nowrap;text-shadow:3px 0px 0 #3a1606,-3px 0px 0 #3a1606,0px 3px 0 #3a1606,0px -3px 0 #3a1606,2px 2px 0 #3a1606,-2px 2px 0 #3a1606,2px -2px 0 #3a1606,-2px -2px 0 #3a1606,0 7px 16px rgba(0,0,0,.4)}.brand em{color:#ff8a1f;font-style:inherit}.brand .pill{display:inline-block;margin-top:10px;padding:5px 28px 7px;transform:skewX(-10deg);background:linear-gradient(180deg,#f0453a,#b5150f);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.35)}.brand .pill span{display:inline-block;transform:skewX(10deg);font:italic 800 clamp(22px,6vw,32px)/1.1 Poppins,"Nunito Sans",sans-serif;color:#fff;text-shadow:0 2px 3px rgba(60,0,0,.5)}.flag{display:flex;width:110px;height:6px;margin:12px auto 0;border-radius:3px;overflow:hidden}.flag i{flex:2;background:#fcd116}.flag i+i{flex:1;background:#003893}.flag i+i+i{background:#ce1126}
 .brand svg{flex:none}
-.pcard{background:#fff;border-radius:24px;padding:10px 12px 8px;box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;color:#14231a;text-align:left}.pinfo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;flex:1;min-width:0}
-.avatar{flex:none;width:clamp(84px,27vw,136px);height:clamp(84px,27vw,136px);border-radius:50%;object-fit:cover;border:4px solid #ffd400;box-shadow:0 0 0 4px #137a43;margin:4px 4px 2px}
+.pcard{background:#fff;border-radius:24px;padding:8px 12px 6px;box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;line-height:1.25;color:#14231a;text-align:left}.pinfo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;flex:1;min-width:0}
+.avatar{flex:none;width:clamp(84px,27vw,136px);height:clamp(84px,27vw,136px);border-radius:50%;object-fit:cover;border:4px solid #ffd400;box-shadow:0 0 0 4px #137a43;margin:4px 4px 0}
 .pcard b{display:block;max-width:100%;white-space:nowrap;font-size:18px;line-height:1.2;color:#14231a}
 .pcard .role{font-size:clamp(12px,3.5vw,15.5px);color:#2b3d31;font-weight:700}
 .pcard .uni{font-size:clamp(12px,3.5vw,15.5px);color:#2b3d31;font-weight:700}
 .pcard .tel{margin-top:8px;display:inline-block;padding:7px 14px;border-radius:99px;background:#137a43;color:#fff;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-decoration:none;white-space:nowrap}
-.sign .copy{display:block;margin-top:8px;color:#d6efdd;font-size:13px}
+.sign .copy{display:block;text-wrap:balance;line-height:1.45;margin-top:8px;color:#d6efdd;font-size:13px}
 .sign{text-align:center;margin:14px 0 0;padding-top:0;border-top:0;color:#fff;font-size:15px}
 
 
@@ -104,7 +105,7 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
       <button type="button" data-u="cg" role="tab" aria-selected="false">Por Cargas</button>
     </div>
     <label for="kg" id="lbl"><span class="m">Ingrese Aquí el Peso Total en Báscula</span><span class="sub">(café pergamino seco)</span></label>
-    <input id="kg" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="" placeholder="0">
+    <div class="inw"><input id="kg" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="" placeholder="0"><span class="und" id="und">kg</span></div>
     <p class="conv num" id="conv"></p>
     <table>
       <thead><tr><th><span>Factor</span></th><th class="hide"><span>Precio Carga</span></th><th><span>Le Pagan</span></th></tr></thead>
@@ -131,11 +132,11 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
         <span class="role">Ingeniero Agroindustrial</span>
         <span class="uni">Universidad del Cauca</span>
       </div>
-      <a class="mail" href="mailto:preciocafepergamino@gmail.com" style="flex-basis:100%;text-align:center;margin-top:4px;padding-top:6px;border-top:1px solid #e3ece5;color:#137a43;font-weight:800;font-size:clamp(13px,4vw,16px);text-decoration:none;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#137a43"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>preciocafepergamino@gmail.com</a>
+      <a class="mail" href="mailto:preciocafepergamino@gmail.com" style="flex-basis:100%;text-align:center;margin-top:6px;padding-top:4px;border-top:1px solid #e3ece5;color:#137a43;font-weight:800;font-size:clamp(13px,4vw,16px);text-decoration:none;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="#137a43"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>preciocafepergamino@gmail.com</a>
       <a class="wa" href="https://wa.me/573112772224" target="_blank" rel="noopener" style="flex-basis:100%;text-align:center;color:#128c4a;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-decoration:none;white-space:nowrap"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#25D366"/><path d="M11.6 9.5c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.4-3.4z" fill="#fff"/></svg>311 277 2224</a>
       <span class="loc" style="flex-basis:100%;text-align:center;color:#5b6f62;font-size:clamp(13px,3.8vw,15px);margin-top:-2px">San Agustín, Huila, Colombia</span>
     </div>
-    <span class="copy">© 2026 Precio del Café Pergamino en Colombia. Diseño y contenido protegidos por derechos de autor.</span>
+    <span class="copy"><span style="display:block">© 2026 Precio del Café Pergamino en Colombia.</span><span style="display:block">Diseño y contenido protegidos por <span style="white-space:nowrap">derechos de autor.</span></span><span style="display:block">Página creada el 11 de diciembre de 2026.</span></span>
   </footer>
 </main>
 
@@ -180,12 +181,16 @@ document.querySelector(".seg").addEventListener("click",e=>{
   const cur=num(kgIn.value),kgNow=unit==="cg"?cur*125:cur;
   unit=b.dataset.u;
   document.querySelectorAll(".seg button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
-  $("lbl").innerHTML=LBL[unit];fitLbl();kgIn.placeholder=PH[unit];
+  $("lbl").innerHTML=LBL[unit];fitLbl();kgIn.placeholder=PH[unit];$("und").textContent=unit==="cg"?"cargas":"kg";posUnd();
   kgIn.value="";
   calc();
 });
 
 const kgIn=$("kg");
+const undEl=$("und"),mcv=document.createElement("canvas").getContext("2d");
+function posUnd(){const cs=getComputedStyle(kgIn);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=kgIn.value||kgIn.placeholder,tw=mcv.measureText(t).width,uw=undEl.offsetWidth,W=kgIn.offsetWidth-4,g=8,st=Math.max(12,(W-tw-g-uw)/2);kgIn.style.paddingLeft=st+"px";undEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
+kgIn.addEventListener("input",posUnd);new ResizeObserver(posUnd).observe(kgIn);if(document.fonts)document.fonts.ready.then(posUnd);posUnd();
+
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
   $("conv").textContent=kg>0?(unit==="cg"?`${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas`:`${nf(kg,2)} kg = ${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg/12.5,2)} arrobas`):(unit==="cg"?"Escriba el número de cargas.":"Escriba el peso en kilos.");
@@ -210,7 +215,7 @@ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* El título del recuadro se ajusta para quedar en una sola línea */
-const fitLbl=()=>{const l=$("lbl"),m=l.querySelector(".m");if(!m)return;m.style.fontSize="";const card=l.parentElement,cs=getComputedStyle(card),max=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let f=parseFloat(getComputedStyle(m).fontSize);while(l.scrollWidth>max&&f>10){f-=.5;m.style.fontSize=f+"px"}};
+const fitLbl=()=>{const l=$("lbl");l.style.width="";l.innerHTML=LBL.cg;const card=l.parentElement,cs=getComputedStyle(card),max=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let m=l.querySelector(".m");if(!m)return;let f=parseFloat(getComputedStyle(m).fontSize);while(l.scrollWidth>max&&f>10){f-=.5;m.style.fontSize=f+"px"}const w=l.getBoundingClientRect().width;l.innerHTML=LBL[unit];m=l.querySelector(".m");if(m)m.style.fontSize=f+"px";l.style.boxSizing="border-box";l.style.width=w+"px"};
 new ResizeObserver(fitLbl).observe(document.querySelector(".card"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLbl);
 
