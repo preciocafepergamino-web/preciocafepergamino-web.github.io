@@ -57,7 +57,8 @@ input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px;border-color:#2
 .seg button:not(.on){background:#fff;color:#b35900;box-shadow:inset 0 0 0 2px #f2c46b}
 .seg button:not(.on):hover{background:#fff8e6}
 .seg button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
-.conv{text-align:center;color:var(--ink);font-weight:800;margin:6px 0 4px;font-size:clamp(14px,4.3vw,17px);white-space:normal;text-wrap:balance}.conv .arw{display:block;margin:2px auto 0;animation:bj 1.4s ease-in-out infinite}@keyframes bj{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}@media (prefers-reduced-motion:reduce){.conv .arw{animation:none}}
+.conv{position:relative;display:block;width:fit-content;max-width:calc(100% - 4px);margin:8px auto 16px;padding:7px 14px;border-radius:14px;background:#fff6cc;border:2px solid #f2c46b;text-align:center;color:var(--ink);font-weight:800;font-size:clamp(14px,4.2vw,16.5px);line-height:1.25;text-wrap:balance}.conv::before,.conv::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-style:solid}.conv{animation:pk 1.2s ease-in-out infinite}.conv::before{animation:pkb 1.2s ease-in-out infinite}.conv::after{animation:pka 1.2s ease-in-out infinite}@keyframes pk{0%,100%{background-color:#fff6cc;border-color:#f2c46b}50%{background-color:#fff09a;border-color:#ebbf4f}}@keyframes pkb{0%,100%{border-top-color:#f2c46b}50%{border-top-color:#ebbf4f}}@keyframes pka{0%,100%{border-top-color:#fff6cc}50%{border-top-color:#fff09a}}@media (prefers-reduced-motion:reduce){.conv,.conv::before,.conv::after{animation:none}}
+.conv::before{bottom:-12px;border-width:11px 10px 0;border-color:#f2c46b transparent transparent}.conv::after{bottom:-8px;border-width:8px 8px 0;border-color:#fff6cc transparent transparent}
 table{width:100%;border-collapse:separate;border-spacing:0}
 th{text-align:right;padding:0 0 6px;font-weight:800}
 th span{display:inline-block;color:#fff;font-size:16.5px;padding:9px 16px;background:#137a43;border:2px solid #0b5a2f;border-radius:12px;box-shadow:0 2px 0 #0b5a2f}
@@ -194,7 +195,7 @@ kgIn.addEventListener("input",posUnd);new ResizeObserver(posUnd).observe(kgIn);i
 
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
-  $("conv").innerHTML=(unit==="cg"?`Por ${nf(cg,3)} ${cg===1?"carga":"cargas"} le van a pagar`:`Por ${nf(kg,2)} ${kg===1?"kilo":"kilos"} le van a pagar`)+'<svg class="arw" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15m0 0l-6-6m6 6l6-6" fill="none" stroke="#137a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("conv").innerHTML=(unit==="cg"?`Por ${nf(cg,3)} ${cg===1?"carga":"cargas"} le van a pagar`:`Por ${nf(kg,2)} ${kg===1?"kilo":"kilos"} le van a pagar`);
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}" class="${f===sel?"sel":""}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="hide num">${cop(cargaF(f))}</td><td class="num">${kg>0?cop(cargaF(f)*cg):"—"}</td></tr>`).join("");
 };
 
