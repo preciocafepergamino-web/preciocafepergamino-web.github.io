@@ -187,7 +187,7 @@ document.querySelector(".seg").addEventListener("click",e=>{
 const kgIn=$("kg");
 const calc=()=>{
   const v0=num(kgIn.value),ej=!(v0>0),v=ej?(unit==="cg"?1:125):v0,kg=unit==="cg"?v*125:v,cg=kg/125;
-  $("conv").textContent=kg>0?(unit==="cg"?`${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas`:`${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas = ${nf(cg,3)} ${cg===1?"carga":"cargas"}`):(unit==="cg"?"Escriba el número de cargas.":"Escriba el peso en kilos.");
+  $("conv").textContent=kg>0?(unit==="cg"?`${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg,2)} kg = ${nf(kg/12.5,2)} arrobas`:`${nf(kg,2)} kg = ${nf(cg,3)} ${cg===1?"carga":"cargas"} = ${nf(kg/12.5,2)} arrobas`):(unit==="cg"?"Escriba el número de cargas.":"Escriba el peso en kilos.");
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}" class="${f===sel?"sel":""}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="hide num">${cop(cargaF(f))}</td><td class="num">${kg>0?cop(cargaF(f)*cg):"—"}</td></tr>`).join("");
 };
 
