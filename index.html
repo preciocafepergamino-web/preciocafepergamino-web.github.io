@@ -78,7 +78,7 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
 .avatar{flex:none;width:clamp(84px,27vw,136px);height:clamp(84px,27vw,136px);border-radius:50%;object-fit:cover;border:4px solid #ffd400;box-shadow:0 0 0 4px #137a43;margin:4px}
 .pcard b{display:block;max-width:100%;white-space:nowrap;font-size:18px;line-height:1.2;color:#14231a}
 .pcard .role{font-size:clamp(12px,3.5vw,15.5px);color:#2b3d31;font-weight:700}
-.pcard .uni{font-size:clamp(11.5px,3.3vw,14.5px);color:#5b6f62}
+.pcard .uni{font-size:clamp(12px,3.5vw,15.5px);color:#2b3d31;font-weight:700}
 .pcard .tel{margin-top:8px;display:inline-block;padding:7px 14px;border-radius:99px;background:#137a43;color:#fff;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-decoration:none;white-space:nowrap}
 .sign .copy{display:block;margin-top:14px;color:#d6efdd;font-size:13px}
 .sign{text-align:center;margin:26px 0 0;padding-top:0;border-top:0;color:#fff;font-size:15px}
@@ -129,9 +129,10 @@ td:last-child{font-size:26px;font-weight:800;letter-spacing:-.01em}
         <b id="pname">Deivid Lorenzo Bolaños Muñoz</b>
         <span class="role">Ingeniero Agroindustrial</span>
         <span class="uni">Universidad del Cauca</span>
-        <a class="tel" href="tel:+573112772224">📱 311 277 2224</a>
       </div>
       <a class="mail" href="mailto:preciocafepergamino@gmail.com" style="flex-basis:100%;text-align:center;margin-top:2px;padding-top:10px;border-top:1px solid #e3ece5;color:#137a43;font-weight:800;font-size:clamp(13px,4vw,16px);text-decoration:none;white-space:nowrap">✉️ preciocafepergamino@gmail.com</a>
+      <a class="wa" href="https://wa.me/573112772224" target="_blank" rel="noopener" style="flex-basis:100%;text-align:center;color:#128c4a;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-decoration:none;white-space:nowrap"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#25D366"/><path d="M11.6 9.5c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.4-3.4z" fill="#fff"/></svg>311 277 2224</a>
+      <span class="loc" style="flex-basis:100%;text-align:center;color:#5b6f62;font-size:clamp(13px,3.8vw,15px);margin-top:-2px">San Agustín, Huila, Colombia</span>
     </div>
     <span class="copy">© 2026 Precio del Café Pergamino en Colombia. Diseño y contenido protegidos por derechos de autor.</span>
   </footer>
@@ -156,7 +157,7 @@ $("src").innerHTML=
   '<span>Federación Nacional de Cafeteros</span>'+
   '<span>Precios de referencia por factor de rendimiento</span>'+
   '<span class="bar"><span class="b1">Precios Federación: '+fecha+'</span><span class="b2">Precio Interno FR 94: <span class="num">'+cop(BOL.carga)+'</span></span></span>'+
-  '<a class="s-pdf" href="https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf" target="_blank" rel="noopener">Ver boletín oficial (PDF)</a>';
+  '<a class="s-pdf" href="https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf" target="_blank" rel="noopener">Ver Boletín Oficial FNC (PDF)</a>';
 $("topbar").textContent="Precios Federación: "+fecha;};
 renderSrc();
 
@@ -179,7 +180,7 @@ document.querySelector(".seg").addEventListener("click",e=>{
   unit=b.dataset.u;
   document.querySelectorAll(".seg button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
   $("lbl").innerHTML=LBL[unit];kgIn.placeholder=PH[unit];
-  if(kgNow>0){const nv=unit==="cg"?kgNow/125:kgNow;kgIn.value=nf(nv,3).replace(/\./g,"")}
+  kgIn.value="";
   calc();
 });
 
