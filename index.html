@@ -51,7 +51,7 @@ input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-he
 .inw{position:relative;width:min(100%,260px);margin:0 auto}.inw input{width:100%;text-align:left;padding:0 0 0 90px}.und{position:absolute;left:150px;top:50%;transform:translateY(-50%);font:800 18px "Nunito Sans",sans-serif;color:#137a43;pointer-events:none}
 .eqv{margin:16px auto 0;width:fit-content;max-width:100%;padding:6px 16px;border-radius:99px;background:#fff6cc;border:2px solid #f2c46b;color:#14231a;font-weight:800;font-size:clamp(14px,4.2vw,17px);text-align:center}
 .acu{margin:18px 0 0;text-align:center}
-.acu h2{margin:0 0 12px;text-wrap:balance;color:#137a43;letter-spacing:.01em;font:900 clamp(17px,5vw,23px)/1.2 "Nunito Sans",sans-serif}
+.acu h2{margin:0 0 14px;padding:8px 12px;border-radius:14px;background:#137a43;box-shadow:0 3px 0 #0b4f2a;text-wrap:balance;color:#fff;letter-spacing:.01em;font:900 clamp(15px,4.4vw,21px)/1.25 "Nunito Sans",sans-serif}
 .acl{display:block;text-wrap:balance;width:fit-content;max-width:100%;margin:0 auto 14px;color:#2b3d31;font-weight:700;font-size:clamp(13.5px,4vw,16px)}.acl b{color:#14231a}
 .aci{position:relative;width:min(100%,260px);margin:0 auto}.aci span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:900 26px "Nunito Sans",sans-serif;color:#137a43;pointer-events:none}
 .aci input{width:100%;min-height:52px;padding:0 14px 0 40px;border-radius:14px;border:2px solid #f2c46b;background:#fff9e0;font:800 26px "Nunito Sans",sans-serif;color:#14231a;text-align:center;box-sizing:border-box;outline:none}
@@ -59,6 +59,7 @@ input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-he
 .acf{margin:0 0 10px}.acs{display:block;margin:0 0 5px;color:#2b3d31;font-weight:800;font-size:clamp(14px,4.1vw,16px)}
 .aqi span.aqu{left:auto;right:16px;font-size:18px}.aqi input{padding:0 64px 0 64px;background:#eef6f0;border-color:#a9d3b6}
 .acq{margin:8px 0 0;text-wrap:balance;color:#5d7064;font-size:13.5px;font-weight:700}
+#aseg{background:#fffbea;border-color:#f2e2a6}#aseg button.on{background:#ffe600;color:#14231a;box-shadow:0 3px 0 #d9b800}
 .acr{box-sizing:border-box;width:min(100%,260px);height:52px;display:flex;align-items:center;justify-content:center;margin:4px auto 0;padding:0 10px;border-radius:14px;background:#eaf6ee;border:2px solid #137a43;color:#14231a}
 .acr1{display:block;font-weight:800;font-size:15px;opacity:.95}.acr strong{display:block;font:900 26px/1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
 .acr2{display:block;margin:8px 0 0;font-size:13.5px;text-wrap:balance;font-weight:700;color:#2b3d31}
@@ -244,7 +245,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitName);
 
 /* Al bajar o tocar la tabla, se cierra el teclado para ver todos los factores */
 let y0=0,ready=false;
-const KBI=["acp","aqk"].map(id=>$(id)).filter(Boolean),kbA=()=>KBI.includes(document.activeElement);KBI.forEach(x=>x.addEventListener("focus",()=>{ready=false;setTimeout(()=>{y0=window.scrollY;ready=true},600)}));
+const KBI=["acp","aqk"].map(id=>$(id)).filter(Boolean),kbA=()=>KBI.includes(document.activeElement);const toEnd=x=>{const n=x.value.length;try{x.setSelectionRange(n,n)}catch(e){}};KBI.forEach(x=>{["focus","click","mouseup","touchend"].forEach(ev=>x.addEventListener(ev,()=>setTimeout(()=>toEnd(x),0)))});KBI.forEach(x=>x.addEventListener("focus",()=>{ready=false;setTimeout(()=>{y0=window.scrollY;ready=true},600)}));
 window.addEventListener("scroll",()=>{if(ready&&kbA()&&Math.abs(window.scrollY-y0)>12)document.activeElement.blur()},{passive:true});
 document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").focus()}});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});
 }
