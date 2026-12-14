@@ -80,6 +80,15 @@ label.alb::before,label.alb::after{content:none!important;display:none!important
 .agrid div{padding:6px 6px;border-radius:12px;background:#eef6f0;border:1px solid #cfe5d6;text-align:center}
 .agrid .geq{grid-column:1/-1}.agrid .geq b{font-size:clamp(15px,4.4vw,19px);line-height:1.3;text-wrap:balance}.agrid .gq{display:flex;align-items:center;justify-content:center;min-height:48px}.agrid small{display:block;color:#2b3d31;font-weight:800;font-size:clamp(12px,3.4vw,14px)}.agrid b{display:block;color:#14231a;font-weight:900;font-size:clamp(16px,4.8vw,20px);font-variant-numeric:tabular-nums}
 .arec{text-wrap:balance;text-align:center;width:fit-content;max-width:100%;margin:12px auto 0;padding:5px 14px;border-radius:99px;background:#fff6cc;border:2px solid #f2c46b;color:#14231a;font-weight:800;font-size:clamp(13px,3.8vw,15.5px)}
+.ind{margin:24px 0 0;text-align:center}.ind h2{margin:0 0 10px;color:#fff;font:900 clamp(18px,5.2vw,24px)/1.2 "Nunito Sans",sans-serif}
+.indg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.indc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;border-radius:18px;background:#fff;text-decoration:none;color:#14231a;box-shadow:0 6px 16px rgba(0,30,10,.25)}
+.indt{font-weight:800;font-size:clamp(13px,3.7vw,15px);color:#137a43;line-height:1.2}
+.indc strong{font:900 clamp(20px,6vw,26px)/1.15 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
+.indc small{font-weight:700;font-size:12px;color:#5d7064;line-height:1.25}
+.indl .indb{white-space:nowrap;margin-top:4px;padding:4px 10px;border-radius:99px;background:#137a43;color:#fff;font-weight:900;font-size:13px}
+.indl:active{transform:scale(.97)}
+.indx{margin:10px 8px 0;color:#d6efdd;font-size:13.5px;font-weight:700;text-wrap:balance}
 .acr{box-sizing:border-box;width:min(100%,260px);height:52px;display:flex;align-items:center;justify-content:center;margin:4px auto 0;padding:0 10px;border-radius:14px;background:#eaf6ee;border:2px solid #137a43;color:#14231a}
 .acr1{display:block;font-weight:800;font-size:15px;opacity:.95}.acr strong{display:block;font:900 26px/1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
 .acr2{display:block;margin:8px 0 0;font-size:13.5px;text-wrap:balance;font-weight:700;color:#2b3d31}
@@ -180,6 +189,22 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
     </div>
     <p class="spc">¿Quiere anunciar su negocio a caficultores de todo el país? Escríbanos.</p>
   </section>
+  <section class="ind" aria-label="Indicadores del día">
+    <h2>Indicadores del Día</h2>
+    <div class="indg">
+      <div class="indc">
+        <span class="indt">Dólar Hoy (TRM)</span>
+        <strong id="trm">—</strong>
+        <small id="trmv">Superintendencia Financiera</small>
+      </div>
+      <a class="indc indl" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">
+        <span class="indt">Bolsa Nueva York</span>
+        <strong class="indn">Café C</strong>
+        <small class="indb">Ver cotización ›</small>
+      </a>
+    </div>
+    <p class="indx">Si la bolsa y el dólar suben, el precio interno del café tiende a subir.</p>
+  </section>
   <p class="src" id="src"></p>
   <section class="seo" aria-label="Información sobre el precio del café">
     <details>
@@ -230,9 +255,7 @@ const fecha=new Date(Y,M-1,D).toLocaleDateString("es-CO",{day:"numeric",month:"l
 $("src").innerHTML=
   '<span class="s-t">Fuente</span>'+
   '<span>Federación Nacional de Cafeteros</span>'+
-  '<span>Precios de referencia por factor de rendimiento</span>'+
-  '<span class="bar"><span class="b1">Precios FNC: '+fecha+'</span><span class="b2">Precio Interno FR 94: <span class="num">'+cop(BOL.carga)+'</span></span></span>'+
-  '<a class="s-pdf" href="https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf" target="_blank" rel="noopener">Ver Boletín Oficial FNC (PDF)</a>';
+  '<span>Precios de referencia por factor de rendimiento</span>';
 $("topbar").innerHTML="Precios FNC: "+fecha+'<span class="tb2">Para 1 carga de 125 kg (café pergamino seco)</span>';};
 renderSrc();
 
@@ -282,6 +305,15 @@ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
   BOL={f:d.f,carga:Number(d.carga),pas:Number(d.pas)||12000,tabla:t};
   renderSrc();calc();
 }).catch(()=>{});
+/* Dólar del día: TRM oficial certificada por la Superintendencia Financiera (datos.gov.co) */
+(function(){const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+ fetch("https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=1",{cache:"no-store"})
+ .then(r=>r.ok?r.json():Promise.reject()).then(d=>{const t=d&&d[0];const v=t&&+t.valor;if(!(v>0))throw 0;
+  $("trm").textContent="$"+v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const f=String(t.vigenciadesde||"").slice(0,10).split("-"),h=String(t.vigenciahasta||"").slice(0,10).split("-");
+  if(f.length===3){const same=h.length===3&&h.join()!==f.join();$("trmv").textContent=same?(h[1]===f[1]?`Vigente ${+f[2]} al ${+h[2]} ${M[+h[1]-1]}`:`Vigente ${+f[2]} ${M[+f[1]-1]} al ${+h[2]} ${M[+h[1]-1]}`):`Vigente ${+f[2]} ${M[+f[1]-1]}`}
+ }).catch(()=>{$("trm").textContent="—";$("trmv").textContent="Consulte en superfinanciera.gov.co"});
+})();
 /* Para instalar como app */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
