@@ -101,6 +101,20 @@ table.indt2 td{font-weight:700}table.indt2 tr.cur td{font-weight:900;font-size:c
 table.indt2 td.up{color:#1e8a3c;font-weight:900}table.indt2 td.dn{color:#c62828;font-weight:900}
 .indm{margin:4px 2px 0;color:#5d7064;font-size:12.5px;font-weight:700;text-align:center;text-wrap:balance}
 .indb2{display:block;width:fit-content;margin:6px auto 0;padding:5px 14px;border-radius:99px;background:#137a43;color:#fff;font-weight:900;font-size:14px;text-decoration:none}
+.indh{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px!important;padding:10px 12px;border-radius:16px;background:linear-gradient(100deg,#0b4f2a 70%,#7cc242 100%);color:#fff!important}
+.indh svg{width:26px;height:26px;color:#fff}.indh span{border-left:3px solid #f2c46b;padding-left:10px}
+.ik{position:relative;margin:0 0 12px;padding:0 0 10px;border:2px solid #0b4f2a;border-radius:18px;background:#fff;text-align:left;overflow:hidden}
+.ikt{display:inline-block;max-width:calc(100% - 10px);margin:0 0 6px;padding:6px 40px 6px 14px;background:linear-gradient(100deg,#0b4f2a calc(100% - 30px),#7cc242 calc(100% - 30px));clip-path:polygon(0 0,100% 0,92% 100%,0 100%);color:#fff;font:900 clamp(15px,4.4vw,19px)/1.2 "Nunito Sans",sans-serif;border-radius:16px 0 0 0}
+.ikb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:0 10px}
+.ikl{min-width:0;text-align:center}.ikv{display:block;color:#0b4f2a;font:900 clamp(30px,9.5vw,44px)/1.05 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ikv small{font-size:.38em;font-weight:900;margin-left:4px}
+.ikp{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:10px;background:#eef0ef;color:#14231a;font-weight:700;font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.3}.ikp b{font-weight:900}
+.ikr{display:flex;flex-direction:column;align-items:center;gap:4px;padding-left:8px;border-left:2px solid #dfe7e2}
+.ikd{font:900 clamp(16px,4.8vw,22px)/1.1 "Nunito Sans",sans-serif;white-space:nowrap}.ikc{padding:2px 10px;border-radius:12px;font:900 clamp(14px,4vw,18px)/1.3 "Nunito Sans",sans-serif;white-space:nowrap}
+.ikd.up{color:#1e8a3c}.ikc.up{color:#1e8a3c;background:#e3f4e8}.ikd.dn{color:#c62828}.ikc.dn{color:#c62828;background:#fbe3e3}.ikd.eq,.ikc.eq{color:#5d7064}
+.ikf{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 8px 0;color:#14231a;font-weight:700;font-size:clamp(13px,3.8vw,15px)}.ikf svg{width:20px;height:20px;color:#137a43;flex:none}
+.ifoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:16px;background:#fff;text-align:left;font-size:12.5px;color:#14231a;line-height:1.35}
+.ifoot p{margin:0}.ifoot b{color:#137a43}.ifi{display:flex;gap:6px;align-items:center;border-left:2px solid #dfe7e2;padding-left:10px;font-weight:700}.ifi svg{width:22px;height:22px;flex:none;color:#137a43}
 .indx{margin:10px 8px 0;color:#d6efdd;font-size:13.5px;font-weight:700;text-wrap:balance}
 .acr{box-sizing:border-box;width:min(100%,260px);height:52px;display:flex;align-items:center;justify-content:center;margin:4px auto 0;padding:0 10px;border-radius:14px;background:#eaf6ee;border:2px solid #137a43;color:#14231a}
 .acr1{display:block;font-weight:800;font-size:15px;opacity:.95}.acr strong{display:block;font:900 26px/1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
@@ -203,35 +217,25 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
     <p class="spc">¿Quiere anunciar su negocio a caficultores de todo el país? Escríbanos.</p>
   </section>
   <section class="ind" aria-label="Indicadores del día">
-    <h2>Indicadores del Día</h2>
-    <div class="indk">
-      <h3>Dólar TRM (Oficial)</h3>
-      <table class="indt2">
-        <thead><tr><th>Concepto</th><th>Valor</th></tr></thead>
-        <tbody>
-          <tr><td id="trmAl">TRM anterior</td><td id="trmA">—</td></tr>
-          <tr class="cur"><td id="trmNl">TRM actual</td><td id="trm">…</td></tr>
-          <tr><td>Diferencia</td><td id="trmD">—</td></tr>
-          <tr><td>Variación</td><td id="trmP">—</td></tr>
-        </tbody>
-      </table>
-      <p class="indm">Certificada por la Superintendencia Financiera. El dólar del mercado cambia durante el día.</p>
+    <h2 class="indh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span>Indicadores del Día</span></h2>
+    <div class="ik">
+      <h3 class="ikt">Dólar TRM (Oficial)</h3>
+      <div class="ikb">
+        <div class="ikl"><strong class="ikv" id="trm">…</strong><span class="ikp" id="trmPrev"></span></div>
+        <div class="ikr"><span class="ikd" id="trmD"></span><span class="ikc" id="trmP"></span></div>
+      </div>
+      <p class="ikf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="trmVig"></span></p>
     </div>
-    <div class="indk">
-      <h3>Bolsa de Nueva York (Café C)</h3>
-      <table class="indt2">
-        <thead><tr><th>Concepto</th><th>Valor</th></tr></thead>
-        <tbody>
-          <tr><td id="nyAl">Cierre anterior</td><td id="nyA">—</td></tr>
-          <tr class="cur"><td id="nyNl">Cierre actual</td><td id="nyv">…</td></tr>
-          <tr><td>Diferencia</td><td id="nyD">—</td></tr>
-          <tr><td>Variación</td><td id="nyP">—</td></tr>
-        </tbody>
-      </table>
-      <p class="indm">Centavos de dólar por libra, según el boletín de la FNC.</p>
+    <div class="ik">
+      <h3 class="ikt">Bolsa de Nueva York (Café C)</h3>
+      <div class="ikb">
+        <div class="ikl"><strong class="ikv"><span id="nyv">…</span><small>¢US$/lb</small></strong><span class="ikp" id="nyPrev"></span></div>
+        <div class="ikr"><span class="ikd" id="nyD"></span><span class="ikc" id="nyP"></span></div>
+      </div>
+      <p class="ikf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="nyVig"></span></p>
       <a class="indb2" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">Ver cotización en tiempo real ›</a>
     </div>
-    <p class="indx">Si la bolsa y el dólar suben, el precio interno del café tiende a subir.</p>
+    <div class="ifoot"><p><b>Fuente:</b> Superintendencia Financiera de Colombia (TRM) y boletín FNC (Bolsa de Nueva York, Café C).</p><p class="ifi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>El dólar y el precio del café cambian durante el día.</span></p></div>
   </section>
   <p class="src" id="src"></p>
   <section class="seo" aria-label="Información sobre el precio del café">
@@ -337,20 +341,25 @@ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
 const IM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const fdate=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" "+IM[+d[1]-1]:""};
 const fnum=(v,dec)=>(dec?"$":"")+Math.abs(v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fillInd=(p,o)=>{/* p: prefijo de ids; o:{v,a,vd,ad,cur,lab,labA} */
- const dec=p==="trm";
- if(o.v>0){$(p==="trm"?"trm":"nyv").textContent=fnum(o.v,dec);$(p+"Nl").textContent=o.lab+(o.vd?" ("+o.vd+")":"")}
- if(o.a>0){$(p+"A").textContent=fnum(o.a,dec);$(p+"Al").textContent=o.labA+(o.ad?" ("+o.ad+")":"")}
- const D=$(p+"D"),P=$(p+"P");D.className=P.className="";
+const fillInd=(p,o)=>{const dec=p==="trm",V=$(p==="trm"?"trm":"nyv");
+ if(o.v>0)V.textContent=dec?fnum(o.v,1):o.v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const pv=$(p+"Prev");pv.innerHTML=o.a>0?`${o.labA}${o.ad?" ("+o.ad+")":""}: <b>${dec?fnum(o.a,1):o.a.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})}</b>`:"";pv.hidden=!(o.a>0);
+ $(p+"Vig").textContent=o.vtxt||"";
+ const D=$(p+"D"),P=$(p+"P");D.className="ikd";P.className="ikc";
  if(o.v>0&&o.a>0){const d=o.v-o.a,pc=d/o.a*100;
-  if(Math.abs(d)<0.005){D.textContent="Sin cambio";P.textContent="0,00 %"}
-  else{const cl=d>0?"up":"dn",sg=d>0?"▲ +":"▼ −";D.className=P.className=cl;D.textContent=sg+fnum(d,dec);
-   P.textContent=sg+Math.abs(pc).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})+" %"}}
- else{D.textContent="—";P.textContent="—"}};
+  if(Math.abs(d)<0.005){D.classList.add("eq");P.classList.add("eq");D.textContent="=";P.textContent="0,00 %"}
+  else{const cl=d>0?"up":"dn";D.classList.add(cl);P.classList.add(cl);D.textContent=(d>0?"▲ +":"▼ −")+fnum(d,dec);
+   P.textContent=(d>0?"+":"−")+Math.abs(pc).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})+" %"}}
+ else{D.textContent="";P.textContent=""}
+ $(p+"D").parentElement.hidden=!(o.v>0&&o.a>0)};
+const IML=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fdl=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" de "+IML[+d[1]-1]:""};
 const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slice(5,7)===String(h).slice(5,7)?(+String(d).slice(8,10))+" al "+b:a+" al "+b):a};
 /* Dólar: TRM oficial (datos.gov.co, Superintendencia Financiera); respaldo data.json y valor fijo */
 (function(){const DEF={v:3507.07,d:"2026-12-12",h:"2026-12-14",a:3530.93,ad:"2026-12-11"};
- const put=o=>fillInd("trm",{v:o.v,a:o.a,vd:vig(o.d,o.h),ad:fdate(o.ad),lab:"TRM actual",labA:"TRM anterior"});
+ const put=o=>{const a=String(o.d||"").slice(0,10),b=String(o.h||"").slice(0,10);
+  const vt=a&&b&&a!==b?(a.slice(5,7)===b.slice(5,7)?`Vigente del ${+a.slice(8,10)} al ${fdl(b)}`:`Vigente del ${fdl(a)} al ${fdl(b)}`):(a?`Vigente el ${fdl(a)}`:"");
+  fillInd("trm",{v:o.v,a:o.a,ad:fdate(o.ad),labA:"TRM anterior",vtxt:vt})};
  const backup=()=>fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.trm;
    if(t&&t.v>0)put({v:+t.v,d:t.d,h:t.h,a:+d.trm_ant||0,ad:d.trm_ant_d});else put(DEF)}).catch(()=>put(DEF));
  fetch("https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2",{cache:"no-store"})
@@ -359,7 +368,7 @@ const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slic
 })();
 /* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
 (function(){const DEF={v:273.10,f:"2026-12-11",a:275.45,af:"2026-12-10"};
- const put=(v,f,a,af)=>fillInd("ny",{v,a,vd:fdate(f),ad:fdate(af),lab:"Cierre actual",labA:"Cierre anterior"});
+ const put=(v,f,a,af)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f):""});
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d&&d.ny>0){const s=d.f===DEF.f&&!(d.ny_ant>0);put(+d.ny,d.f,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f)}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
 })();
