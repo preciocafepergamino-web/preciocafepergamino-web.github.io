@@ -91,6 +91,16 @@ label.alb::before,label.alb::after{content:none!important;display:none!important
 .indc small.indm{font-size:11.5px;color:#7b8c81;font-weight:700;margin-top:2px;text-wrap:balance}
 .trml{display:inline-block;padding:4px 12px;border-radius:99px;background:#137a43;color:#fff;font:900 14px "Nunito Sans",sans-serif;text-decoration:none}
 .chg{font-weight:900;font-size:clamp(12.5px,3.6vw,14.5px);line-height:1.2;font-variant-numeric:tabular-nums}.chg:empty{display:none}.chg.up{color:#1e8a3c}.chg.dn{color:#c62828}.chg.eq{color:#5d7064}
+.indk{margin:0 0 10px;padding:8px 12px 8px;border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(0,30,10,.25);text-align:left}
+.indk h3{margin:0 0 2px;color:#137a43;font:900 clamp(16px,4.6vw,19px)/1.2 "Nunito Sans",sans-serif;text-align:center}
+table.indt2{width:100%;border-collapse:collapse;border-spacing:0}
+table.indt2 th,table.indt2 td{padding:3px 4px!important;line-height:1.3;border-bottom:1px solid #e3ece5;text-align:left!important;font-size:clamp(14px,4vw,16px);color:#14231a;background:none}
+table.indt2 th{font-weight:900;color:#14231a}table.indt2 th span{all:unset}
+table.indt2 th:last-child,table.indt2 td:last-child{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.indt2 td{font-weight:700}table.indt2 tr.cur td{font-weight:900;font-size:clamp(15px,4.4vw,18px)}
+table.indt2 td.up{color:#1e8a3c;font-weight:900}table.indt2 td.dn{color:#c62828;font-weight:900}
+.indm{margin:4px 2px 0;color:#5d7064;font-size:12.5px;font-weight:700;text-align:center;text-wrap:balance}
+.indb2{display:block;width:fit-content;margin:6px auto 0;padding:5px 14px;border-radius:99px;background:#137a43;color:#fff;font-weight:900;font-size:14px;text-decoration:none}
 .indx{margin:10px 8px 0;color:#d6efdd;font-size:13.5px;font-weight:700;text-wrap:balance}
 .acr{box-sizing:border-box;width:min(100%,260px);height:52px;display:flex;align-items:center;justify-content:center;margin:4px auto 0;padding:0 10px;border-radius:14px;background:#eaf6ee;border:2px solid #137a43;color:#14231a}
 .acr1{display:block;font-weight:800;font-size:15px;opacity:.95}.acr strong{display:block;font:900 26px/1 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
@@ -194,21 +204,32 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
   </section>
   <section class="ind" aria-label="Indicadores del día">
     <h2>Indicadores del Día</h2>
-    <div class="indg">
-      <div class="indc">
-        <span class="indt">Dólar TRM (Oficial)</span>
-        <strong id="trm">…</strong>
-        <span class="chg" id="trmc"></span>
-        <small id="trmv">Cargando…</small>
-        <small class="indm">El dólar del mercado cambia durante el día</small>
-      </div>
-      <a class="indc indl" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">
-        <span class="indt">Bolsa Nueva York</span>
-        <strong class="indn" id="nyv">Café C</strong>
-        <span class="chg" id="nyc"></span>
-        <small id="nyd">Cierre en centavos de dólar por libra</small>
-        <small class="indb">Ver cotización ›</small>
-      </a>
+    <div class="indk">
+      <h3>Dólar TRM (Oficial)</h3>
+      <table class="indt2">
+        <thead><tr><th>Concepto</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td id="trmAl">TRM anterior</td><td id="trmA">—</td></tr>
+          <tr class="cur"><td id="trmNl">TRM actual</td><td id="trm">…</td></tr>
+          <tr><td>Diferencia</td><td id="trmD">—</td></tr>
+          <tr><td>Variación</td><td id="trmP">—</td></tr>
+        </tbody>
+      </table>
+      <p class="indm">Certificada por la Superintendencia Financiera. El dólar del mercado cambia durante el día.</p>
+    </div>
+    <div class="indk">
+      <h3>Bolsa de Nueva York (Café C)</h3>
+      <table class="indt2">
+        <thead><tr><th>Concepto</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td id="nyAl">Cierre anterior</td><td id="nyA">—</td></tr>
+          <tr class="cur"><td id="nyNl">Cierre actual</td><td id="nyv">…</td></tr>
+          <tr><td>Diferencia</td><td id="nyD">—</td></tr>
+          <tr><td>Variación</td><td id="nyP">—</td></tr>
+        </tbody>
+      </table>
+      <p class="indm">Centavos de dólar por libra, según el boletín de la FNC.</p>
+      <a class="indb2" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">Ver cotización en tiempo real ›</a>
     </div>
     <p class="indx">Si la bolsa y el dólar suben, el precio interno del café tiende a subir.</p>
   </section>
@@ -312,29 +333,35 @@ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
   BOL={f:d.f,carga:Number(d.carga),pas:Number(d.pas)||12000,tabla:t};
   renderSrc();calc();
 }).catch(()=>{});
-/* Muestra si sube o baja: ▲ verde / ▼ rojo */
-const chg=(id,v,a,dec)=>{const el=$(id);if(!el)return;if(!(v>0&&a>0)){el.textContent="";el.className="chg";return}
- const d=v-a,p=d/a*100,f=x=>Math.abs(x).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
- if(Math.abs(d)<0.005){el.className="chg eq";el.textContent="= Sin cambio";return}
- el.className="chg "+(d>0?"up":"dn");el.textContent=(d>0?"▲ +":"▼ −")+(dec?"$":"")+f(d)+" ("+(d>0?"+":"−")+f(p)+" %)"};
-/* Dólar del día: TRM oficial certificada por la Superintendencia Financiera (datos.gov.co; respaldo: data.json) */
-(function(){const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
- const show=(v,d,h)=>{if(!(v>0))return false;$("trm").textContent="$"+v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const f=String(d||"").slice(0,10).split("-"),g=String(h||"").slice(0,10).split("-");
-  if(f.length===3){const two=g.length===3&&g.join()!==f.join();$("trmv").textContent=two?(g[1]===f[1]?`Vigente ${+f[2]} al ${+g[2]} ${M[+g[1]-1]}`:`Vigente ${+f[2]} ${M[+f[1]-1]} al ${+g[2]} ${M[+g[1]-1]}`):`Vigente ${+f[2]} ${M[+f[1]-1]}`}
-  return true};
- const fail=()=>{$("trm").innerHTML='<a class="trml" href="https://www.superfinanciera.gov.co/publicaciones/60819/tasa-de-cambio-representativa-del-mercado-trm-60819/" target="_blank" rel="noopener">Consultar TRM ›</a>';$("trmv").textContent="Superintendencia Financiera"};
- const TRM_DEF={v:3507.07,a:3530.93,d:"2026-12-12",h:"2026-12-14"};
- const last=()=>{if(!show(TRM_DEF.v,TRM_DEF.d,TRM_DEF.h))fail();else chg("trmc",TRM_DEF.v,TRM_DEF.a,1)};
- const backup=()=>fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.trm;if(!(t&&show(+t.v,t.d,t.h)))last();else chg("trmc",+t.v,+d.trm_ant,1)}).catch(last);
+/* Indicadores: valor anterior, actual, diferencia y variación */
+const IM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fdate=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" "+IM[+d[1]-1]:""};
+const fnum=(v,dec)=>(dec?"$":"")+Math.abs(v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fillInd=(p,o)=>{/* p: prefijo de ids; o:{v,a,vd,ad,cur,lab,labA} */
+ const dec=p==="trm";
+ if(o.v>0){$(p==="trm"?"trm":"nyv").textContent=fnum(o.v,dec);$(p+"Nl").textContent=o.lab+(o.vd?" ("+o.vd+")":"")}
+ if(o.a>0){$(p+"A").textContent=fnum(o.a,dec);$(p+"Al").textContent=o.labA+(o.ad?" ("+o.ad+")":"")}
+ const D=$(p+"D"),P=$(p+"P");D.className=P.className="";
+ if(o.v>0&&o.a>0){const d=o.v-o.a,pc=d/o.a*100;
+  if(Math.abs(d)<0.005){D.textContent="Sin cambio";P.textContent="0,00 %"}
+  else{const cl=d>0?"up":"dn",sg=d>0?"▲ +":"▼ −";D.className=P.className=cl;D.textContent=sg+fnum(d,dec);
+   P.textContent=sg+Math.abs(pc).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})+" %"}}
+ else{D.textContent="—";P.textContent="—"}};
+const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slice(5,7)===String(h).slice(5,7)?(+String(d).slice(8,10))+" al "+b:a+" al "+b):a};
+/* Dólar: TRM oficial (datos.gov.co, Superintendencia Financiera); respaldo data.json y valor fijo */
+(function(){const DEF={v:3507.07,d:"2026-12-12",h:"2026-12-14",a:3530.93,ad:"2026-12-11"};
+ const put=o=>fillInd("trm",{v:o.v,a:o.a,vd:vig(o.d,o.h),ad:fdate(o.ad),lab:"TRM actual",labA:"TRM anterior"});
+ const backup=()=>fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.trm;
+   if(t&&t.v>0)put({v:+t.v,d:t.d,h:t.h,a:+d.trm_ant||0,ad:d.trm_ant_d});else put(DEF)}).catch(()=>put(DEF));
  fetch("https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2",{cache:"no-store"})
- .then(r=>r.ok?r.json():Promise.reject()).then(d=>{const t=d&&d[0];if(!(t&&show(+t.valor,t.vigenciadesde,t.vigenciahasta)))throw 0;chg("trmc",+t.valor,d[1]&&+d[1].valor,1)}).catch(backup);
+ .then(r=>r.ok?r.json():Promise.reject()).then(d=>{const t=d&&d[0],u=d&&d[1];if(!(t&&+t.valor>0))throw 0;
+   put({v:+t.valor,d:t.vigenciadesde,h:t.vigenciahasta,a:u?+u.valor:0,ad:u&&u.vigenciadesde})}).catch(backup);
 })();
-/* Cierre del café C en Nueva York, tomado del boletín de la FNC (data.json) */
-(function(){const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],NY_DEF={v:273.10,f:"2026-12-11"};
- const show=(v,f)=>{if(!(v>0))return;$("nyv").textContent=v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const d=String(f||"").split("-");$("nyd").textContent="¢ dólar/libra · Cierre"+(d.length===3?" "+(+d[2])+" "+M[+d[1]-1]:"")};
- fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ny>0){show(+d.ny,d.f);chg("nyc",+d.ny,+d.ny_ant,0)}else show(NY_DEF.v,NY_DEF.f)}).catch(()=>show(NY_DEF.v,NY_DEF.f));
+/* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
+(function(){const DEF={v:273.10,f:"2026-12-11",a:275.45,af:"2026-12-10"};
+ const put=(v,f,a,af)=>fillInd("ny",{v,a,vd:fdate(f),ad:fdate(af),lab:"Cierre actual",labA:"Cierre anterior"});
+ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
+ .then(d=>{if(d&&d.ny>0){const s=d.f===DEF.f&&!(d.ny_ant>0);put(+d.ny,d.f,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f)}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
 })();
 /* Para instalar como app */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
