@@ -84,6 +84,15 @@ def leer_tabla(txt: str):
     return tabla, filas
 
 
+def leer_ny(txt: str):
+    """Cierre del contrato C en Nueva York (centavos de dólar por libra)."""
+    m = re.search(r"contrato\s*c\s*nueva\s*york\s*([\d.,]+)", txt, re.I)
+    if not m:
+        return None
+    v = decimal(m.group(1))
+    return v if 50 <= v <= 1000 else None
+
+
 def main() -> int:
     txt = texto_pdf(descargar(URL))
     fecha = leer_fecha(txt)
@@ -100,14 +109,24 @@ def main() -> int:
     kg_pas, val_pas = decimal(filas[94][2]), entero(filas[94][4])
     pas = round(val_pas / kg_pas / 100) * 100 if kg_pas > 0 else 12000
 
+    ny = leer_ny(txt)
     actual = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    if actual.get("f", "") >= fecha:
+    if actual.get("f", "") > fecha or (actual.get("f") == fecha and (actual.get("ny") or not ny)):
         print(f"Sin boletín nuevo (página: {actual.get('f')}, PDF: {fecha}).")
         return 0
 
     nuevo = {"f": fecha, "carga": tabla[94], "pas": pas,
              "tabla": {str(k): tabla[k] for k in sorted(tabla)},
              "actualizado": date.today().isoformat()}
+    if ny:
+        nuevo["ny"] = ny
+        # Cierre anterior: el del boletín que estaba publicado antes de este
+        if actual.get("f") == fecha:
+            ant, ant_f = actual.get("ny_ant"), actual.get("ny_ant_f")
+        else:
+            ant, ant_f = actual.get("ny"), actual.get("f")
+        if ant:
+            nuevo["ny_ant"], nuevo["ny_ant_f"] = ant, ant_f
     DATA.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Actualizado: boletín {fecha}, FR 94 = ${tabla[94]:,}".replace(",", "."))
     return 0
