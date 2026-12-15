@@ -55,7 +55,8 @@ input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-he
 .acl{display:block;text-wrap:balance;width:fit-content;max-width:100%;margin:0 auto 14px;color:#2b3d31;font-weight:700;font-size:clamp(13.5px,4vw,16px)}.acl b{color:#14231a}
 .aci{position:relative;width:min(100%,260px);margin:0 auto}.aci span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:900 26px "Nunito Sans",sans-serif;color:#137a43;pointer-events:none}
 .aci input{width:100%;min-height:52px;padding:0 14px 0 40px;border-radius:14px;border:2px solid #f2c46b;background:#fff9e0;font:800 26px "Nunito Sans",sans-serif;color:#14231a;text-align:center;box-sizing:border-box;outline:none}
-.aci input:focus{border-color:#137a43;box-shadow:0 0 0 4px rgba(19,122,67,.18)}.aci input:focus::placeholder{color:transparent}
+.aci input:focus{border-color:#137a43;box-shadow:0 0 0 4px rgba(19,122,67,.18)}
+.apanel .arow .aci input{background:#eef7f0;border-color:#9fcdae}.apanel .arow .aci input:focus{border-color:#137a43}.aci input:focus::placeholder{color:transparent}
 .acf{margin:0 0 10px}.acs{display:block;margin:0 0 5px;color:#2b3d31;font-weight:800;font-size:clamp(14px,4.1vw,16px)}
 .aqi span.aqu{left:auto;right:16px;font-size:18px}.aqi input{padding:0 64px 0 64px;background:#eef6f0;border-color:#a9d3b6}
 .acq{margin:8px 0 0;text-wrap:balance;color:#5d7064;font-size:13.5px;font-weight:700}
@@ -202,12 +203,12 @@ td.kgc{font-size:clamp(12.5px,3.6vw,20px);font-weight:800;color:#2b3d31}
         <div class="asel"><select id="aunit"><option value="kg">Kilogramos En Báscula</option><option value="cg">Número De Cargas</option></select></div>
       </div>
       <div class="arow">
-      <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span>Precio Acordado<br>por carga <span style="white-space:nowrap">(125 kg)</span></span></label>
-      <div class="aci"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="0"></div>
+      <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M12 6V4"/><path d="M6 6l-2 5h16l-2-5"/><rect x="4" y="11" width="16" height="9" rx="2"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 15.5l1-1.5"/></svg><span><span id="aqlt">Peso en Báscula</span><br><span id="aqls">en kilos</span></span></label>
+      <div class="inw"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div>
     </div>
       <div class="arow">
-      <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M12 6V4"/><path d="M6 6l-2 5h16l-2-5"/><rect x="4" y="11" width="16" height="9" rx="2"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 15.5l1-1.5"/></svg><span><span id="aqlt">Peso en Báscula</span><br><span id="aqls">en kilos</span></span></label>
-      <div class="inw"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div>
+      <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span>Precio Acordado<br>por carga <span style="white-space:nowrap">(125 kg)</span></span></label>
+      <div class="aci"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0"></div>
     </div>
     </div>
     <div class="ares" id="acr">
@@ -408,7 +409,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitName);
 let y0=0,ready=false;
 const KBI=["acp","aqk"].map(id=>$(id)).filter(Boolean),kbA=()=>KBI.includes(document.activeElement);const toEnd=x=>{const n=x.value.length;try{x.setSelectionRange(n,n)}catch(e){}};KBI.forEach(x=>{["focus","click","mouseup","touchend"].forEach(ev=>x.addEventListener(ev,()=>setTimeout(()=>toEnd(x),0)))});KBI.forEach(x=>x.addEventListener("focus",()=>{ready=false;setTimeout(()=>{y0=window.scrollY;ready=true},600)}));
 window.addEventListener("scroll",()=>{if(ready&&kbA()&&Math.abs(window.scrollY-y0)>12)document.activeElement.blur()},{passive:true});
-document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").focus()}});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});
+document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("acp").focus()}});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("acp").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});
 }
 </script>
 </body>
