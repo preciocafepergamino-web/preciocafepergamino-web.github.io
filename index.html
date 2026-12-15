@@ -226,7 +226,7 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
       <p class="ikf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="nyVig"></span></p>
       <a class="indb2" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">Ver cotización en tiempo real ›</a>
     </div>
-    <div class="ifoot"><p><b>Fuente:</b> Superintendencia Financiera de Colombia (TRM) y boletín FNC (Bolsa de Nueva York, Café C).</p><p class="ifi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>El dólar y el precio del café cambian durante el día.</span></p></div>
+    <div class="ifoot"><p><b>Fuente:</b> Superintendencia Financiera de Colombia (TRM). Bolsa de Nueva York (Café C): Yahoo Finance al cierre y luego boletín FNC.</p><p class="ifi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>El dólar y el precio del café cambian durante el día.</span></p></div>
   </section>
   <div class="sep" aria-hidden="true" style="margin-top:12px"><span></span><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="7" ry="10" fill="#ffd400" transform="rotate(25 13 13)"/><path d="M10 5c4 3 1 11 6 16" stroke="#7a3410" stroke-width="1.8" fill="none"/></svg><span></span></div>
   <section class="sponsors" aria-label="Enlaces de interés">
@@ -371,9 +371,9 @@ const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slic
 })();
 /* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
 (function(){const DEF={v:273.10,f:"2026-12-11",a:275.45,af:"2026-12-10"};
- const put=(v,f,a,af)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f):""});
+ const put=(v,f,a,af,src)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f)+(src==="yahoo"?" · Yahoo Finance":src==="fnc"?" · boletín FNC":""):""});
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
- .then(d=>{if(d&&d.ny>0){const s=d.f===DEF.f&&!(d.ny_ant>0);put(+d.ny,d.f,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f)}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
+ .then(d=>{if(d&&d.ny>0){const nf=d.ny_f||d.f,s=nf===DEF.f&&!(d.ny_ant>0);put(+d.ny,nf,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f,d.ny_src||"fnc")}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
 })();
 /* Para instalar como app */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
