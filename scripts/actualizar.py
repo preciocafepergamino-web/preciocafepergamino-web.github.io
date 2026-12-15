@@ -1,4 +1,9 @@
-"""Actualiza data.json con el boletín diario de la Federación Nacional de Cafeteros.
+"""Actualiza data.json con el boletín diario de la Federación Nacional de Cafeteros
+y con el cierre del café C en la Bolsa de Nueva York.
+
+Bolsa de Nueva York: apenas cierra la bolsa (1:30 p. m. de Nueva York) se toma el
+cierre de Yahoo Finance (contrato KC=F, ICE). Cuando la FNC publica su boletín de ese
+mismo día, el valor se reemplaza por el "Cierre contrato C Nueva York" del boletín.
 
 Descarga el PDF del boletín, lee la fecha y la tabla "Precios de referencia según
 factor de rendimiento en trilla", revisa que los números cuadren y, solo si hay un
@@ -10,10 +15,14 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 URL = "https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf"
+YAHOO = ["https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=10d&interval=1d",
+         "https://query2.finance.yahoo.com/v8/finance/chart/KC=F?range=10d&interval=1d"]
+NY_TZ = ZoneInfo("America/New_York")
 DATA = Path(__file__).resolve().parent.parent / "data.json"
 MESES = {m: i for i, m in enumerate(
     ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -93,7 +102,26 @@ def leer_ny(txt: str):
     return v if 50 <= v <= 1000 else None
 
 
-def main() -> int:
+def poner_ny(d: dict, valor: float, fecha: str, fuente: str) -> bool:
+    """Guarda el cierre de NY. Si es de un día nuevo, el que estaba pasa a ser el anterior.
+    Un cierre de la FNC nunca se reemplaza por uno de Yahoo del mismo día."""
+    actual_f = d.get("ny_f") or (d.get("f") if d.get("ny") else "")
+    actual_src = d.get("ny_src") or "fnc"
+    if actual_f and fecha < actual_f:
+        return False
+    if fecha == actual_f:
+        if actual_src == "fnc" and fuente == "yahoo":
+            return False
+        if d.get("ny") == valor and actual_src == fuente:
+            return False
+    else:
+        if d.get("ny"):
+            d["ny_ant"], d["ny_ant_f"] = d["ny"], actual_f
+    d["ny"], d["ny_f"], d["ny_src"] = valor, fecha, fuente
+    return True
+
+
+def boletin_fnc(d: dict) -> bool:
     txt = texto_pdf(descargar(URL))
     fecha = leer_fecha(txt)
     tabla, filas = leer_tabla(txt)
@@ -109,27 +137,72 @@ def main() -> int:
     kg_pas, val_pas = decimal(filas[94][2]), entero(filas[94][4])
     pas = round(val_pas / kg_pas / 100) * 100 if kg_pas > 0 else 12000
 
-    ny = leer_ny(txt)
-    actual = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    if actual.get("f", "") > fecha or (actual.get("f") == fecha and (actual.get("ny") or not ny)):
-        print(f"Sin boletín nuevo (página: {actual.get('f')}, PDF: {fecha}).")
-        return 0
+    cambio = False
+    if d.get("f", "") < fecha:
+        d.update({"f": fecha, "carga": tabla[94], "pas": pas,
+                  "tabla": {str(k): tabla[k] for k in sorted(tabla)},
+                  "actualizado": date.today().isoformat()})
+        print(f"FNC: boletín {fecha}, FR 94 = ${tabla[94]:,}".replace(",", "."))
+        cambio = True
+    else:
+        print(f"FNC: sin boletín nuevo (página: {d.get('f')}, PDF: {fecha}).")
 
-    nuevo = {"f": fecha, "carga": tabla[94], "pas": pas,
-             "tabla": {str(k): tabla[k] for k in sorted(tabla)},
-             "actualizado": date.today().isoformat()}
-    if ny:
-        nuevo["ny"] = ny
-        # Cierre anterior: el del boletín que estaba publicado antes de este
-        if actual.get("f") == fecha:
-            ant, ant_f = actual.get("ny_ant"), actual.get("ny_ant_f")
-        else:
-            ant, ant_f = actual.get("ny"), actual.get("f")
-        if ant:
-            nuevo["ny_ant"], nuevo["ny_ant_f"] = ant, ant_f
-    DATA.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Actualizado: boletín {fecha}, FR 94 = ${tabla[94]:,}".replace(",", "."))
-    return 0
+    ny = leer_ny(txt)
+    if ny and poner_ny(d, ny, fecha, "fnc"):
+        print(f"FNC: cierre Nueva York {fecha} = {ny}")
+        cambio = True
+    return cambio
+
+
+def cierre_yahoo(d: dict) -> bool:
+    datos, error = None, None
+    for url in YAHOO:
+        try:
+            datos = json.loads(descargar(url))
+            break
+        except Exception as e:
+            error = e
+    if datos is None:
+        raise ValueError(f"Yahoo no respondió: {error}")
+    r = datos["chart"]["result"][0]
+    tiempos = r.get("timestamp") or []
+    cierres = r["indicators"]["quote"][0].get("close") or []
+    ahora = datetime.now(NY_TZ)
+    hoy = ahora.date().isoformat()
+    for t, c in sorted(zip(tiempos, cierres), reverse=True):
+        if c is None:
+            continue
+        dia = datetime.fromtimestamp(t, NY_TZ).date().isoformat()
+        # El día de hoy solo vale cuando la bolsa ya cerró (1:30 p. m. de Nueva York)
+        if dia == hoy and (ahora.hour, ahora.minute) < (13, 40):
+            continue
+        if dia > hoy:
+            continue
+        valor = round(float(c), 2)
+        if not 50 <= valor <= 1000:
+            raise ValueError(f"Cierre de Yahoo fuera de rango: {valor}")
+        if poner_ny(d, valor, dia, "yahoo"):
+            print(f"Yahoo: cierre Nueva York {dia} = {valor}")
+            return True
+        print(f"Yahoo: sin cambio (cierre {dia} = {valor}).")
+        return False
+    raise ValueError("Yahoo no trajo cierres")
+
+
+def main() -> int:
+    d = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
+    cambio, errores = False, []
+    for nombre, paso in (("FNC", boletin_fnc), ("Yahoo", cierre_yahoo)):
+        try:
+            cambio = paso(d) or cambio
+        except Exception as e:
+            errores.append(f"{nombre}: {e}")
+            print(f"ERROR {nombre}: {e}")
+    if cambio:
+        DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # Si algo falló, termina con error para que GitHub avise por correo
+    # (los cambios que sí se lograron se guardan igual).
+    return 1 if errores else 0
 
 
 if __name__ == "__main__":
