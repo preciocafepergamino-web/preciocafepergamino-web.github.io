@@ -2,8 +2,9 @@ name: Actualizar precio del café
 
 on:
   schedule:
-    # Lunes a viernes, 3:17 p. m. y 5:17 p. m. hora de Colombia (UTC-5)
-    - cron: "17 20,22 * * 1-5"
+    # Lunes a viernes, cada hora de 1:17 p. m. a 7:17 p. m. hora de Colombia (UTC-5)
+    - cron: "17 18-23 * * 1-5"
+    - cron: "17 0 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
