@@ -2,14 +2,19 @@ name: Actualizar precio del café
 
 on:
   schedule:
-    # Lunes a viernes, cada hora de 12:47 p. m. a 7:47 p. m. hora de Colombia (UTC-5)
-    # (la Bolsa de Nueva York cierra a la 1:30 p. m.; la FNC publica en la tarde)
-    - cron: "47 17-23 * * 1-5"
-    - cron: "47 0 * * 2-6"
+    # Lunes a viernes, cada 15 minutos de 12:07 p. m. a 7:52 p. m. hora de Colombia (UTC-5)
+    # (la Bolsa de Nueva York cierra a la 1:30 p. m.; la FNC publica en la tarde).
+    # GitHub a veces retrasa u omite ejecuciones programadas; por eso se revisa seguido.
+    - cron: "7,22,37,52 17-23 * * 1-5"
+    - cron: "7,22,37,52 0 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+
+concurrency:
+  group: actualizar-precio
+  cancel-in-progress: false
 
 jobs:
   actualizar:
@@ -31,5 +36,6 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data.json
             git commit -m "Precio del café: datos actualizados"
+            git pull --rebase --autostash || true
             git push
           fi
