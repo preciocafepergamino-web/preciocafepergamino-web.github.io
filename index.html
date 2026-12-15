@@ -143,16 +143,16 @@ input:focus-visible{outline:3px solid #ffc93c;outline-offset:2px;border-color:#2
 .seg button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
 .conv{position:relative;display:block;width:fit-content;max-width:calc(100% - 4px);margin:8px auto 16px;padding:7px 14px;border-radius:14px;background:#fff6cc;border:2px solid #f2c46b;text-align:center;color:var(--ink);font-weight:800;font-size:clamp(14px,4.2vw,16.5px);line-height:1.25;text-wrap:balance}.conv::before,.conv::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-style:solid}.conv{animation:pk 1.2s ease-in-out infinite}.conv::before{animation:pkb 1.2s ease-in-out infinite}.conv::after{animation:pka 1.2s ease-in-out infinite}@keyframes pk{0%,100%{background-color:#fff6cc;border-color:#f2c46b}50%{background-color:#fff09a;border-color:#ebbf4f}}@keyframes pkb{0%,100%{border-top-color:#f2c46b}50%{border-top-color:#ebbf4f}}@keyframes pka{0%,100%{border-top-color:#fff6cc}50%{border-top-color:#fff09a}}@media (prefers-reduced-motion:reduce){.conv,.conv::before,.conv::after{animation:none}}
 .conv::before{bottom:-12px;border-width:11px 10px 0;border-color:#f2c46b transparent transparent}.conv::after{bottom:-8px;border-width:8px 8px 0;border-color:#fff6cc transparent transparent}
-table{width:100%;border-collapse:separate;border-spacing:clamp(4px,1.8vw,10px) 0}
+table{width:100%;border-collapse:separate;border-spacing:clamp(5px,1.8vw,10px) 0}
 th{text-align:right;padding:0 0 6px;font-weight:800;vertical-align:bottom}
-th span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:clamp(64px,18vw,96px);height:calc(2.3em + 16px);vertical-align:bottom;color:#fff;font-size:clamp(12px,3.5vw,16.5px);line-height:1.15;text-align:center;padding:4px 2px;background:#137a43;border:2px solid #0b5a2f;border-radius:12px;box-shadow:0 2px 0 #0b5a2f}
+th span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;height:calc(2.3em + 16px);vertical-align:bottom;color:#fff;font-size:clamp(11px,3.2vw,16.5px);line-height:1.15;text-align:center;padding:4px 1px;background:#137a43;border:2px solid #0b5a2f;border-radius:12px;box-shadow:0 2px 0 #0b5a2f}
 thead tr{cursor:default}
 th:first-child,td:first-child{text-align:left}
 th,td,th:first-child,td:first-child,#ftb td,#ftb td.num{text-align:center!important}
 td{padding:6px 0;border-top:1px solid var(--line);text-align:right;font-size:18px}
-td.cgc{font-size:clamp(18px,5.6vw,26px);font-weight:800;letter-spacing:-.01em}
-td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
-.fac{display:inline-block;min-width:52px;padding:3px 10px;border-radius:99px;color:#fff;font-weight:800;font-size:19px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+td.cgc{font-size:clamp(15px,4.6vw,26px);font-weight:800;letter-spacing:-.01em}
+td.kgc{font-size:clamp(12.5px,3.6vw,20px);font-weight:800;color:#2b3d31}
+.fac{display:inline-block;min-width:clamp(42px,12vw,52px);padding:3px clamp(6px,2vw,10px);border-radius:99px;color:#fff;font-weight:800;font-size:19px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .tip{margin:18px 0 0;color:var(--soft);background:var(--tint);border-radius:12px;padding:12px 14px;font-size:15px}
 .endnote{margin:14px 0 0;text-align:center;color:var(--soft);font-size:14px}
 .sep{display:flex;align-items:center;gap:12px;margin:26px 8px 18px}
@@ -190,7 +190,7 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
   <p class="bar topbar" id="topbar"></p>
   <section class="card" aria-label="Calculadora por factor" style="padding-top:8px">
     <table>
-      <thead><tr><th><span>Factor</span></th><th><span>Precio por<br>Carga</span></th><th><span>Precio por<br>Kg</span></th></tr></thead>
+      <thead><tr><th><span>Factor</span></th><th><span>Precio por<br>Carga</span></th><th><span>Precio por<br>Kg</span></th><th><span>Precio por<br>Arroba</span></th></tr></thead>
       <tbody id="ftb"></tbody>
     </table>
   </section>
@@ -341,7 +341,7 @@ $("aunit").addEventListener("change",e=>{au=e.target.value==="cg"?"cg":"kg";
   $("aqlt").textContent=au==="cg"?"Número de Cargas":"Peso en Báscula";$("aqls").textContent=au==="cg"?"a vender":"en kilos";aquEl.textContent=au==="cg"?"cargas":"kg";aqk.value="";posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
-  $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td></tr>`).join("");
+  $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"><td><span class="fac" style="background:hsl(${145-(f-88)*18} 62% 38%)">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td><td class="num kgc">${cop(cargaF(f)/10)}</td></tr>`).join("");
 };
 
 calc();acu();
