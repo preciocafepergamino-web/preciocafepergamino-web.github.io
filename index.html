@@ -68,16 +68,19 @@ input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-he
 label.alb{all:unset;display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:56px;padding:8px 10px;border-radius:14px;background:linear-gradient(135deg,#1f8a4c,#0d5a30);color:#fff;text-align:left;cursor:pointer}
 label.alb::before,label.alb::after{content:none!important;display:none!important}
 .alb svg{flex:none;width:clamp(24px,7vw,30px);height:clamp(24px,7vw,30px)}.alb b{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);line-height:1.15}.alb small{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);color:#fff;line-height:1.15}
-.arow .aci,.arow .inw{width:100%;margin:0}.arow .aci input,.arow .inw input{min-height:60px;font-size:clamp(23px,6.8vw,34px)}.arow .inw input{background:#fff9e0;border:2px solid #f2c46b;font-weight:800}.arow .inw input:focus{border-color:#137a43;box-shadow:0 0 0 4px rgba(19,122,67,.18)}.arow .aci input::placeholder,.arow .inw input::placeholder{color:#a3ad9f;opacity:1}.arow .aci span{font-size:clamp(23px,6.8vw,34px)}.arow .und{font-size:clamp(23px,6.8vw,34px);font-weight:900}
-.asel{margin:2px 0 12px;text-align:left}
-label.asl{all:unset;display:block;margin:0 0 6px 2px;font:900 clamp(14px,4vw,16px)/1.25 "Nunito Sans",sans-serif;color:#14231a}
-label.asl::before,label.asl::after{content:none!important;display:none!important}
-.aselw{position:relative}
-.aselw::after{content:"";position:absolute;right:16px;top:50%;transform:translateY(-35%);border:8px solid transparent;border-top:11px solid #7a8580;pointer-events:none}
-.aselw select{display:block;width:100%;min-height:52px;box-sizing:border-box;padding:0 46px 0 16px;border:2px solid #137a43;border-radius:12px;background:#fff;color:#14231a;font:600 clamp(16px,4.6vw,19px) "Nunito Sans",sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none}
-.aselw select:focus{box-shadow:0 0 0 4px rgba(19,122,67,.18)}
+.arow .aci,.arow .inw{width:100%;margin:0}.arow .aci input,.arow .inw input{min-height:56px;font-size:clamp(19px,5.6vw,26px)}.arow .aci span{font-size:clamp(20px,5.8vw,26px)}.arow .und{font-size:clamp(14px,4vw,18px)}
 .acu .seg{margin:0 0 10px;padding:0;gap:8px;background:none;border:0;box-shadow:none;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.acu .seg button{min-height:48px}.acu .seg button.on{background:#ffe600;color:#14231a;box-shadow:0 3px 0 #d9b800}
+.apanel .arow{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:8px;align-items:stretch;margin:0 0 10px}.apanel .arow .aci,.apanel .arow .inw{width:100%;height:100%}.apanel .arow input{height:100%}.aqx{font-weight:700;color:#5d7064}
+.apanel{margin:0 0 4px;padding:0 10px 0;border:2px solid #f2c46b;border-radius:18px;background:#fffdf3}
+.aq{margin:0 0 10px}.apanel label.alb{min-height:56px;padding:6px 10px;gap:8px}.apanel label.alb span{display:block;font-weight:900;font-size:clamp(12.5px,3.5vw,15px);line-height:1.2;color:#fff}.apanel label.alb span span{display:inline}@media (max-width:440px){.apanel label.alb svg{display:none}.apanel .arow{grid-template-columns:minmax(0,52%) minmax(0,1fr)}.apanel label.alb{justify-content:center;text-align:center}.apanel label.alb span{font-size:clamp(12px,3.6vw,14.5px)}.apanel .arow .aci input,.apanel .arow .inw input{font-size:clamp(17px,5vw,22px)}}
+p.aql2,label.aql2{all:unset;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;color:#14231a;font-weight:900;font-size:clamp(14px,4.1vw,17px);line-height:1.2;text-align:center}
+label.aql2::before,label.aql2::after{content:none!important;display:none!important}
+.anum{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#137a43;color:#fff;font-size:14px;font-weight:900}
+.asel{position:relative}.asel::after{content:"";position:absolute;right:16px;top:50%;width:10px;height:10px;border-right:3px solid #137a43;border-bottom:3px solid #137a43;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.asel select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:0 44px 0 16px;border:2px solid #137a43;border-radius:14px;background:#fff;color:#14231a;font:900 clamp(16px,4.6vw,19px) "Nunito Sans",sans-serif;cursor:pointer}
+.asel select:focus{outline:none;box-shadow:0 0 0 4px rgba(19,122,67,.18)}
 .ares{margin:16px 0 0;padding:0 10px 10px;border:2px solid #f2c46b;border-radius:18px;background:#fffdf3}
+label.aqh{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto 10px;padding:5px 14px;white-space:nowrap;border:0;border-radius:0 0 12px 12px;background:#ffe600;color:#14231a;font-weight:900;font-size:clamp(12px,3.6vw,17px);line-height:1.3;letter-spacing:.01em;box-shadow:none;text-align:center;cursor:pointer}label.aqh::before,label.aqh::after{content:none!important;display:none!important}
 .ares-h{width:fit-content;margin:0 auto 10px;padding:5px 18px;border-radius:0 0 12px 12px;background:#ffe600;color:#14231a;font-weight:900;font-size:clamp(14px,4vw,17px);letter-spacing:.02em}
 .atot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#137a43,#0b4f2a);color:#fff}
 .atot svg{flex:none;width:30px;height:30px}.atl{font-weight:800;font-size:clamp(13px,3.8vw,16px);line-height:1.15;text-align:left}
@@ -119,7 +122,7 @@ table.indt2 td.up{color:#1e8a3c;font-weight:900}table.indt2 td.dn{color:#c62828;
 .iku2{margin-top:2px}
 .ikp{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:10px;background:#eef0ef;color:#14231a;font-weight:700;font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.3}.ikp b{font-weight:900}
 .ikr{display:flex;flex-direction:column;align-items:center;gap:4px;padding-left:8px;border-left:2px solid #dfe7e2}
-.ikd{font:900 clamp(21px,6.4vw,28px)/1.1 "Nunito Sans",sans-serif;white-space:nowrap}.ikc{padding:3px 12px;border-radius:14px;font:900 clamp(17px,5vw,22px)/1.3 "Nunito Sans",sans-serif;white-space:nowrap}
+.ikd{font:900 clamp(16px,4.8vw,22px)/1.1 "Nunito Sans",sans-serif;white-space:nowrap}.ikc{padding:2px 10px;border-radius:12px;font:900 clamp(14px,4vw,18px)/1.3 "Nunito Sans",sans-serif;white-space:nowrap}
 .ikd.up{color:#1e8a3c}.ikc.up{color:#1e8a3c;background:#e3f4e8}.ikd.dn{color:#c62828}.ikc.dn{color:#c62828;background:#fbe3e3}.ikd.eq,.ikc.eq{color:#5d7064}
 .ikf{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 8px 0;color:#14231a;font-weight:700;font-size:clamp(13px,3.8vw,15px)}.ikf svg{width:20px;height:20px;color:#137a43;flex:none}
 .ifoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:16px;background:#fff;text-align:left;font-size:12.5px;color:#14231a;line-height:1.35}
@@ -176,6 +179,7 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
 .src .bar .b2{font-size:1.1em;margin-top:2px}
 .src .s-pdf{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35)}
 @media(max-width:560px){.hide{display:none}}
+@media (max-width:360px){.apanel .arow{grid-template-columns:minmax(0,48%) minmax(0,1fr)}.apanel label.alb{padding:6px 6px}.apanel label.alb span{font-size:11.5px}.apanel .arow .aci input,.apanel .arow .inw input{font-size:16px!important}.apanel .arow .aci span{font-size:17px}.asel select{font-size:15.5px!important;padding-left:12px}}
 </style>
 </head>
 <body>
@@ -190,17 +194,19 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
   </section>
   <section class="card acu" aria-label="Calculadora con precio acordado" style="padding-top:12px">
     <h2>CALCULAR PRECIO ACORDADO CON EL COMPRADOR</h2>
-    <div class="arow">
-      <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span><b>Precio Acordado</b><small>por carga <span style="white-space:nowrap">(125 kg)</span></small></span></label>
+    <div class="apanel">
+      <div class="aq">
+        <label class="ares-h aqh" for="aunit">¿CÓMO TIENE EL PESO DEL CAFÉ?</label>
+        <div class="asel"><select id="aunit"><option value="kg">Kilogramos En Báscula</option><option value="cg">Número De Cargas</option></select></div>
+      </div>
+      <div class="arow">
+      <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span>Precio Acordado<br>por carga <span style="white-space:nowrap">(125 kg)</span></span></label>
       <div class="aci"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="0"></div>
     </div>
-    <div class="asel">
-      <label class="asl" for="aseg">¿Cómo tiene el peso del café?</label>
-      <div class="aselw"><select id="aseg"><option value="kg" selected>Kilogramos En Báscula</option><option value="cg">Por Cargas</option></select></div>
-    </div>
-    <div class="arow">
-      <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M12 6V4"/><path d="M6 6l-2 5h16l-2-5"/><rect x="4" y="11" width="16" height="9" rx="2"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 15.5l1-1.5"/></svg><span><b id="aqlt">Peso en Báscula</b><small id="aqls">en kilos</small></span></label>
+      <div class="arow">
+      <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M12 6V4"/><path d="M6 6l-2 5h16l-2-5"/><rect x="4" y="11" width="16" height="9" rx="2"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 15.5l1-1.5"/></svg><span><span id="aqlt">Peso en Báscula</span><br><span id="aqls">en kilos</span></span></label>
       <div class="inw"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div>
+    </div>
     </div>
     <div class="ares" id="acr">
       <div class="ares-h">RESULTADO DE SU PAGO</div>
@@ -227,13 +233,13 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
     <div class="ik">
       <h3 class="ikt">Bolsa de Nueva York (Café C)</h3>
       <div class="ikb">
-        <div class="ikl"><strong class="ikv"><span id="nyv">…</span><small>centavos USD/lb</small></strong><strong class="ikv iku2"><span id="nyUsd"></span><small>USD/libra</small></strong><span class="ikp" id="nyPrev"></span></div>
+        <div class="ikl"><strong class="ikv"><span id="nyv">…</span><small>USD/libra</small></strong><span class="ikp" id="nyPrev"></span></div>
         <div class="ikr"><span class="ikd" id="nyD"></span><span class="ikc" id="nyP"></span></div>
       </div>
       <p class="ikf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="nyVig"></span></p>
       <a class="indb2" href="https://es.investing.com/commodities/us-coffee-c" target="_blank" rel="noopener">Ver cotización en tiempo real ›</a>
     </div>
-    <div class="ifoot"><p><b>Fuente:</b> Superintendencia Financiera de Colombia (TRM). Bolsa de Nueva York (Café C): Yahoo Finance al cierre y luego boletín FNC.</p><p class="ifi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>El dólar y el precio del café cambian durante el día.</span></p></div>
+    <div class="ifoot"><p><b>Fuente:</b> Superintendencia Financiera de Colombia (TRM) y boletín FNC (cierre Bolsa de Nueva York, Café C, en dólares por libra).</p><p class="ifi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>El dólar y el precio del café cambian durante el día.</span></p></div>
   </section>
   <div class="sep" aria-hidden="true" style="margin-top:12px"><span></span><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="7" ry="10" fill="#ffd400" transform="rotate(25 13 13)"/><path d="M10 5c4 3 1 11 6 16" stroke="#7a3410" stroke-width="1.8" fill="none"/></svg><span></span></div>
   <section class="sponsors" aria-label="Enlaces de interés">
@@ -316,7 +322,7 @@ const mcv=document.createElement("canvas").getContext("2d");
 
 /* Precio acordado con el comprador */
 let au="kg";const acp=$("acp"),aqk=$("aqk"),aquEl=$("aqu");
-function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,W=aqk.offsetWidth-4,g=8;aquEl.style.fontSize="";let uw=aquEl.offsetWidth;if(tw+g+uw>W-24&&uw>0){const fs=parseFloat(getComputedStyle(aquEl).fontSize),k=Math.max(.5,(W-24-tw-g)/uw);aquEl.style.fontSize=(fs*k)+"px";uw=aquEl.offsetWidth}const st=Math.max(12,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
+function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,uw=aquEl.offsetWidth,W=aqk.offsetWidth-4,g=8,st=Math.max(12,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
 const acu=()=>{const p=+String(acp.value).replace(/\D/g,"")||0,q0=num(aqk.value),q=q0>0?q0:(au==="cg"?1:125);
   const kg=au==="cg"?q*125:q,cg=kg/125,D="$ —";
   $("atl").textContent=`Total a Pagar por ${au==="cg"?nf(cg,3)+" "+(cg===1?"carga":"cargas"):nf(kg,2)+" kg"}`;
@@ -329,7 +335,7 @@ aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1
   ip=ip.replace(/^0+(?=\d)/,"").slice(0,7);ip=ip?(+ip).toLocaleString("es-CO"):(dp!==null?"0":"");aqk.value=ip+(dp!==null?","+dp:"");posU2();acu()});
 aqk.addEventListener("focus",()=>{aqk.placeholder="";posU2()});aqk.addEventListener("blur",()=>{aqk.placeholder="0";posU2()});
 acp.addEventListener("focus",()=>{acp.placeholder="";posU3()});acp.addEventListener("blur",()=>{acp.placeholder="0";posU3()});
-$("aseg").addEventListener("change",e=>{if(e.target.value===au)return;au=e.target.value;
+$("aunit").addEventListener("change",e=>{au=e.target.value==="cg"?"cg":"kg";
   $("aqlt").textContent=au==="cg"?"Número de Cargas":"Peso en Báscula";$("aqls").textContent=au==="cg"?"a vender":"en kilos";aquEl.textContent=au==="cg"?"cargas":"kg";aqk.value="";posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
@@ -350,17 +356,18 @@ const IM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic
 const fdate=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" "+IM[+d[1]-1]:""};
 const fnum=(v,dec)=>(dec?"$":"")+Math.abs(v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fillInd=(p,o)=>{const dec=p==="trm",V=$(p==="trm"?"trm":"nyv");
- if(p==="ny"&&o.v>0)$("nyUsd").textContent=(o.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3});
- if(o.v>0)V.textContent=dec?fnum(o.v,1):o.v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
- const pv=$(p+"Prev");pv.innerHTML=o.a>0?`${o.labA}${o.ad?" ("+o.ad+")":""}: <b>${dec?fnum(o.a,1):o.a.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})}</b>`:"";pv.hidden=!(o.a>0);
+ const usd=x=>(x/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:4});
+ const fv=x=>dec?fnum(x,1):usd(x);
+ if(o.v>0)V.textContent=fv(o.v);
+ const pv=$(p+"Prev");pv.innerHTML=o.a>0?`${o.labA}${o.ad?" ("+o.ad+")":""}: <b>${fv(o.a)}</b>`:"";pv.hidden=!(o.a>0);
  $(p+"Vig").textContent=o.vtxt||"";
  const D=$(p+"D"),P=$(p+"P");D.className="ikd";P.className="ikc";
  if(o.v>0&&o.a>0){const d=o.v-o.a,pc=d/o.a*100;
   if(Math.abs(d)<0.005){D.classList.add("eq");P.classList.add("eq");D.textContent="=";P.textContent="0,00 %"}
-  else{const cl=d>0?"up":"dn";D.classList.add(cl);P.classList.add(cl);D.textContent=(d>0?"▲ +":"▼ −")+fnum(d,dec);
+  else{const cl=d>0?"up":"dn";D.classList.add(cl);P.classList.add(cl);D.textContent=(d>0?"▲ +":"▼ −")+(dec?fnum(d,1):usd(Math.abs(d)));
    P.textContent=(d>0?"+":"−")+Math.abs(pc).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2})+" %"}}
  else{D.textContent="";P.textContent=""}
- $(p+"D").parentElement.hidden=!(o.v>0&&o.a>0)};
+ D.parentElement.hidden=!(o.v>0&&o.a>0)};
 const IML=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fdl=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" de "+IML[+d[1]-1]:""};
 const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slice(5,7)===String(h).slice(5,7)?(+String(d).slice(8,10))+" al "+b:a+" al "+b):a};
@@ -377,9 +384,9 @@ const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slic
 })();
 /* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
 (function(){const DEF={v:273.10,f:"2026-12-11",a:275.45,af:"2026-12-10"};
- const put=(v,f,a,af,src)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f)+(src==="yahoo"?" · Yahoo Finance":src==="fnc"?" · boletín FNC":""):""});
+ const put=(v,f,a,af)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f):""});
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
- .then(d=>{if(d&&d.ny>0){const nf=d.ny_f||d.f,s=nf===DEF.f&&!(d.ny_ant>0);put(+d.ny,nf,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f,d.ny_src||"fnc")}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
+ .then(d=>{if(d&&d.ny>0){const s=d.f===DEF.f&&!(d.ny_ant>0);put(+d.ny,d.f,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f)}else put(DEF.v,DEF.f,DEF.a,DEF.af)}).catch(()=>put(DEF.v,DEF.f,DEF.a,DEF.af));
 })();
 /* Para instalar como app */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
