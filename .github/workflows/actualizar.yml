@@ -2,9 +2,10 @@ name: Actualizar precio del café
 
 on:
   schedule:
-    # Lunes a viernes, cada hora de 1:17 p. m. a 7:17 p. m. hora de Colombia (UTC-5)
-    - cron: "17 18-23 * * 1-5"
-    - cron: "17 0 * * 2-6"
+    # Lunes a viernes, cada hora de 12:47 p. m. a 7:47 p. m. hora de Colombia (UTC-5)
+    # (la Bolsa de Nueva York cierra a la 1:30 p. m.; la FNC publica en la tarde)
+    - cron: "47 17-23 * * 1-5"
+    - cron: "47 0 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
@@ -21,6 +22,7 @@ jobs:
       - run: pip install pdfplumber pypdf
       - run: python scripts/actualizar.py
       - name: Guardar cambios
+        if: always()
         run: |
           if git diff --quiet data.json; then
             echo "Sin cambios."
@@ -28,6 +30,6 @@ jobs:
             git config user.name "actualizador-precio-cafe"
             git config user.email "actions@users.noreply.github.com"
             git add data.json
-            git commit -m "Precio del café: boletín $(python -c 'import json;print(json.load(open(\"data.json\"))[\"f\"])')"
+            git commit -m "Precio del café: datos actualizados"
             git push
           fi
