@@ -68,7 +68,7 @@ input{display:block;width:min(100%,260px);margin:0 auto;text-align:center;min-he
 label.alb{all:unset;display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:56px;padding:8px 10px;border-radius:14px;background:linear-gradient(135deg,#1f8a4c,#0d5a30);color:#fff;text-align:left;cursor:pointer}
 label.alb::before,label.alb::after{content:none!important;display:none!important}
 .alb svg{flex:none;width:clamp(24px,7vw,30px);height:clamp(24px,7vw,30px)}.alb b{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);line-height:1.15}.alb small{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);color:#fff;line-height:1.15}
-.arow .aci,.arow .inw{width:100%;margin:0}.arow .aci input,.arow .inw input{min-height:56px;font-size:clamp(19px,5.6vw,26px)}.arow .aci span{font-size:clamp(20px,5.8vw,26px)}.arow .und{font-size:clamp(14px,4vw,18px)}
+.arow .aci,.arow .inw{width:100%;margin:0}.arow .aci input,.arow .inw input{min-height:60px;font-size:clamp(23px,6.8vw,34px)}.arow .inw input{background:#fff9e0;border:2px solid #f2c46b;font-weight:800}.arow .inw input:focus{border-color:#137a43;box-shadow:0 0 0 4px rgba(19,122,67,.18)}.arow .aci input::placeholder,.arow .inw input::placeholder{color:#a3ad9f;opacity:1}.arow .aci span{font-size:clamp(23px,6.8vw,34px)}.arow .und{font-size:clamp(23px,6.8vw,34px);font-weight:900}
 .asel{margin:2px 0 12px;text-align:left}
 label.asl{all:unset;display:block;margin:0 0 6px 2px;font:900 clamp(14px,4vw,16px)/1.25 "Nunito Sans",sans-serif;color:#14231a}
 label.asl::before,label.asl::after{content:none!important;display:none!important}
@@ -316,7 +316,7 @@ const mcv=document.createElement("canvas").getContext("2d");
 
 /* Precio acordado con el comprador */
 let au="kg";const acp=$("acp"),aqk=$("aqk"),aquEl=$("aqu");
-function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,uw=aquEl.offsetWidth,W=aqk.offsetWidth-4,g=8,st=Math.max(12,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
+function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,W=aqk.offsetWidth-4,g=8;aquEl.style.fontSize="";let uw=aquEl.offsetWidth;if(tw+g+uw>W-24&&uw>0){const fs=parseFloat(getComputedStyle(aquEl).fontSize),k=Math.max(.5,(W-24-tw-g)/uw);aquEl.style.fontSize=(fs*k)+"px";uw=aquEl.offsetWidth}const st=Math.max(12,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
 const acu=()=>{const p=+String(acp.value).replace(/\D/g,"")||0,q0=num(aqk.value),q=q0>0?q0:(au==="cg"?1:125);
   const kg=au==="cg"?q*125:q,cg=kg/125,D="$ —";
   $("atl").textContent=`Total a Pagar por ${au==="cg"?nf(cg,3)+" "+(cg===1?"carga":"cargas"):nf(kg,2)+" kg"}`;
