@@ -69,6 +69,13 @@ label.alb{all:unset;display:flex;align-items:center;gap:8px;box-sizing:border-bo
 label.alb::before,label.alb::after{content:none!important;display:none!important}
 .alb svg{flex:none;width:clamp(24px,7vw,30px);height:clamp(24px,7vw,30px)}.alb b{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);line-height:1.15}.alb small{display:block;font-weight:900;font-size:clamp(13px,3.7vw,16px);color:#fff;line-height:1.15}
 .arow .aci,.arow .inw{width:100%;margin:0}.arow .aci input,.arow .inw input{min-height:56px;font-size:clamp(19px,5.6vw,26px)}.arow .aci span{font-size:clamp(20px,5.8vw,26px)}.arow .und{font-size:clamp(14px,4vw,18px)}
+.asel{margin:2px 0 12px;text-align:left}
+label.asl{all:unset;display:block;margin:0 0 6px 2px;font:900 clamp(14px,4vw,16px)/1.25 "Nunito Sans",sans-serif;color:#14231a}
+label.asl::before,label.asl::after{content:none!important;display:none!important}
+.aselw{position:relative}
+.aselw::after{content:"";position:absolute;right:16px;top:50%;transform:translateY(-35%);border:8px solid transparent;border-top:11px solid #7a8580;pointer-events:none}
+.aselw select{display:block;width:100%;min-height:52px;box-sizing:border-box;padding:0 46px 0 16px;border:2px solid #137a43;border-radius:12px;background:#fff;color:#14231a;font:600 clamp(16px,4.6vw,19px) "Nunito Sans",sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none}
+.aselw select:focus{box-shadow:0 0 0 4px rgba(19,122,67,.18)}
 .acu .seg{margin:0 0 10px;padding:0;gap:8px;background:none;border:0;box-shadow:none;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.acu .seg button{min-height:48px}.acu .seg button.on{background:#ffe600;color:#14231a;box-shadow:0 3px 0 #d9b800}
 .ares{margin:16px 0 0;padding:0 10px 10px;border:2px solid #f2c46b;border-radius:18px;background:#fffdf3}
 .ares-h{width:fit-content;margin:0 auto 10px;padding:5px 18px;border-radius:0 0 12px 12px;background:#ffe600;color:#14231a;font-weight:900;font-size:clamp(14px,4vw,17px);letter-spacing:.02em}
@@ -187,9 +194,9 @@ td.kgc{font-size:clamp(14.5px,4.2vw,20px);font-weight:800;color:#2b3d31}
       <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span><b>Precio Acordado</b><small>por carga <span style="white-space:nowrap">(125 kg)</span></small></span></label>
       <div class="aci"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="0"></div>
     </div>
-    <div class="seg" id="aseg" role="tablist" aria-label="Cómo tiene el peso (precio acordado)">
-      <button type="button" class="on" data-u="kg" role="tab" aria-selected="true">Kilos En Báscula</button>
-      <button type="button" data-u="cg" role="tab" aria-selected="false">Por Cargas</button>
+    <div class="asel">
+      <label class="asl" for="aseg">¿Cómo tiene el peso del café?</label>
+      <div class="aselw"><select id="aseg"><option value="kg" selected>Kilogramos En Báscula</option><option value="cg">Por Cargas</option></select></div>
     </div>
     <div class="arow">
       <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M12 6V4"/><path d="M6 6l-2 5h16l-2-5"/><rect x="4" y="11" width="16" height="9" rx="2"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 15.5l1-1.5"/></svg><span><b id="aqlt">Peso en Báscula</b><small id="aqls">en kilos</small></span></label>
@@ -322,8 +329,7 @@ aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1
   ip=ip.replace(/^0+(?=\d)/,"").slice(0,7);ip=ip?(+ip).toLocaleString("es-CO"):(dp!==null?"0":"");aqk.value=ip+(dp!==null?","+dp:"");posU2();acu()});
 aqk.addEventListener("focus",()=>{aqk.placeholder="";posU2()});aqk.addEventListener("blur",()=>{aqk.placeholder="0";posU2()});
 acp.addEventListener("focus",()=>{acp.placeholder="";posU3()});acp.addEventListener("blur",()=>{acp.placeholder="0";posU3()});
-$("aseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.u===au)return;au=b.dataset.u;
-  e.currentTarget.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
+$("aseg").addEventListener("change",e=>{if(e.target.value===au)return;au=e.target.value;
   $("aqlt").textContent=au==="cg"?"Número de Cargas":"Peso en Báscula";$("aqls").textContent=au==="cg"?"a vender":"en kilos";aquEl.textContent=au==="cg"?"cargas":"kg";aqk.value="";posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
