@@ -420,6 +420,7 @@ section.acu .crow #aqu{display:inline!important}
 .herobox .hpir{padding-top:4px!important;padding-bottom:5px!important}.herobox .hind{padding:4px 10px 6px!important}
 .hpir .hpl{font-weight:800!important}
 .hpir{row-gap:6px!important}.hpir .hpv{margin:1px 0}
+.hpir .hpf,.hpir .hpf b{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -539,7 +540,8 @@ $("src").innerHTML=
   '<span class="s-t">Fuente</span>'+
   '<span>Federación Nacional de Cafeteros</span>'+
   '<span>Precios de referencia por factor de rendimiento</span>';
-$("hfecha").textContent=fecha;fitPir();};
+$("hfecha").textContent=fecha;fitPir();trmBol(BOL.f);};
+function trmBol(f){if(!f||trmBol.f===f)return;trmBol.f=f;const t=f+"T00:00:00.000",q="https://www.datos.gov.co/resource/32sa-8pi3.json?$where="+encodeURIComponent(`vigenciadesde<='${t}' AND vigenciahasta>='${t}'`)+"&$limit=1";fetch(q).then(r=>r.ok?r.json():null).then(a=>{if(trmBol.f===f&&a&&a[0]&&+a[0].valor>0){window.TRMB=+a[0].valor;$("ptrm").textContent="$"+(+a[0].valor).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});fitPir()}}).catch(()=>{})}
 renderSrc();
 
 const cargaF=f=>{if(BOL.tabla&&BOL.tabla[f])return BOL.tabla[f];const exc=(BOL.carga-KG[94][1]*BOL.pas)/KG[94][0];return Math.round((exc*KG[f][0]+KG[f][1]*BOL.pas)/125)*125};
@@ -591,7 +593,7 @@ fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).
 const IM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const fdate=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" "+IM[+d[1]-1]:""};
 const fnum=(v,dec)=>(dec?"$":"")+Math.abs(v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fillInd=(p,o)=>{const dec=p==="trm",V=$(p==="trm"?"trm":"nyv");if(dec&&o.v>0){$("ptrm").textContent="$"+(+o.v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});fitPir()}
+const fillInd=(p,o)=>{const dec=p==="trm",V=$(p==="trm"?"trm":"nyv");if(dec&&o.v>0&&!window.TRMB){$("ptrm").textContent="$"+(+o.v).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});fitPir()}
  const usd=x=>(+x).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
  const fv=x=>dec?fnum(x,1):usd(x);
  if(o.v>0)V.textContent=fv(o.v);
