@@ -308,6 +308,29 @@ section.acu .aci span#acs{font-size:clamp(15px,4.8vw,26px)!important;line-height
 section.acu .arow input{display:block!important;width:100%}
 section.acu .arow .aci,section.acu .arow .inw{display:flex!important;align-items:stretch}section.acu .arow .aci input,section.acu .arow .inw input{height:auto!important;flex:1;align-self:stretch}
 section.ind #trm,section.ind .ikv,section.ind .ikv small,section.ind #nyv,section.ind #nyUsd{color:#111!important;font-weight:900!important}section.ind .ikv small,section.ind #nyUsd{font-weight:800!important}
+
+/* Calculadora simplificada */
+section.acu .ftt{margin-bottom:12px!important}
+section.acu label.clab{all:unset;display:block;margin:0 0 4px 4px;font:700 clamp(12.5px,3.6vw,15px)/1.2 "Nunito Sans",sans-serif;color:#56625b}
+section.acu label.clab::before,section.acu label.clab::after{content:none!important;display:none!important}
+section.acu .crow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+section.acu .cf{position:relative;display:block!important}
+section.acu .cf input{display:block!important;width:100%!important;box-sizing:border-box;height:auto!important;min-height:0!important;margin:0!important;border:1.5px solid #9fc3ad!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;padding-top:9px!important;padding-bottom:9px!important;font:900 clamp(18px,5.6vw,26px)/1.2 "Nunito Sans",sans-serif!important;color:#14231a!important;outline:none}
+section.acu .cf input:focus{border-color:#137a3e!important;box-shadow:0 0 0 3px rgba(19,122,62,.18)!important}
+section.acu .aci.cf{margin-bottom:12px}
+section.acu .csel{position:relative}
+section.acu .csel::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border:solid #137a3e;border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+section.acu .csel select{appearance:none;-webkit-appearance:none;height:100%;min-width:clamp(104px,30vw,140px);box-sizing:border-box;border:1.5px solid #9fc3ad;border-radius:12px;background:#f3f7f4;padding:0 34px 0 14px;font:800 clamp(15px,4.4vw,18px) "Nunito Sans",sans-serif;color:#14231a;cursor:pointer}
+section.acu .cres{background:linear-gradient(180deg,#137a3e,#0b5a2c);border-radius:16px;padding:9px 12px 8px;text-align:center;color:#fff;box-shadow:0 3px 0 #08401f}
+section.acu .cres .ctl{display:block;font:700 clamp(13px,3.8vw,16px)/1.2 "Nunito Sans",sans-serif;color:#fff}
+section.acu .cres strong{display:block;color:#ffe600;font:900 clamp(30px,9.4vw,42px)/1.1 "Nunito Sans",sans-serif;letter-spacing:-.01em;margin:1px 0 2px}
+section.acu .cres .cconv{margin:4px 0 0!important;padding-top:5px;border-top:1px solid rgba(255,255,255,.25);white-space:nowrap;font:600 clamp(11.5px,3.4vw,14px)/1.2 "Nunito Sans",sans-serif;color:#d5eadc}
+section.acu .agrid{margin-top:8px!important}
+section.acu .aci.cf{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+section.acu .crow #aqu{display:none!important}
+section.acu .aci.cf #acs{font-size:clamp(18px,5.6vw,26px)!important}
+section.acu .inw.cf{width:100%!important;max-width:none!important;margin:0!important}
+section.acu label.clab{font-weight:900!important;color:#14231a!important}
 </style>
 </head>
 <body>
@@ -321,29 +344,15 @@ section.ind #trm,section.ind .ikv,section.ind .ikv small,section.ind #nyv,sectio
     </table></div>
   </section>
   <section class="card acu" aria-label="Calculadora con precio acordado" style="padding-top:12px">
-    <h2 class="acth"><span>CALCULAR PRECIO ACORDADO CON EL COMPRADOR</span></h2>
-    <div class="apanel">
-      <div class="aq">
-        <label class="ares-h aqh" for="aunit">¿Cómo Tiene el Peso del Café Pergamino Seco?</label>
-        <div class="asel"><select id="aunit"><option value="kg">Kilogramos en Báscula</option><option value="cg">Número de Cargas</option><option value="ar">Número de Arrobas</option></select></div>
-        <p class="aconv" id="aconv">125 kg = 1 carga = 10 arrobas</p>
-      </div>
-      <div class="arow">
-      <label class="alb" for="aqk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.6"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/><text x="12" y="17.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="currentColor" stroke="none" font-family="Nunito Sans,Arial,sans-serif">kg</text></svg><span><span id="aqlt">Peso en Báscula</span><br><span id="aqls">en kilos</span></span></label>
-      <div class="inw"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div>
-    </div>
-      <div class="arow">
-      <label class="alb" for="acp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></svg><span id="aplt">Precio Acordado<br>por Carga <span style="white-space:nowrap">(125 kg)</span></span></label>
-      <div class="aci"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0"></div>
-    </div>
-    </div>
-    <div class="ares" id="acr">
-      <div class="ares-h">RESULTADO DE SU PAGO</div>
-      <div class="atot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1.5 3h-3z"/><path d="M10.5 6C6 8 4 12 4 15.5 4 19 7 21 12 21s8-2 8-5.5C20 12 18 8 13.5 6"/><path d="M14 11.5c-.4-.6-1.1-1-2-1-1.2 0-2 .6-2 1.5s.8 1.3 2 1.5 2 .6 2 1.5-.8 1.5-2 1.5c-.9 0-1.6-.4-2-1M12 9.5v1M12 16.5v1"/></svg><i class="atsep" aria-hidden="true"></i><span class="atl" id="atl">Total a Pagar</span><strong id="act">$ —</strong></div>
-      <div class="agrid">
-        <div><small>Pago por Kg</small><b id="rkg">$ —</b></div>
-        <div><small id="rarl">Pago por Arroba <span style="white-space:nowrap">(12,5 Kg)</span></small><b id="rarr">$ —</b></div>
-      </div>
+    <h2 class="ftt"><span>CALCULAR PRECIO ACORDADO CON EL COMPRADOR</span></h2>
+    <label class="clab" for="aqk"><span id="aqlt">Peso en Báscula</span> <span id="aqls">en kilos</span></label>
+    <div class="crow"><div class="inw cf"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div><div class="csel"><select id="aunit" aria-label="Unidad de peso"><option value="kg">kg</option><option value="cg">cargas</option><option value="ar">arrobas</option></select></div></div>
+    <label class="clab" for="acp" id="aplt">Precio Acordado por Carga (125 kg)</label>
+    <div class="aci cf"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0"></div>
+    <div class="cres" id="acr"><span class="ctl" id="atl">Total a Pagar</span><strong id="act">$ —</strong><p class="cconv" id="aconv">125 kg = 1 carga = 10 arrobas</p></div>
+    <div class="agrid">
+      <div><small>Pago por Kg</small><b id="rkg">$ —</b></div>
+      <div><small id="rarl">Pago por Arroba <span style="white-space:nowrap">(12,5 Kg)</span></small><b id="rarr">$ —</b></div>
     </div>
   </section>
   <section class="ind" aria-label="Indicadores del día">
