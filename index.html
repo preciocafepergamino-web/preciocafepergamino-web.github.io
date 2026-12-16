@@ -353,6 +353,70 @@ section.acu .agrid{margin-top:6px!important}
 section.acu .agrid>div{padding-top:3px!important;padding-bottom:3px!important}
 section.acu .crow .inw.cf{display:flex!important}section.acu .crow .inw.cf input{flex:1;align-self:stretch}
 section.acu .cres .cconv{font-weight:800!important;color:#14231a!important}
+
+/* etiquetas dentro de las casillas */
+section.acu .cf{display:flex!important;align-items:center;border:1.5px solid #9fc3ad;border-radius:12px;background:#fff;min-height:44px;box-sizing:border-box;padding-left:10px}
+section.acu .cf:focus-within{border-color:#137a3e;box-shadow:0 0 0 3px rgba(19,122,62,.18)}
+section.acu .cf label.clab{flex:none;margin:0!important;max-width:52%;font-weight:900!important;color:#14231a!important;font-size:clamp(11.5px,3.4vw,15px)!important;line-height:1.1!important;text-align:left}
+section.acu .cf input{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;align-self:stretch}
+section.acu .cf input:focus{box-shadow:none!important}
+section.acu .cf #aqls{display:none}
+section.acu .aci.cf{position:relative}
+section.acu .csel select{min-width:clamp(86px,25vw,140px)!important;padding:0 28px 0 10px!important}section.acu .csel::after{right:10px}
+section.acu .crow .cf input{font-size:clamp(15px,4.6vw,23px)!important}
+section.acu .aci.cf{margin-bottom:8px!important}section.acu .crow{margin-bottom:10px!important}
+section.acu .cf label.clab{align-self:stretch;display:flex!important;align-items:center;padding-right:10px!important;margin-right:2px!important;border-right:1.5px solid #9fc3ad!important}
+@media(max-width:350px){section.acu .cf{padding-left:7px!important}section.acu .cf label.clab{font-size:10.5px!important;padding-right:6px!important}section.acu .crow .cf input{font-size:15px!important}section.acu .csel select{min-width:78px!important;padding:0 24px 0 8px!important;font-size:14px!important}section.acu .crow{gap:6px!important}}
+section.acu .cf label.clab{width:clamp(100px,31vw,190px)!important;max-width:none!important;box-sizing:border-box}
+@media(max-width:350px){section.acu .cf label.clab{width:96px!important}}
+section.acu .cf label.clab{font-size:clamp(10.5px,3.05vw,15px)!important}
+section.acu .cf label.clab{border-right:0!important}
+section.acu .aci.cf label.clab{width:auto!important;white-space:nowrap!important}
+section.acu .aci.cf label.clab{font-size:clamp(9.5px,2.75vw,15px)!important;padding-right:4px!important}
+section.acu .aci.cf input{font-size:clamp(15px,4.4vw,23px)!important}
+section.acu .aci.cf #acs{font-size:clamp(15px,4.4vw,23px)!important}
+@media(max-width:350px){section.acu .aci.cf label.clab{white-space:normal!important;width:96px!important;font-size:10.5px!important}}
+section.acu .cres .ctl{border:1.5px solid #c9ccd2!important;border-top:0!important;top:0!important;box-shadow:0 2px 4px rgba(0,0,0,.08)!important}
+
+/* etiqueta afuera, casilla a la derecha */
+section.acu .cf{border:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;min-height:0!important;gap:10px}
+section.acu .cf:focus-within{box-shadow:none!important}
+section.acu .cf label.clab,section.acu .aci.cf label.clab{width:clamp(128px,40vw,260px)!important;white-space:normal!important;padding:0!important;margin:0!important;font-size:clamp(12px,3.6vw,18px)!important;font-weight:900!important;color:#14263a!important;line-height:1.15!important}
+section.acu .cf input{border:1.5px solid #b7c2cc!important;border-radius:10px!important;background:#fff!important;padding-top:7px!important;padding-bottom:7px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)!important}
+section.acu .cf input:focus{border-color:#137a3e!important;box-shadow:0 0 0 3px rgba(19,122,62,.15)!important}
+section.acu .aci.cf #acs{color:#8a9aa6!important}
+section.acu .csel select{border-color:#b7c2cc!important;background:#fff!important;border-radius:10px!important}
+@media(max-width:350px){section.acu .cf label.clab,section.acu .aci.cf label.clab{width:110px!important;font-size:11.5px!important}}
+section.acu .cf label.clab,section.acu .aci.cf label.clab{width:clamp(112px,33vw,240px)!important}
+section.acu .csel select{min-width:clamp(74px,21vw,130px)!important;padding:0 24px 0 9px!important}section.acu .csel::after{right:9px!important}
+section.acu .crow .cf input{font-size:clamp(15px,4.4vw,23px)!important}
+@media(max-width:350px){section.acu .cf label.clab,section.acu .aci.cf label.clab{width:100px!important;font-size:11px!important}section.acu .csel select{min-width:70px!important;font-size:13.5px!important}section.acu .cf{gap:6px!important}}
+section.acu .csel select{width:auto!important}
+section.acu .cf label.clab,section.acu .aci.cf label.clab{width:clamp(112px,33vw,190px)!important}
+section.acu .aci.cf label.clab{width:auto!important;white-space:nowrap!important;font-size:clamp(10px,2.9vw,17px)!important}
+section.acu .aci.cf input,section.acu .aci.cf #acs{font-size:clamp(15px,4.4vw,23px)!important}
+@media(max-width:350px){section.acu .aci.cf label.clab{font-size:9.5px!important}}
+@media(max-width:350px){section.acu .aci.cf label.clab{white-space:normal!important;width:100px!important;font-size:11px!important}}
+section.acu .crow .cf label.clab{font-size:clamp(10px,2.9vw,17px)!important}
+section.acu .aci.cf label.clab,section.acu .crow .cf label.clab{font-size:clamp(12px,3.6vw,18px)!important}
+@media(max-width:350px){section.acu .aci.cf label.clab{white-space:nowrap!important;width:auto!important;font-size:11.5px!important}}
+@media(max-width:350px){section.acu .crow .cf label.clab{width:84px!important;font-size:11px!important}}
+section.acu .crow .cf label.clab{width:auto!important;white-space:nowrap!important}
+section.acu .crow{gap:0!important}
+section.acu .crow .cf input{border-right:0!important;border-radius:10px 0 0 10px!important}
+section.acu .crow .csel select{min-width:0!important;width:auto!important;border-radius:0 10px 10px 0!important;background:#f1f5f2!important;padding:0 22px 0 8px!important;font-size:clamp(13px,3.8vw,17px)!important}
+section.acu .crow .csel::after{right:8px!important;width:6px!important;height:6px!important}
+@media(max-width:350px){section.acu .aci.cf label.clab,section.acu .crow .cf label.clab{white-space:normal!important}}
+
+/* selector de unidad como etiqueta */
+section.acu .crow{display:flex!important;gap:10px!important;align-items:center}
+section.acu .crow .csel{order:-1;flex:none}
+section.acu .crow .inw.cf{flex:1;min-width:0}
+section.acu .crow .cf label.clab{display:none!important}
+section.acu .crow .cf input{border-right:1.5px solid #b7c2cc!important;border-radius:10px!important}
+section.acu .crow .csel select{box-sizing:border-box;height:auto!important;padding:6px 22px 6px 8px!important;border:1.5px solid #9fc3ad!important;border-radius:10px!important;background:#eef6f0!important;font:900 clamp(12px,3.6vw,18px)/1.15 "Nunito Sans",sans-serif!important;color:#14263a!important;white-space:normal}
+section.acu .crow .csel::after{right:8px!important}
+section.acu .crow #aqu{display:inline!important}
 </style>
 </head>
 <body>
@@ -367,10 +431,8 @@ section.acu .cres .cconv{font-weight:800!important;color:#14231a!important}
   </section>
   <section class="card acu" aria-label="Calculadora con precio acordado" style="padding-top:12px">
     <h2 class="ftt"><span>CALCULAR PRECIO ACORDADO CON EL COMPRADOR</span></h2>
-    <label class="clab" for="aqk"><span id="aqlt">Peso en Báscula</span> <span id="aqls">en kilos</span></label>
-    <div class="crow"><div class="inw cf"><input id="aqk" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div><div class="csel"><select id="aunit" aria-label="Unidad de peso"><option value="kg">kg</option><option value="cg">cargas</option><option value="ar">arrobas</option></select></div></div>
-    <label class="clab" for="acp" id="aplt">Precio Acordado por Carga (125 kg)</label>
-    <div class="aci cf"><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0"></div>
+    <div class="aci cf"><label class="clab" for="acp" id="aplt">Precio por Carga (125&nbsp;kg)</label><span id="acs">$</span><input id="acp" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="0"></div>
+    <div class="crow"><div class="inw cf"><label class="clab" for="aqk"><span id="aqlt">Peso en Báscula</span> <span id="aqls">en kilos</span></label><input id="aqk" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0"><span class="und" id="aqu">kg</span></div><div class="csel"><select id="aunit" aria-label="Unidad de peso"><option value="kg">Peso en Kilos</option><option value="cg">Número de Cargas</option><option value="ar">Número de Arrobas</option></select></div></div>
     <div class="cres" id="acr"><span class="ctl" id="atl">Total a Pagar</span><strong id="act">$ —</strong><p class="cconv" id="aconv">125 kg = 1 carga = 10 arrobas</p></div>
     <div class="agrid">
       <div><small>Pago por Kg</small><b id="rkg">$ —</b></div>
@@ -455,6 +517,8 @@ function fitAct(){const e=document.querySelector("h2.acth span");if(!e)return;co
 addEventListener("resize",fitAct);addEventListener("load",fitAct);if(document.fonts)document.fonts.ready.then(fitAct);
 function fitGrid(){const L=[...document.querySelectorAll("section.acu .agrid small")];let m=99;L.forEach(e=>{e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}m=Math.min(m,f)});L.forEach(e=>e.style.setProperty("font-size",m+"px","important"))}
 addEventListener("resize",fitGrid);addEventListener("load",fitGrid);if(document.fonts)document.fonts.ready.then(fitGrid);
+function alignLab(){const a=document.getElementById("aplt"),b=document.getElementById("aunit");if(!a||!b)return;a.style.removeProperty("width");b.style.removeProperty("width");let w=Math.max(a.offsetWidth,b.offsetWidth);if(innerWidth<=350)w=Math.min(w,92);a.style.setProperty("width",w+"px","important");b.style.setProperty("width",w+"px","important")}
+addEventListener("resize",alignLab);addEventListener("load",alignLab);if(document.fonts)document.fonts.ready.then(alignLab);
 function fitAqh(){const e=document.querySelector("label.aqh");if(!e)return;e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while((e.offsetWidth>W||e.scrollWidth>e.clientWidth+1)&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAqh);addEventListener("load",fitAqh);if(document.fonts)document.fonts.ready.then(fitAqh);
 function fitConv(){const e=$("aconv");if(!e)return;e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while(e.offsetWidth>W&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
@@ -491,13 +555,13 @@ const mcv=document.createElement("canvas").getContext("2d");
 
 /* Precio acordado con el comprador */
 let au="kg";const acp=$("acp"),aqk=$("aqk"),aquEl=$("aqu");
-function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,uw=aquEl.offsetWidth,W=aqk.offsetWidth-4,g=8,st=Math.max(12,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
+function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=aqk.value||aqk.placeholder,tw=mcv.measureText(t).width,uw=aquEl.offsetWidth,W=aqk.offsetWidth-4,g=8,st=Math.max(6,(W-tw-g-uw)/2);aqk.style.paddingLeft=st+"px";aquEl.style.left=Math.min(st+tw+g,W-uw-8)+"px"}
 const acu=()=>{const p=+String(acp.value).replace(/\D/g,"")||0,q0=num(aqk.value),q=q0>0?q0:(au==="cg"?1:au==="ar"?10:125);
   const kg=au==="cg"?q*125:au==="ar"?q*12.5:q,cg=kg/125,D="$ —";
   $("atl").textContent=`Total a Pagar por ${au==="cg"?nf(cg,3)+" "+(cg===1?"carga":"cargas"):au==="ar"?nf(q,2)+" "+(q===1?"arroba":"arrobas"):nf(kg,2)+" kg"}`;
   const pc=p;setTimeout(fitGrid);{const ar=kg/12.5,pl=(n,a,b)=>nf(n,3)+" "+(n===1?a:b),K=nf(kg,2)+" kg",C=pl(+cg.toFixed(3),"carga","cargas"),A=pl(+ar.toFixed(2),"arroba","arrobas");$("aconv").textContent=au==="cg"?`${C} = ${K} = ${A}`:au==="ar"?`${A} = ${C} = ${K}`:`${K} = ${C} = ${A}`;fitConv()}$("act").textContent=p?cop(pc*cg):D;
 $("rkg").textContent=p?cop(pc/125):D;$("rarr").textContent=p?cop(pc/10):D};
-function posU3(){const sEl=$("acs"),cs=getComputedStyle(acp);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=acp.value||acp.placeholder,tw=mcv.measureText(t).width,sw=sEl.offsetWidth,W=acp.offsetWidth-4,g=6,st=Math.max(12,(W-tw-g-sw)/2);sEl.style.left=st+"px";acp.style.textAlign="left";acp.style.paddingRight="0";acp.style.paddingLeft=Math.max(st+sw+g,12)+"px"}
+function posU3(){const sEl=$("acs"),cs=getComputedStyle(acp);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=acp.value||acp.placeholder,tw=mcv.measureText(t).width,sw=sEl.offsetWidth,W=acp.offsetWidth-4,g=6,st=Math.max(12,(W-tw-g-sw)/2);sEl.style.left=(acp.offsetLeft+st)+"px";acp.style.textAlign="left";acp.style.paddingRight="0";acp.style.paddingLeft=Math.max(st+sw+g,12)+"px"}
 acp.addEventListener("input",()=>{const d=acp.value.replace(/\D/g,"").slice(0,9);acp.value=d?(+d).toLocaleString("es-CO"):"";posU3();acu()});
 aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1).replace(/,/g,"")+","}
   v=v.replace(/\./g,"").replace(/[^\d,]/g,"");const k=v.indexOf(",");let ip=k<0?v:v.slice(0,k),dp=k<0?null:v.slice(k+1).replace(/,/g,"").slice(0,au==="cg"?3:2);
@@ -505,7 +569,7 @@ aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1
 aqk.addEventListener("focus",()=>{aqk.placeholder="";posU2()});aqk.addEventListener("blur",()=>{aqk.placeholder="0";posU2()});
 acp.addEventListener("focus",()=>{acp.placeholder="";posU3()});acp.addEventListener("blur",()=>{acp.placeholder="0";posU3()});
 $("aunit").addEventListener("change",e=>{const v=e.target.value,old=au;au=v==="cg"||v==="ar"?v:"kg";acp.value="";posU3();
-  $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";posU2();acu()});
+  $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";alignLab();posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
   $("pfr94").textContent=cop(cargaF(94));$("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"${f===94?' class="r94"':""}><td><span class="fac">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td><td class="num kgc">${cop(cargaF(f)/10)}</td></tr>`).join("");
@@ -573,7 +637,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitName);
 let y0=0,ready=false;
 const KBI=["acp","aqk"].map(id=>$(id)).filter(Boolean),kbA=()=>KBI.includes(document.activeElement);const toEnd=x=>{const n=x.value.length;try{x.setSelectionRange(n,n)}catch(e){}};KBI.forEach(x=>{["focus","click","mouseup","touchend"].forEach(ev=>x.addEventListener(ev,()=>setTimeout(()=>toEnd(x),0)))});KBI.forEach(x=>x.addEventListener("focus",()=>{ready=false;setTimeout(()=>{y0=window.scrollY;ready=true},600)}));
 window.addEventListener("scroll",()=>{if(ready&&kbA()&&Math.abs(window.scrollY-y0)>12)document.activeElement.blur()},{passive:true});
-document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("acp").focus()}});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("acp").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});
+document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").focus()}});
 }
 </script>
 </body>
