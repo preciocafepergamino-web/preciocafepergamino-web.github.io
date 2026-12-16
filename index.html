@@ -419,6 +419,7 @@ section.acu .crow .csel::after{right:8px!important}
 section.acu .crow #aqu{display:inline!important}
 .herobox .hpir{padding-top:4px!important;padding-bottom:5px!important}.herobox .hind{padding:4px 10px 6px!important}
 .hpir .hpl{font-weight:800!important}
+.hpir{row-gap:6px!important}.hpir .hpv{margin:1px 0}
 </style>
 </head>
 <body>
@@ -570,7 +571,7 @@ aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1
   ip=ip.replace(/^0+(?=\d)/,"").slice(0,7);ip=ip?(+ip).toLocaleString("es-CO"):(dp!==null?"0":"");aqk.value=ip+(dp!==null?","+dp:"");posU2();acu()});
 aqk.addEventListener("focus",()=>{aqk.placeholder="";posU2()});aqk.addEventListener("blur",()=>{aqk.placeholder="0";posU2()});
 acp.addEventListener("focus",()=>{acp.placeholder="";posU3()});acp.addEventListener("blur",()=>{acp.placeholder="0";posU3()});
-$("aunit").addEventListener("change",e=>{const v=e.target.value,old=au;au=v==="cg"||v==="ar"?v:"kg";acp.value="";posU3();
+$("aunit").addEventListener("change",e=>{const v=e.target.value,old=au;au=v==="cg"||v==="ar"?v:"kg";posU3();
   $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";alignLab();posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
