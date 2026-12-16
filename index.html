@@ -248,7 +248,7 @@ section.acu h2.acth{text-align:center!important;font-size:clamp(13px,3.9vw,21px)
 section.acu h2.acth span{text-wrap:balance}
 section.acu label.aqh{white-space:normal!important;text-wrap:balance;text-align:center;max-width:94%;font-size:clamp(12.5px,3.7vw,18px)!important}
 section.acu .aconv{white-space:nowrap!important}
-section.acu label.aqh{white-space:nowrap!important;max-width:98%;padding:5px clamp(8px,3vw,18px)!important;font-size:clamp(11px,3.5vw,18px)!important}
+section.acu label.aqh{white-space:nowrap!important;max-width:98%;overflow:hidden;box-sizing:border-box;padding:5px clamp(8px,3vw,18px)!important;font-size:clamp(11px,3.5vw,18px)!important}
 section.acu .aconv{border:2px solid #2e8b57!important;box-shadow:0 2px 4px rgba(0,0,0,.12)!important;background:#e3f3e3!important}
 section.acu h2.acth{white-space:nowrap!important;padding-left:8px!important;padding-right:8px!important;font-size:clamp(11px,3.6vw,21px)!important}
 section.acu h2.acth span{flex:none!important;white-space:nowrap!important;text-wrap:nowrap!important}
@@ -277,7 +277,7 @@ section.acu .arow{margin-bottom:6px!important}
     <div class="apanel">
       <div class="aq">
         <label class="ares-h aqh" for="aunit">¿Cómo Tiene el Peso del Café Pergamino Seco?</label>
-        <div class="asel"><select id="aunit"><option value="kg">Kilogramos en Báscula</option><option value="cg">Número de Cargas</option></select></div>
+        <div class="asel"><select id="aunit"><option value="kg">Kilogramos en Báscula</option><option value="cg">Número de Cargas</option><option value="ar">Número de Arrobas</option></select></div>
         <p class="aconv" id="aconv">125 kg = 1 carga = 10 arrobas</p>
       </div>
       <div class="arow">
@@ -372,9 +372,9 @@ let BOL={f:"2026-12-10",carga:2180000,pas:12000,
 const KG={88:[99.43,2.13],89:[98.31,4.20],90:[97.22,4.94],91:[96.15,5.55],92:[95.11,6.45],93:[94.09,7.19],94:[93.09,8.16]};
 const FACS=[94,93,92,91,90,89,88];
 const $=id=>document.getElementById(id);
-function fitAct(){const e=document.querySelector("h2.acth span");if(!e)return;const h=e.parentElement;h.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(h).fontSize);const W=h.clientWidth-16;while(e.offsetWidth>W&&f>9){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
+function fitAct(){const e=document.querySelector("h2.acth span");if(!e)return;const h=e.parentElement;h.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(h).fontSize);const W=h.clientWidth-16;while((e.offsetWidth>W||h.scrollWidth>h.clientWidth+1)&&f>9){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAct);addEventListener("load",fitAct);if(document.fonts)document.fonts.ready.then(fitAct);
-function fitAqh(){const e=document.querySelector("label.aqh");if(!e)return;e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while(e.offsetWidth>W&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
+function fitAqh(){const e=document.querySelector("label.aqh");if(!e)return;e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while((e.offsetWidth>W||e.scrollWidth>e.clientWidth+1)&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAqh);addEventListener("load",fitAqh);if(document.fonts)document.fonts.ready.then(fitAqh);
 function fitConv(){const e=$("aconv");if(!e)return;e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while(e.offsetWidth>W&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
 function fitReq(){const e=$("req");if(!e)return;e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-16;while(e.scrollWidth>W&&f>10){f-=.5;e.style.fontSize=f+"px"}}
@@ -414,8 +414,8 @@ function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fo
 const acu=()=>{const p=+String(acp.value).replace(/\D/g,"")||0,q0=num(aqk.value),q=q0>0?q0:(au==="cg"?1:au==="ar"?10:125);
   const kg=au==="cg"?q*125:au==="ar"?q*12.5:q,cg=kg/125,D="$ —";
   $("atl").textContent=`Total a Pagar por ${au==="cg"?nf(cg,3)+" "+(cg===1?"carga":"cargas"):au==="ar"?nf(q,2)+" "+(q===1?"arroba":"arrobas"):nf(kg,2)+" kg"}`;
-  const pc=au==="ar"?p*10:p;{const ar=kg/12.5,pl=(n,a,b)=>nf(n,3)+" "+(n===1?a:b),K=nf(kg,2)+" kg",C=pl(+cg.toFixed(3),"carga","cargas"),A=pl(+ar.toFixed(2),"arroba","arrobas");$("aconv").textContent=au==="cg"?`${C} = ${K} = ${A}`:`${K} = ${C} = ${A}`;fitConv()}$("act").textContent=p?cop(pc*cg):D;
-$("rkg").textContent=p?cop(pc/125):D;$("rarr").textContent=p?cop(au==="ar"?pc:pc/10):D};
+  const pc=p;{const ar=kg/12.5,pl=(n,a,b)=>nf(n,3)+" "+(n===1?a:b),K=nf(kg,2)+" kg",C=pl(+cg.toFixed(3),"carga","cargas"),A=pl(+ar.toFixed(2),"arroba","arrobas");$("aconv").textContent=au==="cg"?`${C} = ${K} = ${A}`:au==="ar"?`${A} = ${C} = ${K}`:`${K} = ${C} = ${A}`;fitConv()}$("act").textContent=p?cop(pc*cg):D;
+$("rkg").textContent=p?cop(pc/125):D;$("rarr").textContent=p?cop(pc/10):D};
 function posU3(){const sEl=$("acs"),cs=getComputedStyle(acp);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=acp.value||acp.placeholder,tw=mcv.measureText(t).width,sw=sEl.offsetWidth,W=acp.offsetWidth-4,g=6,st=Math.max(12,(W-tw-g-sw)/2);sEl.style.left=st+"px";acp.style.textAlign="left";acp.style.paddingRight="0";acp.style.paddingLeft=Math.max(st+sw+g,12)+"px"}
 acp.addEventListener("input",()=>{const d=acp.value.replace(/\D/g,"").slice(0,9);acp.value=d?(+d).toLocaleString("es-CO"):"";posU3();acu()});
 aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1).replace(/,/g,"")+","}
@@ -424,7 +424,7 @@ aqk.addEventListener("input",e=>{let v=aqk.value;if(e.data==="."){v=v.slice(0,-1
 aqk.addEventListener("focus",()=>{aqk.placeholder="";posU2()});aqk.addEventListener("blur",()=>{aqk.placeholder="0";posU2()});
 acp.addEventListener("focus",()=>{acp.placeholder="";posU3()});acp.addEventListener("blur",()=>{acp.placeholder="0";posU3()});
 $("aunit").addEventListener("change",e=>{const v=e.target.value,old=au;au=v==="cg"||v==="ar"?v:"kg";acp.value="";posU3();
-  $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aplt").innerHTML=au==="ar"?'Precio Acordado<br>por arroba <span style="white-space:nowrap">(12,5 kg)</span>':'Precio Acordado<br>por Carga <span style="white-space:nowrap">(125 kg)</span>';$("rarl").innerHTML=au==="ar"?'Pago por Carga <span style="white-space:nowrap">(125 Kg)</span>':'Pago por Arroba <span style="white-space:nowrap">(12,5 Kg)</span>';$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";posU2();acu()});
+  $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
   $("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"><td><span class="fac">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td><td class="num kgc">${cop(cargaF(f)/10)}</td></tr>`).join("");
