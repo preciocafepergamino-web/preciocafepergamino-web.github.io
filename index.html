@@ -421,6 +421,7 @@ section.acu .crow #aqu{display:inline!important}
 .hpir .hpl{font-weight:800!important}
 .hpir{row-gap:6px!important}.hpir .hpv{margin:1px 0}
 .hpir .hpf,.hpir .hpf b{font-weight:400!important}
+section.ind .ikp{white-space:nowrap!important;max-width:100%;box-sizing:border-box;overflow:hidden;padding-left:8px!important;padding-right:8px!important}
 </style>
 </head>
 <body>
@@ -523,6 +524,8 @@ function fitGrid(){const L=[...document.querySelectorAll("section.acu .agrid sma
 addEventListener("resize",fitGrid);addEventListener("load",fitGrid);if(document.fonts)document.fonts.ready.then(fitGrid);
 function alignLab(){const a=document.getElementById("aplt"),b=document.getElementById("aunit");if(!a||!b)return;a.style.removeProperty("width");b.style.removeProperty("width");let w=Math.max(a.offsetWidth,b.offsetWidth);if(innerWidth<=350)w=Math.min(w,92);a.style.setProperty("width",w+"px","important");b.style.setProperty("width",w+"px","important")}
 addEventListener("resize",alignLab);addEventListener("load",alignLab);if(document.fonts)document.fonts.ready.then(alignLab);
+function fitIkp(){document.querySelectorAll("section.ind .ikp").forEach(e=>{e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&f>8){f-=.25;e.style.setProperty("font-size",f+"px","important")}})}
+addEventListener("resize",fitIkp);addEventListener("load",fitIkp);if(document.fonts)document.fonts.ready.then(fitIkp);setInterval(fitIkp,1500);
 function fitAqh(){const e=document.querySelector("label.aqh");if(!e)return;e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while((e.offsetWidth>W||e.scrollWidth>e.clientWidth+1)&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAqh);addEventListener("load",fitAqh);if(document.fonts)document.fonts.ready.then(fitAqh);
 function fitConv(){const e=$("aconv");if(!e)return;e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while(e.offsetWidth>W&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
