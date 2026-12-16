@@ -432,6 +432,8 @@ section.ind .ikp{white-space:nowrap!important;max-width:100%;box-sizing:border-b
 @keyframes sway{0%,100%{transform:translate(0,0) skewX(0deg) scaleY(1);opacity:.8}25%{transform:translate(-3px,-2px) skewX(-6deg) scaleY(1.03);opacity:.6}50%{transform:translate(2px,-4px) skewX(4deg) scaleY(1.05);opacity:.85}75%{transform:translate(3px,-1px) skewX(6deg) scaleY(1.02);opacity:.65}}
 @keyframes sway2{0%,100%{transform:translate(0,0) skewX(0deg);opacity:.6}30%{transform:translate(3px,-3px) skewX(7deg);opacity:.8}65%{transform:translate(-3px,-2px) skewX(-5deg);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.steam .w{animation:none}}
+section.ind #trmPrev,section.ind #nyPrev{display:none!important}
+section.ind #nyUsd{font-size:clamp(17px,5.2vw,24px)!important;margin-top:2px!important;line-height:1.15!important}
 </style>
 </head>
 <body>
@@ -610,7 +612,7 @@ const fillInd=(p,o)=>{const dec=p==="trm",V=$(p==="trm"?"trm":"nyv");if(dec&&o.v
  const usd=x=>(+x).toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionDigits:2});
  const fv=x=>dec?fnum(x,1):usd(x);
  if(o.v>0)V.textContent=fv(o.v);
- if(!dec&&o.v>0)$("nyUsd").textContent="("+(o.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+" USD/libra)";
+ if(!dec&&o.v>0)$("nyUsd").textContent=(o.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+" USD/libra";
  const pv=$(p+"Prev");pv.innerHTML=o.a>0?`${o.labA}${o.ad?" ("+o.ad+")":""}: <b>${fv(o.a)}</b>`:"";pv.hidden=!(o.a>0);
  $(p+"Vig").textContent=o.vtxt||"";
  const D=$(p+"D"),P=$(p+"P");D.className="ikd";P.className="ikc";
