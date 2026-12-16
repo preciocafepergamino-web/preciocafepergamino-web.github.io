@@ -426,12 +426,12 @@ section.ind .ikp{white-space:nowrap!important;max-width:100%;box-sizing:border-b
 /* humo animado */
 .herobox .hero{position:relative}
 .steam{position:absolute;left:6.6%;top:-2%;width:11%;height:50%;pointer-events:none;overflow:visible}
-.steam .w{fill:none;stroke:url(#stg);stroke-width:13;stroke-linecap:round;opacity:0;stroke-dasharray:240;stroke-dashoffset:240;animation:vapor 5.4s ease-in-out infinite}
-.steam .w2{stroke-width:10;animation-delay:1.8s;animation-duration:5.8s}
-.steam .w3{stroke-width:9;animation-delay:3.6s;animation-duration:5.2s}
-@keyframes vapor{0%{opacity:0;stroke-dashoffset:240;transform:translateY(8px) scaleX(.85)}20%{opacity:.95}55%{opacity:.8;stroke-dashoffset:0;transform:translateY(-6px) scaleX(1.08)}100%{opacity:0;stroke-dashoffset:-150;transform:translateY(-26px) scaleX(1.25)}}
-.steam .w{transform-box:fill-box;transform-origin:50% 100%}
-@media (prefers-reduced-motion:reduce){.steam .w{animation:none;opacity:.6;stroke-dashoffset:0}}
+.steam .w{fill:none;stroke:url(#stg);stroke-width:13;stroke-linecap:round;opacity:.8;transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.steam .w2{stroke-width:10;opacity:.65;animation-name:sway2;animation-duration:7s;animation-delay:-2s}
+.steam .w3{stroke-width:9;opacity:.55;animation-duration:8s;animation-delay:-4s}
+@keyframes sway{0%,100%{transform:translate(0,0) skewX(0deg) scaleY(1);opacity:.8}25%{transform:translate(-3px,-2px) skewX(-6deg) scaleY(1.03);opacity:.6}50%{transform:translate(2px,-4px) skewX(4deg) scaleY(1.05);opacity:.85}75%{transform:translate(3px,-1px) skewX(6deg) scaleY(1.02);opacity:.65}}
+@keyframes sway2{0%,100%{transform:translate(0,0) skewX(0deg);opacity:.6}30%{transform:translate(3px,-3px) skewX(7deg);opacity:.8}65%{transform:translate(-3px,-2px) skewX(-5deg);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.steam .w{animation:none}}
 </style>
 </head>
 <body>
