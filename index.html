@@ -260,6 +260,9 @@ section.acu label.aqh{margin-bottom:6px!important;padding-top:3px!important;padd
 section.acu .asel select{padding-top:8px!important;padding-bottom:8px!important}
 section.acu #aconv{margin-top:6px!important;margin-bottom:0!important}
 section.acu .arow{margin-bottom:6px!important}
+section.acu .agrid small{white-space:nowrap!important;display:block;max-width:100%;overflow:hidden}
+section.acu .agrid small span{white-space:nowrap}
+section.acu .agrid>div{padding-left:2px!important;padding-right:2px!important}
 </style>
 </head>
 <body>
@@ -374,6 +377,8 @@ const FACS=[94,93,92,91,90,89,88];
 const $=id=>document.getElementById(id);
 function fitAct(){const e=document.querySelector("h2.acth span");if(!e)return;const h=e.parentElement;h.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(h).fontSize);const W=h.clientWidth-16;while((e.offsetWidth>W||h.scrollWidth>h.clientWidth+1)&&f>9){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAct);addEventListener("load",fitAct);if(document.fonts)document.fonts.ready.then(fitAct);
+function fitGrid(){const L=[...document.querySelectorAll("section.acu .agrid small")];let m=99;L.forEach(e=>{e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}m=Math.min(m,f)});L.forEach(e=>e.style.setProperty("font-size",m+"px","important"))}
+addEventListener("resize",fitGrid);addEventListener("load",fitGrid);if(document.fonts)document.fonts.ready.then(fitGrid);
 function fitAqh(){const e=document.querySelector("label.aqh");if(!e)return;e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while((e.offsetWidth>W||e.scrollWidth>e.clientWidth+1)&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAqh);addEventListener("load",fitAqh);if(document.fonts)document.fonts.ready.then(fitAqh);
 function fitConv(){const e=$("aconv");if(!e)return;e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);const W=e.parentElement.clientWidth-8;while(e.offsetWidth>W&&f>9){f-=.5;e.style.setProperty("font-size",f+"px","important")}}
@@ -414,7 +419,7 @@ function posU2(){const cs=getComputedStyle(aqk);mcv.font=cs.fontWeight+" "+cs.fo
 const acu=()=>{const p=+String(acp.value).replace(/\D/g,"")||0,q0=num(aqk.value),q=q0>0?q0:(au==="cg"?1:au==="ar"?10:125);
   const kg=au==="cg"?q*125:au==="ar"?q*12.5:q,cg=kg/125,D="$ —";
   $("atl").textContent=`Total a Pagar por ${au==="cg"?nf(cg,3)+" "+(cg===1?"carga":"cargas"):au==="ar"?nf(q,2)+" "+(q===1?"arroba":"arrobas"):nf(kg,2)+" kg"}`;
-  const pc=p;{const ar=kg/12.5,pl=(n,a,b)=>nf(n,3)+" "+(n===1?a:b),K=nf(kg,2)+" kg",C=pl(+cg.toFixed(3),"carga","cargas"),A=pl(+ar.toFixed(2),"arroba","arrobas");$("aconv").textContent=au==="cg"?`${C} = ${K} = ${A}`:au==="ar"?`${A} = ${C} = ${K}`:`${K} = ${C} = ${A}`;fitConv()}$("act").textContent=p?cop(pc*cg):D;
+  const pc=p;setTimeout(fitGrid);{const ar=kg/12.5,pl=(n,a,b)=>nf(n,3)+" "+(n===1?a:b),K=nf(kg,2)+" kg",C=pl(+cg.toFixed(3),"carga","cargas"),A=pl(+ar.toFixed(2),"arroba","arrobas");$("aconv").textContent=au==="cg"?`${C} = ${K} = ${A}`:au==="ar"?`${A} = ${C} = ${K}`:`${K} = ${C} = ${A}`;fitConv()}$("act").textContent=p?cop(pc*cg):D;
 $("rkg").textContent=p?cop(pc/125):D;$("rarr").textContent=p?cop(pc/10):D};
 function posU3(){const sEl=$("acs"),cs=getComputedStyle(acp);mcv.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;const t=acp.value||acp.placeholder,tw=mcv.measureText(t).width,sw=sEl.offsetWidth,W=acp.offsetWidth-4,g=6,st=Math.max(12,(W-tw-g-sw)/2);sEl.style.left=st+"px";acp.style.textAlign="left";acp.style.paddingRight="0";acp.style.paddingLeft=Math.max(st+sw+g,12)+"px"}
 acp.addEventListener("input",()=>{const d=acp.value.replace(/\D/g,"").slice(0,9);acp.value=d?(+d).toLocaleString("es-CO"):"";posU3();acu()});
