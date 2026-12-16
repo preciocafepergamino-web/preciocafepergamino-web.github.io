@@ -389,8 +389,8 @@ section.acu .agrid>div{padding-left:2px!important;padding-right:2px!important}
 let BOL={f:"2026-12-10",carga:2180000,pas:12000,
   tabla:{88:2249500,89:2249375,90:2233875,91:2217250,92:2204750,93:2190750,94:2180000}};
 /* Kg de excelso y de pasilla en una carga, según factor (tabla FNC) */
-const KG={88:[99.43,2.13],89:[98.31,4.20],90:[97.22,4.94],91:[96.15,5.55],92:[95.11,6.45],93:[94.09,7.19],94:[93.09,8.16]};
-const FACS=[94,93,92,91,90,89,88];
+const KG={96:[91.15,9.60],95:[92.11,8.94],88:[99.43,2.13],89:[98.31,4.20],90:[97.22,4.94],91:[96.15,5.55],92:[95.11,6.45],93:[94.09,7.19],94:[93.09,8.16]};
+const FACS=[96,95,94,93,92,91,90,89,88];
 const $=id=>document.getElementById(id);
 function fitAct(){const e=document.querySelector("h2.acth span");if(!e)return;const h=e.parentElement;h.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(h).fontSize);const W=h.clientWidth-16;while((e.offsetWidth>W||h.scrollWidth>h.clientWidth+1)&&f>9){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
 addEventListener("resize",fitAct);addEventListener("load",fitAct);if(document.fonts)document.fonts.ready.then(fitAct);
