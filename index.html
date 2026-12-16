@@ -280,6 +280,13 @@ section.acu .agrid>div{padding-left:2px!important;padding-right:2px!important}
 @media(max-width:479px){.ftt{white-space:normal!important;text-wrap:balance;font-size:clamp(11.5px,3.6vw,15px)!important;line-height:1.2!important}}
 .ftt{padding:6px 10px!important;border-radius:14px!important;background:linear-gradient(180deg,#f7f7f9,#e2e3e7)!important;border:1.5px solid #c9ccd2!important;box-shadow:0 4px 10px rgba(0,0,0,.16),inset 0 1px 0 #fff!important;margin:2px 0 10px!important}
 .hind{font-weight:700!important}.hind .pirs{font-weight:400}
+table.ftab tbody td.cgc{font-weight:500!important}
+table.ftab tbody tr.r94 td.cgc,table.ftab tbody tr.r94 td.kgc{font-weight:900!important}
+table.ftab tbody tr.r94 td{background:#f3f8ec}
+.hind{padding:3px 10px 2px!important}
+.hpir{gap:2px clamp(8px,2.5vw,14px)!important;padding:0 10px 6px!important;line-height:1.1!important}
+.hpir .hpv{padding:1px clamp(14px,4vw,22px)!important}
+.hpir .hpf{margin-top:0}
 </style>
 </head>
 <body>
@@ -449,7 +456,7 @@ $("aunit").addEventListener("change",e=>{const v=e.target.value,old=au;au=v==="c
   $("aqlt").textContent=au==="cg"?"Número de Cargas":au==="ar"?"Número de Arrobas":"Peso en Báscula";$("aqls").textContent=au==="kg"?"en kilos":"a vender";aquEl.textContent=au==="cg"?"cargas":au==="ar"?"arrobas":"kg";$("aconv").textContent=au==="cg"?"1 carga = 125 kg = 10 arrobas":au==="ar"?"10 arrobas = 1 carga = 125 kg":"125 kg = 1 carga = 10 arrobas";aqk.value="";posU2();acu()});
 new ResizeObserver(()=>{posU2();posU3()}).observe($("acr").parentElement);if(document.fonts)document.fonts.ready.then(()=>{posU2();posU3()});
 const calc=()=>{
-  $("pfr94").textContent=cop(cargaF(94));$("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"><td><span class="fac">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td><td class="num kgc">${cop(cargaF(f)/10)}</td></tr>`).join("");
+  $("pfr94").textContent=cop(cargaF(94));$("ftb").innerHTML=FACS.map(f=>`<tr data-f="${f}"${f===94?' class="r94"':""}><td><span class="fac">${f}</span></td><td class="num cgc">${cop(cargaF(f))}</td><td class="num kgc">${cop(cargaF(f)/125)}</td><td class="num kgc">${cop(cargaF(f)/10)}</td></tr>`).join("");
 };
 
 calc();acu();
