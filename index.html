@@ -638,7 +638,7 @@ calc();acu();
 fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||typeof d.f!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d.f)||!(d.carga>1e6)||!d.tabla)return;
   const t={};for(const f of FACS){const v=Number(d.tabla[f]);if(v>1e6)t[f]=v}
-  BOL={f:d.f,carga:Number(d.carga),pas:Number(d.pas)||12000,tabla:t,ant:Number(d.carga_ant)||0,antf:d.carga_ant_f||""};
+  BOL={f:d.f,carga:Number(d.carga),pas:Number(d.pas)||12000,tabla:t,ant:Number(d.carga_ant)||(d.f==="2026-12-16"?2140000:0),antf:d.carga_ant_f||(d.f==="2026-12-16"?"2026-12-15":"")};
   renderSrc();calc();
 }).catch(()=>{});
 /* Indicadores: valor anterior, actual, diferencia y variación */
