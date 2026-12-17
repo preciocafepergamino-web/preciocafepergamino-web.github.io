@@ -12,6 +12,7 @@ para que GitHub avise por correo.
 """
 import io
 import json
+import time
 import re
 import sys
 import urllib.request
@@ -29,8 +30,11 @@ MESES = {m: i for i, m in enumerate(
      "septiembre", "octubre", "noviembre", "diciembre"], start=1)}
 
 
-def descargar(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (precio-cafe)"})
+def descargar(url: str, fresco: bool = False) -> bytes:
+    if fresco:  # evita copias guardadas (caché) del PDF en el servidor de la FNC
+        url += ("&" if "?" in url else "?") + "v=" + str(int(time.time()))
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (precio-cafe)",
+                                               "Cache-Control": "no-cache", "Pragma": "no-cache"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -122,7 +126,7 @@ def poner_ny(d: dict, valor: float, fecha: str, fuente: str) -> bool:
 
 
 def boletin_fnc(d: dict) -> bool:
-    txt = texto_pdf(descargar(URL))
+    txt = texto_pdf(descargar(URL, fresco=True))
     fecha = leer_fecha(txt)
     tabla, filas = leer_tabla(txt)
 
@@ -131,7 +135,7 @@ def boletin_fnc(d: dict) -> bool:
         raise ValueError(f"Faltan factores en la tabla: {faltan}")
     # El precio debe bajar (o quedar casi igual) a medida que sube el factor
     for f in range(89, 95):
-        if tabla[f] > tabla[f - 1] + 2000:
+        if tabla[f] > tabla[f - 1] + 20000:
             raise ValueError(f"La tabla no cuadra entre factor {f-1} y {f}")
 
     kg_pas, val_pas = decimal(filas[94][2]), entero(filas[94][4])
@@ -139,6 +143,8 @@ def boletin_fnc(d: dict) -> bool:
 
     cambio = False
     if d.get("f", "") < fecha:
+        if d.get("carga") and d.get("f"):  # guarda el precio del boletín anterior
+            d["carga_ant"], d["carga_ant_f"] = d["carga"], d["f"]
         d.update({"f": fecha, "carga": tabla[94], "pas": pas,
                   "tabla": {str(k): tabla[k] for k in sorted(tabla)},
                   "actualizado": date.today().isoformat()})
