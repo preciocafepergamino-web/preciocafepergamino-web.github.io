@@ -143,6 +143,8 @@ def boletin_fnc(d: dict) -> bool:
 
     cambio = False
     if d.get("f", "") < fecha:
+        if d.get("carga") and d.get("f"):  # guarda el precio del boletín anterior
+            d["carga_ant"], d["carga_ant_f"] = d["carga"], d["f"]
         d.update({"f": fecha, "carga": tabla[94], "pas": pas,
                   "tabla": {str(k): tabla[k] for k in sorted(tabla)},
                   "actualizado": date.today().isoformat()})
