@@ -523,6 +523,7 @@ section.ind .ik a.indb2{margin-top:3px!important}
 .hxm{padding:7px 10px 8px!important}
 .hxl{padding:0!important;margin:0 10px 6px!important}
 .hxp{row-gap:6px!important}
+.hxp{flex-wrap:nowrap!important;gap:clamp(6px,2vw,14px)!important}
 </style>
 </head>
 <body>
@@ -754,6 +755,11 @@ const KBI=["acp","aqk"].map(id=>$(id)).filter(Boolean),kbA=()=>KBI.includes(docu
 window.addEventListener("scroll",()=>{if(ready&&kbA()&&Math.abs(window.scrollY-y0)>12)document.activeElement.blur()},{passive:true});
 document.addEventListener("touchmove",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("acr").addEventListener("touchstart",()=>{if(kbA())document.activeElement.blur()},{passive:true});$("aqk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").blur();$("acr").scrollIntoView({behavior:"smooth",block:"center"})}});$("acp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("aqk").focus()}});
 }
+</script>
+<script>
+function fitHxp(){const c=document.querySelector(".hxp");if(!c)return;const v=c.querySelector(".hpv"),b=c.querySelector(".pvar b");[v,b].forEach(e=>e&&e.style.removeProperty("font-size"));if(!v)return;let fv=parseFloat(getComputedStyle(v).fontSize),fb=b?parseFloat(getComputedStyle(b).fontSize):0,k=1;const W=c.clientWidth;while(c.scrollWidth>W+1&&k>.5){k-=.03;v.style.setProperty("font-size",fv*k+"px","important");b&&b.style.setProperty("font-size",fb*k+"px","important")}}
+addEventListener("load",()=>{fitHxp();setTimeout(fitHxp,1500);setTimeout(fitHxp,4000)});addEventListener("resize",fitHxp);
+new MutationObserver(fitHxp).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributeFilter:["hidden"]});
 </script>
 </body>
 </html>
