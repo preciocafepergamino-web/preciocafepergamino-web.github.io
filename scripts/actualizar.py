@@ -194,6 +194,23 @@ def cierre_yahoo(d: dict) -> bool:
         return False
     raise ValueError("Yahoo no trajo cierres")
 
+# Historial diario del precio de la carga FR 94 (para la gráfica de la página)
+SEMILLA = [("2026-12-10", 2180000), ("2026-12-11", 2140000), ("2026-12-14", 2130000),
+           ("2026-12-15", 2140000), ("2026-12-16", 2115000), ("2026-12-17", 2155000),
+           ("2026-12-18", 2185000)]
+
+
+def guardar_hist(d: dict) -> bool:
+    antes = d.get("hist")
+    h = {f: c for f, c in (antes or [])}
+    for f, c in SEMILLA:
+        h.setdefault(f, c)
+    if d.get("f") and d.get("carga"):
+        h[d["f"]] = d["carga"]
+    nuevo = [[f, h[f]] for f in sorted(h)][-90:]
+    d["hist"] = nuevo
+    return nuevo != antes
+
 
 def main() -> int:
     d = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
@@ -204,6 +221,7 @@ def main() -> int:
         except Exception as e:
             errores.append(f"{nombre}: {e}")
             print(f"ERROR {nombre}: {e}")
+    cambio = guardar_hist(d) or cambio
     if cambio:
         DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     # Si algo falló, termina con error para que GitHub avise por correo
