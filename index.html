@@ -784,7 +784,7 @@ addEventListener("load",()=>{fitSpl();setTimeout(fitSpl,1500)});addEventListener
 </script>
 <script>
 const HIST0=[["2026-12-10",2180000],["2026-12-11",2140000],["2026-12-14",2130000],["2026-12-15",2140000],["2026-12-16",2115000],["2026-12-17",2155000],["2026-12-18",2185000]];
-function dibujaGraf(h){const el=document.getElementById("graf");if(!el)return;h=(h&&h.length?h:HIST0).slice(-7);
+function dibujaGraf(h){const el=document.getElementById("graf");if(!el)return;h=(h&&h.length?h:HIST0);{const z=new Date(h[h.length-1][0]+"T12:00:00");const st=new Date(z);st.setDate(z.getDate()-(((z.getDay()-5)+7)%7||7));const sf=st.toISOString().slice(0,10);h=h.filter(x=>x[0]>=sf).slice(-6)}
 const W=340,H=180,L=2,R=2,T=30,B=46,n=h.length,vs=h.map(x=>x[1]);let mn=Math.min(...vs),mx=Math.max(...vs);const pad=Math.max((mx-mn)*.18,10000);mn-=pad;mx+=pad;
 const X=i=>n<2?W/2:24+i*(W-48)/(n-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
 const k=v=>"$"+(v/1000).toLocaleString("es-CO",{maximumFractionDigits:0})+" mil";
@@ -799,7 +799,7 @@ g+=`<circle cx="${px}" cy="${py}" r="4.2" fill="#fff" stroke="${c==="up"?"#13873
 g+=`<text class="gv ${c}" x="${px}" y="${(()=>{const pr=i?h[i-1][1]:null,nx=i<n-1?h[i+1][1]:null,ref=[pr,nx].filter(v=>v!==null),av=ref.length?ref.reduce((a,b)=>a+b,0)/ref.length:x[1];return x[1]>=av?py-10:py+19})()}">$${x[1].toLocaleString("es-CO")}</text>`;
 g+=`<text class="gx" x="${px}" y="${H-6}">${+f[2]} ${MS[+f[1]-1]}</text>`});
 el.innerHTML=g+"</svg>";
-const a=h[0][1],z=h[n-1][1],df=z-a;document.getElementById("grn").innerHTML=n>1?`Precio por carga de 125 kg. En estos ${n} días: <b style="color:${df>0?"#13873f":df<0?"#c4161c":"#5c6862"}">${df>0?"subió":df<0?"bajó":"igual"} ${df?("$"+Math.abs(df).toLocaleString("es-CO")):""}</b>`:""}
+const a=h[0][1],z=h[n-1][1],df=z-a;document.getElementById("grn").innerHTML=n>1?`Precio por carga de 125 kg. Variación de la semana (viernes a viernes): <b style="color:${df>0?"#13873f":df<0?"#c4161c":"#5c6862"}">${df>0?"subió":df<0?"bajó":"igual"} ${df?("$"+Math.abs(df).toLocaleString("es-CO")):""}</b>`:""}
 dibujaGraf(null);
 fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.hist&&d.hist.length)dibujaGraf(d.hist);else if(d&&d.f&&d.carga){const h=HIST0.filter(x=>x[0]<d.f);h.push([d.f,d.carga]);dibujaGraf(h)}}).catch(()=>{});
 </script>
