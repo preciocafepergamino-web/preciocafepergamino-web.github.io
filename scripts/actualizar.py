@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 URL = "https://federaciondecafeteros.org/wp-content/uploads/2026/03/precio_cafe.pdf"
+TRM_URL = "https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2"
 YAHOO = ["https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=10d&interval=1d",
          "https://query2.finance.yahoo.com/v8/finance/chart/KC=F?range=10d&interval=1d"]
 NY_TZ = ZoneInfo("America/New_York")
@@ -200,6 +201,23 @@ SEMILLA = [("2026-12-10", 2180000), ("2026-12-11", 2140000), ("2026-12-14", 2130
            ("2026-12-18", 2185000)]
 
 
+def trm_oficial(d: dict) -> bool:
+    """TRM vigente (Superintendencia Financiera, datos.gov.co) como respaldo para la página."""
+    filas = json.loads(descargar(TRM_URL, fresco=True).decode("utf-8"))
+    if not filas or float(filas[0].get("valor", 0)) <= 0:
+        raise ValueError("datos.gov.co no devolvió la TRM")
+    t = filas[0]
+    nuevo = {"v": float(t["valor"]), "d": t["vigenciadesde"][:10], "h": t["vigenciahasta"][:10]}
+    ant = filas[1] if len(filas) > 1 else None
+    cambio = d.get("trm") != nuevo
+    d["trm"] = nuevo
+    if ant:
+        d["trm_ant"], d["trm_ant_d"] = float(ant["valor"]), ant["vigenciadesde"][:10]
+    if cambio:
+        print("TRM", nuevo)
+    return cambio
+
+
 def guardar_hist(d: dict) -> bool:
     antes = d.get("hist")
     h = {f: c for f, c in (antes or [])}
@@ -215,7 +233,7 @@ def guardar_hist(d: dict) -> bool:
 def main() -> int:
     d = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     cambio, errores = False, []
-    for nombre, paso in (("FNC", boletin_fnc), ("Yahoo", cierre_yahoo)):
+    for nombre, paso in (("FNC", boletin_fnc), ("Yahoo", cierre_yahoo), ("TRM", trm_oficial)):
         try:
             cambio = paso(d) or cambio
         except Exception as e:
