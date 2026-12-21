@@ -203,7 +203,7 @@ SEMILLA = [("2026-12-10", 2180000), ("2026-12-11", 2140000), ("2026-12-14", 2130
 
 def trm_oficial(d: dict) -> bool:
     """TRM vigente (Superintendencia Financiera, datos.gov.co) como respaldo para la página."""
-    filas = json.loads(descargar(TRM_URL, fresco=True).decode("utf-8"))
+    filas = json.loads(descargar(TRM_URL).decode("utf-8"))
     if not filas or float(filas[0].get("valor", 0)) <= 0:
         raise ValueError("datos.gov.co no devolvió la TRM")
     t = filas[0]
@@ -237,8 +237,9 @@ def main() -> int:
         try:
             cambio = paso(d) or cambio
         except Exception as e:
-            errores.append(f"{nombre}: {e}")
             print(f"ERROR {nombre}: {e}")
+            if nombre != "TRM":  # la TRM es solo respaldo: si falla, la página la consulta sola
+                errores.append(f"{nombre}: {e}")
     cambio = guardar_hist(d) or cambio
     if cambio:
         DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
