@@ -715,14 +715,31 @@ body.terremoto2 main>*:not(.slcf),body.terremoto2 header{animation:terr .05s lin
 .ulava.seca{transition:opacity 1.2s;opacity:0}
 .hxp .pvar b{font-size:clamp(18px,5.2vw,26px)!important}
 html,body,.slot,.slot *,.acu,.acu *{touch-action:manipulation}
+.hxm{padding:10px 10px 10px!important}
+.hxp{justify-content:center!important;flex-wrap:nowrap!important}
+.hxp .pvar{display:none!important}
+.hxu{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;padding:8px 4px;border-radius:14px;background:#e9edf2}
+.hxu>div{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 4px}
+.hxu>div+div{border-left:2px solid #c9ccd2}
+.hxu small{font:600 clamp(10px,2.9vw,14px)/1.2 "Nunito Sans",sans-serif;color:#2b3640;white-space:nowrap}
+.hxu small b{font-weight:900;color:#1d2a22;font-size:1.12em}
+.hxu>div>b{font:900 clamp(16px,5vw,30px)/1.15 "Nunito Sans",sans-serif;color:#063f76;white-space:nowrap}
+.hxt{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.hxt>div{min-width:0}
+#pvw b{color:#13873f!important;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#pvw.dn b{color:#c4161c!important}#pvw.eq b{color:#5c6862!important}
+#pvw b svg{width:.95em;height:.95em;flex:none}
+#pvw small{white-space:nowrap}
+.hxt small,.hxt b{white-space:nowrap}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="herobox"><h1 class="hero"><img fetchpriority="high" src="img/0a36f12ac2.webp" width="1200" height="350" alt="PrecioCafePergamino.com: precio del café pergamino hoy e indicadores del mercado cafetero en Colombia"><svg class="steam" viewBox="0 0 100 200" aria-hidden="true"><defs><filter id="stb" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="stg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g filter="url(#stb)"><path class="w w1" d="M50 195 C30 160 70 140 48 105 C28 75 66 55 50 15"/><path class="w w2" d="M44 195 C62 165 26 140 46 108 C64 80 32 58 46 22"/><path class="w w3" d="M56 195 C40 168 72 150 54 118 C38 92 64 70 52 35"/></g></svg></h1><div class="hx">
 <p class="hxd"><span class="hxk">Precio interno de referencia FNC</span><span id="hfecha"></span></p>
-<div class="hxm"><p class="hxl">Café pergamino seco · <b>Factor 94</b> · Carga 125&nbsp;kg</p><div class="hxp"><b class="hpv" id="pfr94">—</b><span class="pvar" id="pvar" hidden></span></div></div>
-<div class="hxt"><div><small>Pasilla (1 kg)</small><b id="ppas">—</b></div><div><small>Dólar TRM</small><b id="ptrm">—</b></div><div id="pnyw" hidden><small>Bolsa NY</small><b id="pny"></b></div></div>
+<div class="hxm"><p class="hxl">Café pergamino seco · <b>Factor 94</b> · Carga 125&nbsp;kg</p><div class="hxp"><b class="hpv" id="pfr94">—</b><span class="pvar" id="pvar" hidden></span></div>
+<div class="hxu"><div><small><b>Kilogramo</b> (Kg)</small><b id="pkg">—</b></div><div><small><b>Arroba</b> (12,5 kg)</small><b id="parr">—</b></div><div><small><b>Pasilla</b> (1 kg)</small><b id="ppas">—</b></div></div></div>
+<div class="hxt"><div><small>Dólar TRM</small><b id="ptrm">—</b></div><div id="pnyw" hidden><small>Bolsa NY</small><b id="pny"></b></div><div id="pvw" hidden><small id="pvl">Carga de café</small><b id="pvv"></b></div></div>
 </div></div>
   <section class="card" aria-label="Calculadora por factor" style="padding-top:12px">
     <h2 class="ftb"><img loading="lazy" decoding="async" src="img/85b252fb8a.webp" width="1240" height="200" alt="Precios de referencia según factor de rendimiento en trilla"></h2>
@@ -827,8 +844,8 @@ html,body,.slot,.slot *,.acu,.acu *{touch-action:manipulation}
 <script>
 {
 /* Boletín de la Federación. Para actualizar: cambiar fecha, precio FR 94, pasilla y la tabla del día */
-let BOL={f:"2026-12-18",carga:2185000,pas:12000,ant:2155000,antf:"2026-12-17",
-  tabla:{88:2254875,89:2254625,90:2239125,91:2222375,92:2209875,93:2195750,94:2185000,95:2172250,96:2158750}};
+let BOL={f:"2026-12-21",carga:2195000,pas:12000,ant:2185000,antf:"2026-12-18",
+  tabla:{88:2265625,89:2265250,90:2249500,91:2232750,92:2220000,93:2205875,94:2195000,95:2182125,96:2168500}};
 /* Kg de excelso y de pasilla en una carga, según factor (tabla FNC) */
 const KG={96:[91.15,9.60],95:[92.11,8.94],88:[99.43,2.13],89:[98.31,4.20],90:[97.22,4.94],91:[96.15,5.55],92:[95.11,6.45],93:[94.09,7.19],94:[93.09,8.16]};
 const FACS=[96,95,94,93,92,91,90,89,88];
@@ -931,7 +948,7 @@ const IML=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","se
 const fdl=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" de "+IML[+d[1]-1]:""};
 const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slice(5,7)===String(h).slice(5,7)?(+String(d).slice(8,10))+" al "+b:a+" al "+b):a};
 /* Dólar: TRM oficial (datos.gov.co, Superintendencia Financiera); respaldo data.json y valor fijo */
-(function(){const DEF={v:3459.43,d:"2026-12-18",h:"2026-12-18",a:3476.11,ad:"2026-12-17"};
+(function(){const DEF={v:3445.69,d:"2026-12-21",h:"2026-12-21",a:3459.43,ad:"2026-12-18"};
  const put=o=>{const a=String(o.d||"").slice(0,10),b=String(o.h||"").slice(0,10);
   const vt=a&&b&&a!==b?(a.slice(5,7)===b.slice(5,7)?`Vigente del ${+a.slice(8,10)} al ${fdl(b)}`:`Vigente del ${fdl(a)} al ${fdl(b)}`):(a?`Vigente el ${fdl(a)}`:"");
   fillInd("trm",{v:o.v,a:o.a,ad:fdate(o.ad),labA:"TRM anterior",vtxt:vt})};
@@ -942,7 +959,7 @@ const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slic
    put({v:+t.valor,d:t.vigenciadesde,h:t.vigenciahasta,a:u?+u.valor:0,ad:u&&u.vigenciadesde})}).catch(backup);
 })();
 /* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
-(function(){const DEF={v:286.30,f:"2026-12-18",a:279.10,af:"2026-12-17"};const pnyDef=()=>{if($("pnyw").hidden&&BOL.f===DEF.f){$("pny").innerHTML=(DEF.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}};
+(function(){const DEF={v:286.35,f:"2026-12-21",a:286.30,af:"2026-12-18"};const pnyDef=()=>{if($("pnyw").hidden&&BOL.f===DEF.f){$("pny").innerHTML=(DEF.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}};
  const put=(v,f,a,af,src)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f)+(src==="yahoo"?" · Yahoo Finance":src==="fnc"?" · boletín FNC":""):""});
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d){const b=d.ny_f&&d.ny_f!==d.f?(d.ny_ant_f===d.f?+d.ny_ant:0):+d.ny;if(b>0){$("pny").innerHTML=(b/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}}if(d&&d.ny>0){const nf=d.ny_f||d.f,s=nf===DEF.f&&!(d.ny_ant>0);put(+d.ny,nf,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f,d.ny_src||"fnc")}else{put(DEF.v,DEF.f,DEF.a,DEF.af);pnyDef()}}).catch(()=>{put(DEF.v,DEF.f,DEF.a,DEF.af);pnyDef()});
@@ -1112,6 +1129,18 @@ k.addEventListener("click",enter);function alinea(){const w=document.querySelect
 <script>
 (function(){function fit(e){e.style.removeProperty("font-size");let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&f>14){f-=1;e.style.setProperty("font-size",f+"px","important")}}
 ["acp","aqk"].forEach(id=>{const e=document.getElementById(id);if(!e)return;e.addEventListener("input",()=>requestAnimationFrame(()=>fit(e)));addEventListener("resize",()=>fit(e))})})();
+</script>
+<script>
+(function(){const $=id=>document.getElementById(id);
+function num(t){return +(String(t||"").replace(/[^\d]/g,""))||0}
+function sync(){const c=num($("pfr94").textContent);if(c>0){$("pkg").textContent="$"+Math.round(c/125).toLocaleString("es-CO");$("parr").textContent="$"+Math.round(c/10).toLocaleString("es-CO")}
+const v=$("pvar"),w=$("pvw");if(!v||v.hidden||!v.textContent.trim()){w.hidden=true;return}
+const t=v.textContent,up=/Sub/i.test(t),dn=/Baj/i.test(t),m=t.match(/\$[\d.]+/);
+w.className=up?"up":dn?"dn":"eq";$("pvl").textContent=up?"Carga de café subió":dn?"Carga de café bajó":"Carga de café igual";
+$("pvv").innerHTML=(up||dn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"'+(dn?' style="transform:rotate(180deg)"':'')+'><path d="M12 20V4M5 11l7-7 7 7"/></svg>':"")+(m?m[0]:"$0");w.hidden=false;
+if(typeof fitPir==="function")try{fitPir()}catch(e){}fitHx()}
+function fitHx(){document.querySelectorAll(".hxu small,.hxu>div>b,.hxt small,.hxt b").forEach(e=>{e.style.removeProperty("font-size");const p=e.parentElement;if(!p.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>p.clientWidth-6&&f>8){f-=.5;e.style.setProperty("font-size",f+"px","important")}})}addEventListener("resize",fitHx);
+const mo=new MutationObserver(()=>requestAnimationFrame(sync));["pfr94","pvar","pnyw","pny","ptrm"].forEach(id=>{const e=$(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]})});sync();addEventListener("load",sync);})();
 </script>
 </body>
 </html>
