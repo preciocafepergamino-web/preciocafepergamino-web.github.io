@@ -771,6 +771,7 @@ section.acu .acb{margin-bottom:4px!important}
 .acu .ckey{margin-bottom:10px!important}
 .acu .cres .ctl,.acu .cres>small:first-child{margin-bottom:0!important}
 .acu #act{line-height:1.05!important}
+.igs{margin-top:18px!important;padding-top:0!important}.gst{margin:0;padding:10px 12px;border-radius:14px 14px 0 0;background:linear-gradient(135deg,#0b5a2c,#13873f);color:#fff;font:900 clamp(15px,4.4vw,20px)/1.15 "Nunito Sans",sans-serif;text-align:center}.gst span{color:#ffd23f}.gst{white-space:nowrap;font-size:clamp(13px,4.1vw,20px)!important}
 </style>
 </head>
 <body>
@@ -823,6 +824,11 @@ section.acu .acb{margin-bottom:4px!important}
       
       <div class="grw" id="graf"></div>
       <p class="grn"><svg viewBox="0 0 32 24" width="26" height="20" aria-hidden="true"><g fill="#7a3e14"><ellipse cx="10" cy="12" rx="7" ry="10" transform="rotate(-20 10 12)"/><ellipse cx="22" cy="12" rx="7" ry="10" transform="rotate(20 22 12)"/></g><g fill="none" stroke="#d9a066" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c-4 5 0 13-4 18" transform="rotate(-20 10 12)"/><path d="M20 3c4 5 0 13 4 18" transform="rotate(20 22 12)"/></g></svg><span id="grn"></span></p>
+    </div>
+    <div class="ik igr igs">
+      <h3 class="gst">Comportamiento Semanal · <span>Lunes a Viernes</span></h3>
+      <div class="grw" id="grafsem"></div>
+      <p class="grn"><svg viewBox="0 0 32 24" width="26" height="20" aria-hidden="true"><g fill="#7a3e14"><ellipse cx="10" cy="12" rx="7" ry="10" transform="rotate(-20 10 12)"/><ellipse cx="22" cy="12" rx="7" ry="10" transform="rotate(20 22 12)"/></g><g fill="none" stroke="#d9a066" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c-4 5 0 13-4 18" transform="rotate(-20 10 12)"/><path d="M20 3c4 5 0 13 4 18" transform="rotate(20 22 12)"/></g></svg><span id="grnsem"></span></p>
     </div>
   </section>
   <div class="sep" aria-hidden="true" style="margin-top:12px"><span></span><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="7" ry="10" fill="#ffd400" transform="rotate(25 13 13)"/><path d="M10 5c4 3 1 11 6 16" stroke="#7a3410" stroke-width="1.8" fill="none"/></svg><span></span></div>
@@ -884,8 +890,8 @@ section.acu .acb{margin-bottom:4px!important}
 <script>
 {
 /* Boletín de la Federación. Para actualizar: cambiar fecha, precio FR 94, pasilla y la tabla del día */
-let BOL={f:"2026-12-21",carga:2195000,pas:12000,ant:2185000,antf:"2026-12-18",
-  tabla:{88:2265625,89:2265250,90:2249500,91:2232750,92:2220000,93:2205875,94:2195000,95:2182125,96:2168500}};
+let BOL={f:"2026-12-24",carga:2208000,pas:12000,ant:2240000,antf:"2026-12-23",
+  tabla:{88:2279500,89:2279000,90:2263125,91:2246125,92:2233375,93:2219000,94:2208000,95:2195000,96:2181250}};
 /* Kg de excelso y de pasilla en una carga, según factor (tabla FNC) */
 const KG={96:[91.15,9.60],95:[92.11,8.94],88:[99.43,2.13],89:[98.31,4.20],90:[97.22,4.94],91:[96.15,5.55],92:[95.11,6.45],93:[94.09,7.19],94:[93.09,8.16]};
 const FACS=[96,95,94,93,92,91,90,89,88];
@@ -988,7 +994,7 @@ const IML=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","se
 const fdl=x=>{const d=String(x||"").slice(0,10).split("-");return d.length===3?(+d[2])+" de "+IML[+d[1]-1]:""};
 const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slice(5,7)===String(h).slice(5,7)?(+String(d).slice(8,10))+" al "+b:a+" al "+b):a};
 /* Dólar: TRM oficial (datos.gov.co, Superintendencia Financiera); respaldo data.json y valor fijo */
-(function(){const DEF={v:3445.69,d:"2026-12-21",h:"2026-12-21",a:3459.43,ad:"2026-12-18"};
+(function(){const DEF={v:3450.90,d:"2026-12-24",h:"2026-12-24",a:3405.82,ad:"2026-12-23"};
  const put=o=>{const a=String(o.d||"").slice(0,10),b=String(o.h||"").slice(0,10);
   const vt=a&&b&&a!==b?(a.slice(5,7)===b.slice(5,7)?`Vigente del ${+a.slice(8,10)} al ${fdl(b)}`:`Vigente del ${fdl(a)} al ${fdl(b)}`):(a?`Vigente el ${fdl(a)}`:"");
   fillInd("trm",{v:o.v,a:o.a,ad:fdate(o.ad),labA:"TRM anterior",vtxt:vt})};
@@ -999,7 +1005,7 @@ const vig=(d,h)=>{const a=fdate(d),b=fdate(h);return a&&b&&a!==b?(String(d).slic
    put({v:+t.valor,d:t.vigenciadesde,h:t.vigenciahasta,a:u?+u.valor:0,ad:u&&u.vigenciadesde})}).catch(backup);
 })();
 /* Bolsa NY: cierre del contrato C según el boletín de la FNC (data.json) */
-(function(){const DEF={v:286.35,f:"2026-12-21",a:286.30,af:"2026-12-18"};const pnyDef=()=>{if($("pnyw").hidden&&BOL.f===DEF.f){$("pny").innerHTML=(DEF.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}};
+(function(){const DEF={v:293.15,f:"2026-12-24",a:295.45,af:"2026-12-23"};const pnyDef=()=>{if($("pnyw").hidden&&BOL.f===DEF.f){$("pny").innerHTML=(DEF.v/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}};
  const put=(v,f,a,af,src)=>fillInd("ny",{v,a,ad:fdate(af),labA:"Cierre anterior",vtxt:f?"Cierre del "+fdl(f)+(src==="yahoo"?" · Yahoo Finance":src==="fnc"?" · boletín FNC":""):""});
  fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d){const b=d.ny_f&&d.ny_f!==d.f?(d.ny_ant_f===d.f?+d.ny_ant:0):+d.ny;if(b>0){$("pny").innerHTML=(b/100).toLocaleString("es-CO",{minimumFractionDigits:3,maximumFractionDigits:3})+"<i> USD/lb</i>"; $("pnyw").hidden=false;fitPir()}}if(d&&d.ny>0){const nf=d.ny_f||d.f,s=nf===DEF.f&&!(d.ny_ant>0);put(+d.ny,nf,s?DEF.a:(+d.ny_ant||0),s?DEF.af:d.ny_ant_f,d.ny_src||"fnc")}else{put(DEF.v,DEF.f,DEF.a,DEF.af);pnyDef()}}).catch(()=>{put(DEF.v,DEF.f,DEF.a,DEF.af);pnyDef()});
@@ -1032,7 +1038,7 @@ function fitSpl(){document.querySelectorAll(".spl small").forEach(e=>{e.style.re
 addEventListener("load",()=>{fitSpl();setTimeout(fitSpl,1500)});addEventListener("resize",fitSpl);
 </script>
 <script>
-const HIST0=[["2026-12-10",2180000],["2026-12-11",2140000],["2026-12-14",2130000],["2026-12-15",2140000],["2026-12-16",2115000],["2026-12-17",2155000],["2026-12-18",2185000]];
+const HIST0=[["2026-12-10",2180000],["2026-12-11",2140000],["2026-12-14",2130000],["2026-12-15",2140000],["2026-12-16",2115000],["2026-12-17",2155000],["2026-12-18",2185000],["2026-12-21",2195000],["2026-12-22",2170000],["2026-12-23",2240000],["2026-12-24",2208000]];
 function dibujaGraf(h,o){o=o||{};const el=document.getElementById(o.el||"graf");if(!el)return;h=(h&&h.length?h:HIST0);if(!o.fijo){const z=new Date(h[h.length-1][0]+"T12:00:00");const st=new Date(z);st.setDate(z.getDate()-(((z.getDay()-5)+7)%7||7));const sf=st.toISOString().slice(0,10);h=h.filter(x=>x[0]>=sf).slice(-6)}
 const W=340,H=166,L=2,R=2,T=16,B=46,n=h.length,vs=h.map(x=>x[1]);let mn=Math.min(...vs),mx=Math.max(...vs);const pad=Math.max((mx-mn)*.18,10000);mn-=pad;mx+=pad;
 const X=i=>n<2?W/2:24+i*(W-48)/(n-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
@@ -1046,9 +1052,9 @@ g+=`<path class="gl" d="M${pts.map(p=>p.join(",")).join(" L")}"/>`;
 h.forEach((x,i)=>{const [px,py]=pts[i],d=i?x[1]-h[i-1][1]:0,c=!i||d===0?"eq":d>0?"up":"dn",f=x[0].split("-");
 g+=`<line x1="${px}" y1="${py}" x2="${px}" y2="${H-21}" stroke="#0b6b30" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="3 3"/>`;g+=`<circle cx="${px}" cy="${py}" r="4.2" fill="#fff" stroke="${c==="up"?"#13873f":c==="dn"?"#c4161c":"#0b4f2a"}" stroke-width="2.6"/>`;
 g+=`<text class="gv ${c}" x="${px}" y="${(()=>{const pr=i?h[i-1][1]:null,nx=i<n-1?h[i+1][1]:null,ref=[pr,nx].filter(v=>v!==null),av=ref.length?ref.reduce((a,b)=>a+b,0)/ref.length:x[1];return x[1]>=av?py-10:py+19})()}">$${x[1].toLocaleString("es-CO")}</text>`;
-g+=`<rect x="${px-26}" y="${H-21}" width="52" height="18" rx="9" fill="#0b6b30"/><text class="gx" x="${px}" y="${H-8}">${+f[2]} ${MS[+f[1]-1]}</text>`});
+g+=`<rect x="${px-26}" y="${H-21}" width="52" height="18" rx="9" fill="#0b6b30"/><text class="gx" x="${px}" y="${H-8}">${o.dia?["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date(x[0]+"T12:00:00").getDay()]+" "+(+f[2]):(+f[2])+" "+MS[+f[1]-1]}</text>`});
 el.innerHTML=g+"</svg>";
-const a=h[0][1],z=h[n-1][1],df=z-a;{const gb=document.getElementById("grb");if(gb&&n>1){gb.className="grb "+(df>0?"up":df<0?"dn":"eq");gb.innerHTML=(df>0?"<svg class=\"grar\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":df<0?"<svg class=\"grar dn\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":"")+"<span class=\"grc\"><span>$"+Math.abs(df).toLocaleString("es-CO")+"</span><i>"+(df>0?"subió":df<0?"bajó":"igual")+"</i></span>"}}document.getElementById(o.nt||"grn").innerHTML=n>1?`Precio por carga de 125 kg · ${o.txt||""}`:""}
+const a=h[0][1],z=h[n-1][1],df=z-a;{const gb=o.el&&o.el!=="graf"?null:document.getElementById("grb");if(gb&&n>1){gb.className="grb "+(df>0?"up":df<0?"dn":"eq");gb.innerHTML=(df>0?"<svg class=\"grar\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":df<0?"<svg class=\"grar dn\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":"")+"<span class=\"grc\"><span>$"+Math.abs(df).toLocaleString("es-CO")+"</span><i>"+(df>0?"subió":df<0?"bajó":"igual")+"</i></span>"}}document.getElementById(o.nt||"grn").innerHTML=n>1?`Precio por carga de 125 kg · ${o.txt||""}`:""}
 const VIER0=[["2026-10-02",2130000],["2026-10-09",2055000],["2026-10-16",2160000],["2026-10-23",2148000],["2026-10-30",2050000],["2026-11-06",2020000],["2026-11-13",2075000],["2026-11-20",2150000],["2026-12-04",2170000]];
 function grafViernes(hist){const m={};VIER0.concat(HIST0,hist||[]).forEach(([f,c])=>{if(new Date(f+"T12:00:00").getDay()===5)m[f]=c});
 const fs=Object.keys(m).sort();if(!fs.length)return;const z=new Date(fs[fs.length-1]+"T12:00:00");z.setDate(z.getDate()-35);const ini=z.toISOString().slice(0,10);
@@ -1181,6 +1187,15 @@ $("pvv").innerHTML=(up||dn?'<svg viewBox="0 0 24 24" fill="none" stroke="current
 if(typeof fitPir==="function")try{fitPir()}catch(e){}fitHx()}
 function fitHx(){document.querySelectorAll(".hxu small,.hxu>div>b,.hxt small,.hxt b").forEach(e=>{e.style.removeProperty("font-size");const p=e.parentElement;if(!p.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>p.clientWidth-6&&f>8){f-=.5;e.style.setProperty("font-size",f+"px","important")}})}addEventListener("resize",fitHx);
 const mo=new MutationObserver(()=>requestAnimationFrame(sync));["pfr94","pvar","pnyw","pny","ptrm"].forEach(id=>{const e=$(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]})});sync();addEventListener("load",sync);})();
+</script>
+<script>
+(function(){const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function sem(hist){const m={};(typeof HIST0!=="undefined"?HIST0:[]).concat(hist||[]).forEach(([f,c])=>{m[f]=c});const fs=Object.keys(m).sort();if(!fs.length)return;
+const z=new Date(fs[fs.length-1]+"T12:00:00"),lu=new Date(z);lu.setDate(z.getDate()-((z.getDay()+6)%7));const vi=new Date(lu);vi.setDate(lu.getDate()+4);
+const a=lu.toISOString().slice(0,10),b=vi.toISOString().slice(0,10);let h=fs.filter(f=>f>=a&&f<=b).map(f=>[f,m[f]]);
+const pv=fs.filter(f=>f<a).pop();if(h.length<2&&pv)h.unshift([pv,m[pv]]);
+const t=d=>d.getDate()+" "+MS[d.getMonth()];dibujaGraf(h,{el:"grafsem",nt:"grnsem",fijo:1,dia:1,txt:"Semana del "+lu.getDate()+(lu.getMonth()===vi.getMonth()?"":" "+MS[lu.getMonth()])+" al "+t(vi)})}
+sem(null);fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const h=(d.hist||[]).slice();if(d.f&&d.carga)h.push([d.f,d.carga]);sem(h)}).catch(()=>{});})();
 </script>
 </body>
 </html>
