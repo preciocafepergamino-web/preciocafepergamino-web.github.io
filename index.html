@@ -1269,10 +1269,16 @@ c.fillStyle="#ffd23f";c.textAlign="center";c.font="900 "+Math.round(19*SC)+"px '
 return new Promise(r=>cv.toBlob(r,"image/jpeg",.95))}
 const hacer0=hacer;hacer=async()=>{try{return await captura()}catch(e){return hacer0()}};
 window.__imgPrecio=hacer;
-a.addEventListener("click",async ev=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}
-try{if(!(navigator.canShare&&window.File))return;ev.preventDefault();const b=await hacer();if(!b)throw 0;const fe=(document.getElementById("hfecha")||{}).textContent||"hoy";const fl=new File([b],"precio-cafe-"+fe.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg",{type:"image/jpeg"});
-if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:tx()})}else{location.href=a.href}}catch(e){if(e&&e.name==="AbortError")return;window.open(a.href,"_blank")}});
-["pfr94","pvw","hfecha"].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(up).observe(e,{childList:true,subtree:true,characterData:true,attributes:true})});up();
+let FILE=null,tmr=0;const puede=!!(navigator.canShare&&window.File);
+const nom=()=>{const fe=(document.getElementById("hfecha")||{}).textContent||"hoy";return "precio-cafe-"+fe.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg"};
+const prep=async()=>{try{const b=await hacer();if(b)FILE=new File([b],nom(),{type:"image/jpeg"})}catch(e){}};
+const prog=(ms)=>{if(!puede)return;clearTimeout(tmr);tmr=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>prep())},ms)};
+a.addEventListener("click",ev=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}
+if(!puede)return;ev.preventDefault();
+if(FILE&&navigator.canShare({files:[FILE]})){navigator.share({files:[FILE],text:U}).catch(e=>{if(!e||e.name!=="AbortError")location.href=a.href})}
+else{location.href=a.href;prog(100)}});
+addEventListener("load",()=>prog(2500));
+["pfr94","pvw","hfecha"].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(()=>{up();FILE&&prog(1500)}).observe(e,{childList:true,subtree:true,characterData:true,attributes:true})});up();
 })();
 </script>
 </body>
