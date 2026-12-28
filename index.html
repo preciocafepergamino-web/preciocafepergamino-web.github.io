@@ -1229,7 +1229,7 @@ fetch("primas.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null
 (function(){const a=document.getElementById("wab");if(!a)return;const U="https://preciocafepergamino.com";
 const g=id=>{const e=document.getElementById(id);return e?e.textContent.replace(/\s+/g," ").trim():""};
 const tend=()=>{const w=document.getElementById("pvw");if(!w||w.hidden)return null;const l=g("pvl"),v=g("pvv").replace(/^[+−-]\s*/,"").replace(/^[↑↓]\s*/,"");return /subió/.test(l)?["up",v]:/bajó/.test(l)?["dn",v]:null};
-const tx=()=>{const p=g("pfr94"),f=g("hfecha");let m="☕ *Precio del café pergamino hoy*\n";if(f)m+="📅 "+f+"\n";if(p&&p!=="—")m+="💰 Carga 125 kg (factor 94): *"+p+"*\n";const t=tend();if(t)m+=(t[0]=="up"?"📈 Subió ":"📉 Bajó ")+t[1]+" frente al día anterior\n";return m+"\nVea la tabla por factor, las primas y la calculadora:\n"+U};
+const tx=()=>U;
 const up=()=>{a.href="https://wa.me/?text="+encodeURIComponent(tx())};
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const fit=(c,t,max,size,wt,fam)=>{let s=size;do{c.font=wt+" "+s+"px "+fam;if(c.measureText(t).width<=max)break;s-=2}while(s>14);return s};
