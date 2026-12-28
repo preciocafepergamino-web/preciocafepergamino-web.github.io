@@ -1234,7 +1234,7 @@ const up=()=>{a.href="https://wa.me/?text="+encodeURIComponent(tx())};
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const fit=(c,t,max,size,wt,fam)=>{let s=size;do{c.font=wt+" "+s+"px "+fam;if(c.measureText(t).width<=max)break;s-=2}while(s>14);return s};
 async function hacer(){try{await document.fonts.ready}catch(e){}
-const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+const W=1080,H=1350,S=1280/1080,cv=document.createElement("canvas");cv.width=1280;cv.height=1600;const c=cv.getContext("2d");c.scale(S,S);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
 const P="Poppins,'Nunito Sans',sans-serif",N="'Nunito Sans',sans-serif";
 c.fillStyle="#0b5a2c";c.fillRect(0,0,W,H);rr(c,28,28,W-56,H-56,40);c.fillStyle="#f3f6f4";c.fill();
 const lg=document.querySelector("h1.hero img");let y=60;
@@ -1255,7 +1255,19 @@ box.forEach((b,i)=>{const bx=60+i*(bw+gap);rr(c,bx,y,bw,170,26);c.fillStyle="#ff
 y+=170+46;
 c.fillStyle="#0b5a2c";c.font="800 36px "+N;c.fillText("Tabla por factor, primas y calculadora en:",W/2,y);y+=62;
 rr(c,(W-760)/2,y-50,760,74,37);c.fillStyle="#0b5a2c";c.fill();c.fillStyle="#ffd23f";c.font="900 44px "+N;c.fillText("preciocafepergamino.com",W/2,y);
-return new Promise(r=>cv.toBlob(r,"image/jpeg",.92))}
+return new Promise(r=>cv.toBlob(r,"image/jpeg",.96))}
+const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const cargaH2C=()=>window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=H2C;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function captura(){await cargaH2C();try{await document.fonts.ready}catch(e){}
+const el=document.querySelector(".herobox");if(!el)throw 0;const BW=400,SC=3.2;
+const cap=await html2canvas(el,{scale:SC,backgroundColor:null,useCORS:true,logging:false,windowWidth:420,
+ignoreElements:e=>e.id==="wab"||(e.classList&&e.classList.contains("steam")),
+onclone:d=>{const h=d.querySelector(".herobox");if(h){h.style.width=BW+"px";h.style.maxWidth=BW+"px";h.style.margin="0";h.querySelectorAll("svg").forEach(v=>{if(/rotate\(180|matrix\(-1, ?0, ?0, ?-1/.test(v.getAttribute("style")||"")){v.style.transform="none";v.innerHTML='<path d="M12 4v16M5 13l7 7 7-7"/>'}})}}});
+const pad=Math.round(22*SC),fh=Math.round(40*SC),cv=document.createElement("canvas");cv.width=cap.width+pad*2;cv.height=cap.height+pad*2+fh;const c=cv.getContext("2d");
+c.fillStyle="#0b5a2c";c.fillRect(0,0,cv.width,cv.height);c.drawImage(cap,pad,pad);
+c.fillStyle="#ffd23f";c.textAlign="center";c.font="900 "+Math.round(19*SC)+"px 'Nunito Sans',sans-serif";c.fillText("preciocafepergamino.com",cv.width/2,cap.height+pad+Math.round(26*SC));
+return new Promise(r=>cv.toBlob(r,"image/jpeg",.95))}
+const hacer0=hacer;hacer=async()=>{try{return await captura()}catch(e){return hacer0()}};
 window.__imgPrecio=hacer;
 a.addEventListener("click",async ev=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}
 try{if(!(navigator.canShare&&window.File))return;ev.preventDefault();const b=await hacer();if(!b)throw 0;const fe=(document.getElementById("hfecha")||{}).textContent||"hoy";const fl=new File([b],"precio-cafe-"+fe.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg",{type:"image/jpeg"});
