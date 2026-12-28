@@ -1275,7 +1275,7 @@ const prep=async()=>{try{const b=await hacer();if(b)FILE=new File([b],nom(),{typ
 const prog=(ms)=>{if(!puede)return;clearTimeout(tmr);tmr=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>prep())},ms)};
 a.addEventListener("click",ev=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}
 if(!puede)return;ev.preventDefault();
-if(FILE&&navigator.canShare({files:[FILE]})){navigator.share({files:[FILE]}).catch(e=>{if(!e||e.name!=="AbortError")location.href=a.href})}
+if(FILE&&navigator.canShare({files:[FILE]})){navigator.share({files:[FILE],text:"Vea el precio del café de hoy: "+U}).catch(e=>{if(!e||e.name!=="AbortError")location.href=a.href})}
 else{const L=a.lastChild,t0=L.textContent;L.textContent="Preparando imagen… toque de nuevo";a.style.opacity=".75";prep().then(()=>{L.textContent=t0;a.style.opacity=""})}});
 addEventListener("load",()=>prog(1200));
 ["pfr94","pvw","hfecha"].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(()=>{up();FILE&&prog(1500)}).observe(e,{childList:true,subtree:true,characterData:true,attributes:true})});up();
