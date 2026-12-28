@@ -783,7 +783,7 @@ section.acu .acb{margin-bottom:4px!important}
 <div class="hxm"><p class="hxl">Café pergamino seco · <b>Factor 94</b> · Carga 125&nbsp;kg</p><div class="hxp"><b class="hpv" id="pfr94">—</b><span class="pvar" id="pvar" hidden></span></div>
 <div class="hxu"><div><small><b>Kilogramo</b> (Kg)</small><b id="pkg">—</b></div><div><small><b>Arroba</b> (12,5 kg)</small><b id="parr">—</b></div><div><small><b>Pasilla</b> (1 kg)</small><b id="ppas">—</b></div></div></div>
 <div class="hxt"><div><small>Dólar TRM</small><b id="ptrm">—</b></div><div id="pnyw" hidden><small>Bolsa NY</small><b id="pny"></b></div><div id="pvw" hidden><small id="pvl">Carga de café</small><b id="pvv"></b></div></div>
-<a class="wab" id="wab" href="https://wa.me/?text=https%3A%2F%2Fpreciocafepergamino.com" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 10h6M9 13.5h4"/></svg>Compartir el precio por WhatsApp</a>
+<a class="wab" id="wab" href="https://wa.me/?text=https%3A%2F%2Fpreciocafepergamino.com" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 10h6M9 13.5h4"/></svg>Compartir imagen por WhatsApp</a>
 </div></div>
   <section class="card" aria-label="Calculadora por factor" style="padding-top:12px">
     <h2 class="ftb"><img loading="lazy" decoding="async" src="img/85b252fb8a.webp" width="1240" height="200" alt="Precios de referencia según factor de rendimiento en trilla"></h2>
@@ -1225,14 +1225,41 @@ fetch("primas.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null
 })();
 </script>
 <script>
-/* Compartir por WhatsApp con el precio del día */
+/* Compartir por WhatsApp: imagen JPG con el precio del día */
 (function(){const a=document.getElementById("wab");if(!a)return;const U="https://preciocafepergamino.com";
-const tx=()=>{const g=id=>{const e=document.getElementById(id);return e?e.textContent.trim():""};const p=g("pfr94"),f=g("hfecha");
-let m="☕ *Precio del café pergamino hoy*\n";if(f)m+="📅 "+f+"\n";if(p&&p!=="—")m+="💰 Carga 125 kg (factor 94): *"+p+"*\n";
-const w=document.getElementById("pvw");if(w&&!w.hidden){const l=g("pvl"),v=g("pvv");if(/subió/.test(l))m+="📈 Subió "+v.replace(/^[+−-]\s*/,"")+" frente al día anterior\n";else if(/bajó/.test(l))m+="📉 Bajó "+v.replace(/^[+−-]\s*/,"")+" frente al día anterior\n"}
-return m+"\nVea la tabla por factor, las primas y la calculadora:\n"+U};
+const g=id=>{const e=document.getElementById(id);return e?e.textContent.replace(/\s+/g," ").trim():""};
+const tend=()=>{const w=document.getElementById("pvw");if(!w||w.hidden)return null;const l=g("pvl"),v=g("pvv").replace(/^[+−-]\s*/,"").replace(/^[↑↓]\s*/,"");return /subió/.test(l)?["up",v]:/bajó/.test(l)?["dn",v]:null};
+const tx=()=>{const p=g("pfr94"),f=g("hfecha");let m="☕ *Precio del café pergamino hoy*\n";if(f)m+="📅 "+f+"\n";if(p&&p!=="—")m+="💰 Carga 125 kg (factor 94): *"+p+"*\n";const t=tend();if(t)m+=(t[0]=="up"?"📈 Subió ":"📉 Bajó ")+t[1]+" frente al día anterior\n";return m+"\nVea la tabla por factor, las primas y la calculadora:\n"+U};
 const up=()=>{a.href="https://wa.me/?text="+encodeURIComponent(tx())};
-a.addEventListener("click",()=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}});
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const fit=(c,t,max,size,wt,fam)=>{let s=size;do{c.font=wt+" "+s+"px "+fam;if(c.measureText(t).width<=max)break;s-=2}while(s>14);return s};
+async function hacer(){try{await document.fonts.ready}catch(e){}
+const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+const P="Poppins,'Nunito Sans',sans-serif",N="'Nunito Sans',sans-serif";
+c.fillStyle="#0b5a2c";c.fillRect(0,0,W,H);rr(c,28,28,W-56,H-56,40);c.fillStyle="#f3f6f4";c.fill();
+const lg=document.querySelector("h1.hero img");let y=60;
+if(lg&&lg.complete&&lg.naturalWidth){const lw=900,lh=lw*lg.naturalHeight/lg.naturalWidth;c.drawImage(lg,(W-lw)/2,y,lw,lh);y+=lh+10}else y+=60;
+c.textAlign="center";c.textBaseline="alphabetic";
+c.fillStyle="#aa0d3b";c.font="800 34px "+N;c.fillText("PRECIO INTERNO DE REFERENCIA FNC",W/2,y+30);y+=84;
+const f=g("hfecha");c.fillStyle="#0a58ca";fit(c,f,960,54,"900",N);c.fillText(f,W/2,y);y+=34;
+rr(c,60,y,W-120,520,34);c.fillStyle="#fff";c.fill();y+=70;
+c.fillStyle="#14231a";fit(c,"Café pergamino seco · Factor 94 · Carga 125 kg",900,40,"800",N);c.fillText("Café pergamino seco · Factor 94 · Carga 125 kg",W/2,y);y+=30;
+const pr=g("pfr94");c.font="800 132px "+P;const pw=Math.min(900,c.measureText(pr).width+110);rr(c,(W-pw)/2,y,pw,180,30);c.fillStyle="#063f76";c.fill();c.fillStyle="#fff";fit(c,pr,pw-60,132,"800",P);c.fillText(pr,W/2,y+135);y+=215;
+rr(c,90,y,W-180,190,26);c.fillStyle="#e9eef3";c.fill();
+const cols=[["Kilogramo","(Kg)",g("pkg")],["Arroba","(12,5 kg)",g("parr")],["Pasilla","(1 kg)",g("ppas")]],cw=(W-180)/3;
+cols.forEach((k,i)=>{const cx=90+cw*i+cw/2;c.fillStyle="#14231a";c.font="800 34px "+N;const t1=k[0]+" ",t2=k[1];const w1=c.measureText(t1).width;c.font="700 27px "+N;const w2=c.measureText(t2).width;let x0=cx-(w1+w2)/2;c.textAlign="left";c.font="800 34px "+N;c.fillText(t1,x0,y+62);c.font="700 27px "+N;c.fillText(t2,x0+w1,y+62);c.textAlign="center";c.fillStyle="#063f76";fit(c,k[2],cw-56,66,"800",P);c.fillText(k[2],cx,y+150);if(i){c.fillStyle="#c5ced6";c.fillRect(90+cw*i-2,y+30,4,130)}});
+y+=190+40;
+const t=tend(),box=[["Dólar TRM",g("ptrm"),"#aa0d3b"]];const ny=document.getElementById("pnyw");if(ny&&!ny.hidden)box.push(["Bolsa NY",g("pny"),"#aa0d3b"]);if(t)box.push([t[0]=="up"?"Carga de café subió":"Carga de café bajó",(t[0]=="up"?"↑ ":"↓ ")+t[1],t[0]=="up"?"#1e8a3c":"#e01b22"]);
+const gap=24,bw=(W-120-gap*(box.length-1))/box.length;
+box.forEach((b,i)=>{const bx=60+i*(bw+gap);rr(c,bx,y,bw,170,26);c.fillStyle="#fff";c.fill();c.fillStyle="#14231a";fit(c,b[0],bw-30,32,"800",N);c.fillText(b[0],bx+bw/2,y+58);c.fillStyle=b[2];fit(c,b[1],bw-30,56,"900",N);c.fillText(b[1],bx+bw/2,y+132)});
+y+=170+46;
+c.fillStyle="#0b5a2c";c.font="800 36px "+N;c.fillText("Tabla por factor, primas y calculadora en:",W/2,y);y+=62;
+rr(c,(W-760)/2,y-50,760,74,37);c.fillStyle="#0b5a2c";c.fill();c.fillStyle="#ffd23f";c.font="900 44px "+N;c.fillText("preciocafepergamino.com",W/2,y);
+return new Promise(r=>cv.toBlob(r,"image/jpeg",.92))}
+window.__imgPrecio=hacer;
+a.addEventListener("click",async ev=>{up();try{if(typeof gtag==="function")gtag("event","compartir_whatsapp")}catch(e){}
+try{if(!(navigator.canShare&&window.File))return;ev.preventDefault();const b=await hacer();if(!b)throw 0;const fe=(document.getElementById("hfecha")||{}).textContent||"hoy";const fl=new File([b],"precio-cafe-"+fe.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg",{type:"image/jpeg"});
+if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:tx()})}else{location.href=a.href}}catch(e){if(e&&e.name==="AbortError")return;window.open(a.href,"_blank")}});
 ["pfr94","pvw","hfecha"].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(up).observe(e,{childList:true,subtree:true,characterData:true,attributes:true})});up();
 })();
 </script>
