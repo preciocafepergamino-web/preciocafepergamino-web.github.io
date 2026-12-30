@@ -1120,7 +1120,7 @@ function fitPigp(){const e=document.getElementById("pigp");if(!e)return;e.style.
 function vibra(pt){try{if(navigator.vibrate&&SND.on)navigator.vibrate(pt)}catch(e){}}
 function ga(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{})}catch(e){}}
 let PIG=0;try{PIG=+localStorage.getItem("slpig")||0}catch(e){}
-const META=()=>{try{return BOL&&BOL.carga>0?BOL.carga:2185000}catch(e){return 2185000}};function pintaPig(v){document.getElementById("pigt").textContent="$"+Math.round(v).toLocaleString("es-CO");const f=Math.min(1,v/META());const y=v>0?Math.max(400,Math.min(846,910-500*f)):855;document.getElementById("urnf").style.height=((855-y)/1323*100)+"%";document.getElementById("pigbar").style.width=(f*100)+"%";document.getElementById("pigpc").textContent=Math.round(f*100)+"%";document.getElementById("pigp").innerHTML=(f>=1?"<b>¡Completó una carga!</b>":"Meta: <b>1 carga</b>")+" $"+META().toLocaleString("es-CO");fitPigp()}
+const META=()=>{try{const e=document.getElementById("pfr94"),v=e?+e.textContent.replace(/\D/g,""):0;return v>1e6?v:2208000}catch(e){return 2208000}};function pintaPig(v){document.getElementById("pigt").textContent="$"+Math.round(v).toLocaleString("es-CO");const f=Math.min(1,v/META());const y=v>0?Math.max(400,Math.min(846,910-500*f)):855;document.getElementById("urnf").style.height=((855-y)/1323*100)+"%";document.getElementById("pigbar").style.width=(f*100)+"%";document.getElementById("pigpc").textContent=Math.round(f*100)+"%";document.getElementById("pigp").innerHTML=(f>=1?"<b>¡Completó una carga!</b>":"Meta: <b>1 carga</b>")+" $"+META().toLocaleString("es-CO");fitPigp()}
 function alcancia(m){const a=PIG;PIG+=m;try{localStorage.setItem("slpig",PIG)}catch(e){}const p=document.getElementById("slpig");setTimeout(()=>{p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");const t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900);pintaPig(a+(PIG-a)*k);if(k<1)requestAnimationFrame(st);else if(PIG>=META())setTimeout(revienta,500)};requestAnimationFrame(st)},900)}
 let CARGAS=0;try{CARGAS=+localStorage.getItem("slcargas")||0}catch(e){}
 function pintaC(){const e=document.getElementById("pigcg");if(e)e.innerHTML=CARGAS?("<b>"+CARGAS+"</b> "+(CARGAS==1?"carga ganada":"cargas ganadas")):"";e.style.display=CARGAS?"":"none"}
@@ -1206,7 +1206,7 @@ const mo=new MutationObserver(()=>requestAnimationFrame(sync));["pfr94","pvar","
 function sem(hist){const m={};(typeof HIST0!=="undefined"?HIST0:[]).concat(hist||[]).forEach(([f,c])=>{m[f]=c});const fs=Object.keys(m).sort();if(!fs.length)return;
 const z=new Date(fs[fs.length-1]+"T12:00:00"),lu=new Date(z);lu.setDate(z.getDate()-((z.getDay()+6)%7));const vi=new Date(lu);vi.setDate(lu.getDate()+4);
 const a=lu.toISOString().slice(0,10),b=vi.toISOString().slice(0,10);let h=fs.filter(f=>f>=a&&f<=b).map(f=>[f,m[f]]);
-const pv=fs.filter(f=>f<a).pop();if(h.length<2&&pv)h.unshift([pv,m[pv]]);
+const pv=fs.filter(f=>f<a).pop();if((z.getDay()!==5||h.length<2)&&pv)h.unshift([pv,m[pv]]);
 const t=d=>d.getDate()+" "+MS[d.getMonth()];dibujaGraf(h,{el:"grafsem",nt:"grnsem",fijo:1,dia:1,txt:"Semana del "+lu.getDate()+(lu.getMonth()===vi.getMonth()?"":" "+MS[lu.getMonth()])+" al "+t(vi)})}
 sem(null);fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const h=(d.hist||[]).slice();if(d.f&&d.carga)h.push([d.f,d.carga]);sem(h)}).catch(()=>{});})();
 </script>
@@ -1281,5 +1281,6 @@ addEventListener("load",()=>prog(1200));
 ["pfr94","pvw","hfecha"].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(()=>{up();FILE&&prog(1500)}).observe(e,{childList:true,subtree:true,characterData:true,attributes:true})});up();
 })();
 </script>
+<script>try{const e=document.getElementById("pfr94");if(e)new MutationObserver(()=>{try{pintaPig(PIG)}catch(x){}}).observe(e,{childList:true,characterData:true,subtree:true})}catch(x){}</script>
 </body>
 </html>
