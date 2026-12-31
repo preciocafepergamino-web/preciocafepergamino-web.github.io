@@ -56,11 +56,15 @@ tr.mes td{background:#0b5a2c;color:#fff!important;font-weight:900;text-align:lef
 
 <main>
 <div class="card hero"><a href="./"><img src="img/0a36f12ac2.webp" width="1200" height="350" alt="PrecioCafePergamino.com"></a><h1 class="ttl">Historial Mensual</h1><p class="sub">Cierre de cada semana, mes a mes · Café pergamino seco · Factor 94 · Carga 125 kg</p></div>
-<div class="card" style="padding-top:12px">
-<div class="sum" id="sum"></div>
-<p class="gper" id="gper"></p>
-<svg id="gh" viewBox="0 0 340 190" role="img" aria-label="Gráfica del historial mensual"></svg>
-<p class="gnote">Gráfica: cierre de cada semana de los últimos tres meses. Tabla: cierre de cada semana de 2026 (viernes, o el último día hábil si fue festivo), agrupado por mes. Fuente: FNC – Almacafé.</p>
+<style>.ik{position:relative;margin:0 0 12px;padding:0 0 10px;border:2px solid #0b4f2a;border-radius:18px;background:#fff;text-align:left;overflow:hidden}section.ind .ik{padding-bottom:6px!important;margin-bottom:8px!important}section.ind .ik .ikt{padding-top:4px!important;padding-bottom:4px!important;margin-bottom:2px!important}section.ind .ik .ikf{margin-top:3px!important}section.ind .ik a.indb2{margin-top:4px!important;padding-top:4px!important;padding-bottom:4px!important}section.ind .ik{padding-bottom:4px!important;margin-bottom:6px!important}section.ind .ik .ikt{padding-top:3px!important;padding-bottom:3px!important;margin-bottom:0!important;line-height:1.1!important}section.ind .ik .ikf{margin-top:1px!important;line-height:1.1!important}section.ind .ik a.indb2{margin-top:3px!important}.igr{padding-bottom:6px!important}.grw{position:relative;padding:4px 6px 0}.grw svg{display:block;width:100%;height:auto;overflow:visible}.grw .gl{fill:none;stroke:#0b4f2a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.grw .gx{font:800 11px "Nunito Sans",sans-serif;fill:#fff;text-anchor:middle}.grw .gv{font:800 9.5px "Nunito Sans",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.grw .gy{stroke:#e3e7e4;stroke-width:1}.grw .up{fill:#13873f}.grw .dn{fill:#c4161c}.grw .eq{fill:#5c6862}.grn{margin:2px 10px 0;font:700 12px/1.3 "Nunito Sans",sans-serif;color:#5c6862;text-align:center}.igr .ikt{white-space:nowrap;font-size:clamp(13px,4.3vw,19px)!important}.igr{padding-top:0!important;overflow:hidden}.grn{display:flex!important;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 20px);margin:6px auto 4px!important;padding:5px 14px;border:2px solid #0b6b30;border-radius:99px;font:800 clamp(11px,3.3vw,14px) "Nunito Sans",sans-serif!important;color:#1d2a22!important}.grn svg{flex:none}.grn{white-space:nowrap;padding:4px 10px!important;gap:6px!important;font-size:clamp(9.5px,2.95vw,14px)!important}.grn svg{width:clamp(18px,5vw,26px);height:auto}.grban{display:block;width:100%;height:auto;background:#fff;border-radius:14px 14px 0 0}.grban+.grh{border-radius:0!important}.grban+.grw{padding-top:0!important;margin-top:-8px}section.ind .ik.igr{margin-top:18px!important}.igs{margin-top:18px!important;padding-top:0!important}.gtag{margin:2px auto 0;width:fit-content;padding:4px 14px;border-radius:99px;background:#0b5a2c;color:#fff;font:700 clamp(12px,3.4vw,15px) "Nunito Sans",sans-serif;text-align:center}.gtag b{color:#ffd23f;font-weight:900;letter-spacing:.06em}.gtag+.grw{margin-top:0!important}.gtag{margin:0 auto!important;padding:2px 12px!important;position:relative;z-index:1}.gtag+.grw{margin-top:-6px!important;padding-top:0!important}.igr .grn{margin-top:2px!important;margin-bottom:2px!important}.igr{padding-bottom:6px!important}.cert .grban{margin-bottom:4px}.gtag.cfe{background:none!important;color:#0a58ca!important;font-size:15px!important;font-weight:900!important;padding:0 10px!important;margin:-2px auto 6px!important}.cert .grban{margin-bottom:0!important}.gtag.cfe{margin:-10px auto 4px!important;padding:0 10px!important;line-height:1.1!important}.fazul{color:#0a58ca!important;font-weight:900!important}.grw text.gv.up,.grw text.gv.eq{fill:#063f76!important}.gmv{margin:0 0 14px}.gmv .ik{margin:0}</style>
+<div class="gmv">
+    <div class="ik igr">
+      <img decoding="async" class="grban" src="img/141088d239.webp" width="1240" height="207" alt="Evolución del precio interno del café según factor de rendimiento en trilla">
+      <p class="gtag"><b>MENSUAL</b> · Cierre de cada semana</p>
+      
+      <div class="grw" id="graf"></div>
+      <p class="grn"><svg viewBox="0 0 32 24" width="26" height="20" aria-hidden="true"><g fill="#7a3e14"><ellipse cx="10" cy="12" rx="7" ry="10" transform="rotate(-20 10 12)"/><ellipse cx="22" cy="12" rx="7" ry="10" transform="rotate(20 22 12)"/></g><g fill="none" stroke="#d9a066" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c-4 5 0 13-4 18" transform="rotate(-20 10 12)"/><path d="M20 3c4 5 0 13 4 18" transform="rotate(20 22 12)"/></g></svg><span id="grn"></span></p>
+    </div>
 </div>
 <div class="card"><table><thead><tr><th>Cierre de semana</th><th>Precio carga</th><th>Vs. semana anterior</th></tr></thead><tbody id="tb"></tbody></table></div>
 <a class="btn" href="./">← Ver el precio de hoy</a>
@@ -73,7 +77,7 @@ const ML=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Sep
 const cop=n=>"$"+Math.round(n).toLocaleString("es-CO");let ALL=[];
 function arma(extra){const d={};D26.concat(extra||[]).forEach(([f,c])=>{if(c>1e6&&f>="2026-01-01"){const w=new Date(f+"T12:00:00").getDay();if(w>0&&w<6&&!FER.includes(f))d[f]=c}});const M={};Object.keys(d).sort().forEach(f=>{const k=f.slice(0,7);(M[k]=M[k]||[]).push([f,d[f]])});ALL=Object.keys(M).sort().map(k=>{const a=M[k];return{k,f:a[a.length-1][0],c:a[a.length-1][1],p:a.reduce((s,x)=>s+x[1],0)/a.length}});pinta()}
 function pinta(){if(!ALL.length)return;const h=ALL,v=h.map(x=>x.c),mx=Math.max(...v),mn=Math.min(...v),ch=v[v.length-1]-v[0];
-document.getElementById("gper").textContent="Gráfica de enero a "+ML[+h[h.length-1].k.slice(5)-1].toLowerCase()+" de 2026";
+(document.getElementById("gper")||{}).textContent="Gráfica de enero a "+ML[+h[h.length-1].k.slice(5)-1].toLowerCase()+" de 2026";
 document.getElementById("sum").innerHTML=`<div><small>Cierre más alto</small><b>${cop(mx)}</b></div><div><small>Cierre más bajo</small><b>${cop(mn)}</b></div><div class="${ch>0?"up":ch<0?"dn":""}"><small>Cambio en el año</small><b>${ch>0?"+":ch<0?"−":""}${cop(Math.abs(ch))}</b></div>`;
 const W=340,H=190,T=30,B=34,Lp=16,R=16,rg=(mx-mn)||1,X=i=>Lp+(W-Lp-R)*(h.length<2?0.5:i/(h.length-1)),Y=c=>T+(H-T-B)*(1-(c-mn)/rg),n=h.length,FF="Nunito Sans, sans-serif";
 let p=h.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x.c).toFixed(1)).join(" ");
@@ -95,7 +99,7 @@ document.getElementById("tb").innerHTML=tb}
 const _MN=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],_ml=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],_DS=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],_FER=["2026-01-01", "2026-01-12", "2026-03-23", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-18", "2026-06-08", "2026-06-15", "2026-06-29", "2026-07-20", "2026-08-07", "2026-08-17", "2026-10-12", "2026-11-02", "2026-11-16", "2026-12-08", "2026-12-25"];
 const _cop=n=>"$"+Math.round(n).toLocaleString("es-CO");
 function _dias(extra){const d={};_D26.concat(extra||[]).forEach(([f,c])=>{if(c>1e6&&f>="2026-01-01"){const w=new Date(f+"T12:00:00").getDay();if(w>0&&w<6&&!_FER.includes(f))d[f]=c}});return Object.keys(d).sort().map(f=>[f,d[f]])}
-function _dib(h,pills,txtCambio){/* h=[[fecha,valor,etiqueta]] */
+function _dib(h,pills,txtCambio){if(!document.getElementById("gh"))return;/* h=[[fecha,valor,etiqueta]] */
 const v=h.map(x=>x[1]),mx=Math.max(...v),mn=Math.min(...v),ch=v[v.length-1]-v[0];
 document.getElementById("sum").innerHTML=`<div><small>Más alto</small><b>${_cop(mx)}</b></div><div><small>Más bajo</small><b>${_cop(mn)}</b></div><div class="${ch>0?"up":ch<0?"dn":""}"><small>${txtCambio}</small><b>${ch>0?"+":ch<0?"−":""}${_cop(Math.abs(ch))}</b></div>`;
 const W=340,H=pills?206:186,T=30,B=pills?50:30,n=h.length,Lp=n<8?30:14,R=n<8?30:14,rg=(mx-mn)||1,X=i=>Lp+(W-Lp-R)*(n<2?0.5:i/(n-1)),Y=c=>T+(H-T-B)*(1-(c-mn)/rg),FF="Nunito Sans, sans-serif";
@@ -114,12 +118,36 @@ svg.innerHTML=g}
 
 function _tri(extra){const a=_dias(extra);if(!a.length)return;const wk=f=>{const d=new Date(f+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)},Wm={};a.forEach(x=>{Wm[wk(x[0])]=x});let all=Object.keys(Wm).sort().map(k=>Wm[k]);
 const L0=new Date(all[all.length-1][0]+"T12:00:00");L0.setMonth(L0.getMonth()-2);L0.setDate(1);const LS=L0.toISOString().slice(0,10);let h=all.filter(x=>x[0]>=LS).map(x=>[x[0],x[1],String(+x[0].slice(8))]);
-const ms=[...new Set(h.map(x=>+x[0].slice(5,7)-1))].map(m=>_ml[m]);document.getElementById("gper").textContent="Últimos tres meses: "+ms.slice(0,-1).join(", ")+" y "+ms[ms.length-1];
+const ms=[...new Set(h.map(x=>+x[0].slice(5,7)-1))].map(m=>_ml[m]);(document.getElementById("gper")||{}).textContent="Últimos tres meses: "+ms.slice(0,-1).join(", ")+" y "+ms[ms.length-1];
 const _ms=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],_ML=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];const _df=(c,pv)=>{const df=pv?c-pv:0;return`<td class="${!pv?"eq":df>0?"up":df<0?"dn":"eq"}">${!pv?"—":df>0?"▲ "+_cop(df):df<0?"▼ "+_cop(-df):"="}</td>`};_dib(h,true,"Cambio en 3 meses");
 let tb="",mes="";for(let i=all.length-1;i>=0;i--){const [d,c]=all[i],q=d.split("-"),mk=q[0]+q[1];if(mk!==mes){mes=mk;tb+=`<tr class="mes"><td colspan="3">${_ML[+q[1]-1]} ${q[0]}</td></tr>`}
 const dt=new Date(d+"T12:00:00"),enc=i===all.length-1&&dt.getDay()<5&&(Date.now()-dt)<6*864e5;tb+=`<tr><td>${_DS[dt.getDay()]} ${+q[2]} ${_ms[+q[1]-1]}${enc?'<small style="display:block;color:#0a58ca;font-size:11.5px">semana en curso</small>':""}</td><td class="p">${_cop(c)}</td>${_df(c,i>0?all[i-1][1]:null)}</tr>`}
 document.getElementById("tb").innerHTML=tb}
 _tri(null);fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const h=(d.hist||[]).slice();if(d.f&&d.carga)h.push([d.f,d.carga]);_tri(h)}).catch(()=>{});
+</script>
+<script>
+function dibujaGraf(h,o){o=o||{};const el=document.getElementById(o.el||"graf");if(!el)return;h=(h&&h.length?h:HIST0);if(!o.fijo){const z=new Date(h[h.length-1][0]+"T12:00:00");const st=new Date(z);st.setDate(z.getDate()-(((z.getDay()-5)+7)%7||7));const sf=st.toISOString().slice(0,10);h=h.filter(x=>x[0]>=sf).slice(-6)}
+const W=340,H=158,L=2,R=2,T=12,B=42,n=h.length,vs=h.map(x=>x[1]);let mn=Math.min(...vs),mx=Math.max(...vs);const pad=Math.max((mx-mn)*.18,10000);mn-=pad;mx+=pad;
+const X=i=>n<2?W/2:24+i*(W-48)/(n-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+const k=v=>"$"+(v/1000).toLocaleString("es-CO",{maximumFractionDigits:0})+" mil";
+const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+let pts=h.map((x,i)=>[X(i),Y(x[1])]);
+let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio diario de la carga FR 94"><defs><linearGradient id="gfill${o.el||""}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc242" stop-opacity=".35"/><stop offset="1" stop-color="#7cc242" stop-opacity="0"/></linearGradient></defs>`;
+[0,.5,1].forEach(t=>{const y=T+(H-T-B)*t;g+=`<line class="gy" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`});
+g+=`<path class="ga" fill="url(#gfill${o.el||""})" d="M${pts[0][0]},${H-B} L${pts.map(p=>p.join(",")).join(" L")} L${pts[n-1][0]},${H-B}Z"/>`;
+g+=`<path class="gl" d="M${pts.map(p=>p.join(",")).join(" L")}"/>`;
+h.forEach((x,i)=>{const [px,py]=pts[i],d=i?x[1]-h[i-1][1]:0,c=!i||d===0?"eq":d>0?"up":"dn",f=x[0].split("-");
+g+=`<line x1="${px}" y1="${py}" x2="${px}" y2="${H-20}" stroke="#0b6b30" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="3 3"/>`;g+=`<circle cx="${px}" cy="${py}" r="4.2" fill="#fff" stroke="${c==="up"?"#13873f":c==="dn"?"#c4161c":"#0b4f2a"}" stroke-width="2.6"/>`;
+g+=`<text class="gv ${c}" x="${px}" y="${(()=>{const pr=i?h[i-1][1]:null,nx=i<n-1?h[i+1][1]:null,ref=[pr,nx].filter(v=>v!==null),av=ref.length?ref.reduce((a,b)=>a+b,0)/ref.length:x[1];return x[1]>=av?py-10:py+19})()}">$${x[1].toLocaleString("es-CO")}</text>`;
+g+=`<rect x="${px-26}" y="${H-21}" width="52" height="18" rx="9" fill="#0b6b30"/><text class="gx" x="${px}" y="${H-8}">${o.dia?["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date(x[0]+"T12:00:00").getDay()]+" "+(+f[2]):(+f[2])+" "+MS[+f[1]-1]}</text>`});
+el.innerHTML=g+"</svg>";
+const a=h[0][1],z=h[n-1][1],df=z-a;{const gb=o.el&&o.el!=="graf"?null:document.getElementById("grb");if(gb&&n>1){gb.className="grb "+(df>0?"up":df<0?"dn":"eq");gb.innerHTML=(df>0?"<svg class=\"grar\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":df<0?"<svg class=\"grar dn\" viewBox=\"0 0 16 34\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 32.5V1.5M1.5 9l6.5-7.5 6.5 7.5\"/></svg>":"")+"<span class=\"grc\"><span>$"+Math.abs(df).toLocaleString("es-CO")+"</span><i>"+(df>0?"subió":df<0?"bajó":"igual")+"</i></span>"}}document.getElementById(o.nt||"grn").innerHTML=n>1?`Precio por carga de 125 kg · <b class="fazul">${o.txt||""}</b>`:""}
+
+(function(){const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function vie(extra){const a=_dias(extra);if(!a.length)return;const wk=f=>{const d=new Date(f+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};const m={};
+a.forEach(x=>{m[wk(x[0])]=x});const h=Object.keys(m).sort().slice(-5).map(k=>m[k]);if(!h.length)return;
+const t=f=>{const p=f.split("-");return +p[2]+" "+MS[+p[1]-1]};dibujaGraf(h,{fijo:1,txt:"Del "+t(h[0][0])+" al "+t(h[h.length-1][0])})}
+vie(null);fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const h=(d.hist||[]).slice();if(d.f&&d.carga)h.push([d.f,d.carga]);vie(h)}).catch(()=>{});})();
 </script>
 </body>
 </html>
